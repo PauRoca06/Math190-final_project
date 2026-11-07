@@ -1,83 +1,84 @@
 # Writing content
 
-There are two kinds of content, both plain text files:
+Everything on the site is plain text. There are two content files to know about:
 
-- **The Map of Analysis**: `src/content/map/concepts.yaml`. Every axiom, definition and theorem,
-  and what it is built on. See [The map](#the-map) below.
-- **Theorem pages**: one Markdown file per theorem in `src/content/theorems/`. This is where the
-  interactive "drop a hypothesis" pages live.
+- **The map** — `src/content/map/concepts.yaml`. Every axiom, definition and theorem from
+  the lectures, and what each one is built on. 86 concepts, already written.
+- **Theorem pages** — one Markdown file per theorem in `src/content/theorems/`. The
+  interactive "drop a hypothesis" pages. 15 of them, statements and proofs already written.
 
-A theorem page and its map node share an id (the file name), and the build checks that every
-theorem file has one. The page's "Where this fits" section is read from the map.
+A theorem page and its map node share an id (the file name), and the build refuses to
+start if a theorem file has no map node.
 
----
-
-# Writing a theorem page
-
-Every theorem is **one Markdown file** in `src/content/theorems/`. You never need to touch code to add
-or edit a theorem. The file name becomes the URL:
-
-```
-src/content/theorems/mean-value-theorem.md  →  /theorems/mean-value-theorem
-```
-
-`extreme-value-theorem.md` is the complete reference example. Copy it and edit.
+**Everything here is taken from the Math 171 lecture notes**, and each statement carries
+the lecture and theorem number it came from. Where the lectures prove something
+differently from a textbook, the lectures win — otherwise the map would be describing
+someone else's course.
 
 ---
 
-## The workflow
+## What is left to do
 
-| Step | You write | Status |
+The statements, the proofs, and the dependency arrows are in place. What is missing, on
+every page, is the part the site exists for:
+
+| For each hypothesis | Field | Who |
 |---|---|---|
-| 1. Plan it | `title`, `short`, `unit`, `order` (+ a node on the map with the same id) | `planned` (card on the home page only) |
-| 2. State and prove it (from the book) | `statement`, `conclusion`, `hypotheses` (id/label/meaning), `formal`, `source`, `proof` | `draft` (page goes live, marked Draft) |
-| 3. Break it (your own work) | a `counterexample` (or `stillHolds`) for each hypothesis, with a `figure` | `draft` |
-| 4. Polish | context essay in the body, captions, hints | `ready` |
+| A counterexample when you drop it | `counterexample` | **you** |
+| Or an explanation of why the theorem survives | `stillHolds` | **you** |
+| A picture of it | `counterexample.figure` | **you** |
+| A picture of the theorem working | `example` | **you** |
 
-If you make a mistake (wrong id, missing field), `npm run dev` / `npm run build` stops with a message
-saying exactly which file and field is wrong.
+Until you add them, dropping a hypothesis still works: the student is asked to predict,
+and the proof steps that used that hypothesis turn red. The conclusion stays marked
+"unknown" rather than "false", because the site will not claim a theorem breaks before it
+can show why.
+
+Change `status: draft` to `status: ready` when a page is finished.
 
 ---
 
-## Anatomy of a file
+## Anatomy of a theorem page
 
 ```yaml
 ---
 title: Extreme Value Theorem
-short: One sentence for the home-page card.
-unit: continuity            # sequences | series | continuity | metric | differentiation | integration
-order: 2                    # position within the unit
-status: draft               # planned | draft | ready
+short: One sentence for the card on the home page.
+unit: continuity        # reals | sequences | series | continuity | metric | compactness
+order: 3                # position within the unit
+status: draft           # planned | draft | ready
 
 # The interactive sentence. [[id]] becomes a toggle; [[conclusion]] is the conclusion.
 statement: >-
-  If $f$ is [[continuous]] on a [[closed]] and [[bounded]] interval $I$,
+  If $f$ is [[continuous]] on the [[closed]] and [[bounded]] interval $[a,b]$,
   then [[conclusion]].
-conclusion: $f$ attains a maximum and a minimum on $I$
+conclusion: $f$ attains a maximum and a minimum on $[a,b]$
 
-formal: |                    # exact textbook statement
-  Let $f : [a,b] \to \mathbb{R}$ be continuous. Then …
-source: "Johnsonbaugh & Pfaffenberger, Theorem 22.3"
+formal: |                # the exact statement, shown below the interactive one
+  Let $f : [a,b] \to \mathbb{R}$ be continuous. Then there exist $c, d \in [a,b]$ …
+source: Lecture 8 · Thm 34.4
 
 hypotheses:
-  - id: closed               # lowercase-kebab-case; used in [[closed]] and in proof `uses`
-    label: closed            # the words shown in the sentence
-    meaning: $I$ contains its endpoints.
+  - id: closed           # lowercase-kebab-case; used in [[closed]] and in proof `uses`
+    label: closed        # the words shown in the sentence
+    meaning: $[a,b]$ contains its endpoints.
+
+    # ── YOUR PART ──────────────────────────────────────────────────────────
     counterexample:
       title: $f(x) = 1/x$ on $(0,1]$
-      hint: Remove one endpoint and put an asymptote there.     # optional
+      hint: Remove one endpoint and put an asymptote there.   # optional
       construction: |
-        Why it satisfies every OTHER hypothesis.
+        Why this satisfies every OTHER hypothesis.
       fails: |
-        Exactly which part of the conclusion fails.
+        Exactly which part of the conclusion fails, and why.
       figure: { … see below … }
 
-  - id: something-unneeded
+  - id: some-hypothesis
     label: …
-    stillHolds: |            # use INSTEAD of counterexample if the theorem survives
-      Why the conclusion is still true.
+    stillHolds: |        # use INSTEAD of counterexample if the theorem survives
+      Why the conclusion is still true without it.
 
-example:                     # the figure when every hypothesis holds
+example:                 # the figure shown when every hypothesis holds
   scene: { … }
   caption: …
 
@@ -87,17 +88,17 @@ proof:
   steps:
     - text: |
         Step text with $math$.
-      uses: [bounded]        # hypotheses this step needs → it turns red when one is dropped
+      uses: [closed, bounded]   # → this step turns red when one of them is dropped
 ---
 
-Anything down here (the Markdown body) is rendered as the context essay at the bottom of the page.
-Use it for "why it matters", history, and links to other theorems. `$…$` and `$$…$$` work here too.
+Anything below the frontmatter is the essay at the bottom of the page. `$…$` works here too.
 ```
 
 ### The order of hypotheses sets their colours
 
-The 1st hypothesis is blue, the 2nd amber, the 3rd teal, then magenta, violet, olive. The colours
-are defined in `src/styles/tokens.css`.
+The 1st hypothesis is blue, the 2nd amber, the 3rd teal, then magenta, violet, olive.
+They are defined in `src/styles/tokens.css`, and each hypothesis keeps its colour in the
+statement, the figure and the proof tags.
 
 ---
 
@@ -111,17 +112,23 @@ are defined in `src/styles/tokens.css`.
 | blank line | new paragraph (in multi-line fields) |
 | `\$` | a literal dollar sign |
 
-### ⚠️ YAML gotchas (read this once!)
+### ⚠️ YAML gotchas — read this once
 
-1. **Use `|` or `>-` for anything with LaTeX backslashes or colons.**
-   Inside a `|` block, backslashes are literal, so you can paste LaTeX as-is.
+These are the only things that will waste your time.
+
+1. **A value containing `": "` must go in a `>-` or `|` block.** This is by far the most
+   common break:
    ```yaml
-   meaning: >-
-     $I$ has no gaps: if $s < t$ are in $I$ …     # the ": " would break an unquoted line
+   why: >-
+     A series is not a new object: it is a sequence of partial sums.
    ```
-2. **Inside `"double quotes"`, double every backslash**: `"$\\sup f = 1$"`.
-   (This mostly matters in the one-line `{ … }` marks of figures.)
-3. A line that starts with `[`, `{`, `*`, `&`, `!`, `|`, `>`, `%` or `@` needs quotes or `|`.
+2. **Inside `"double quotes"`, double every backslash**: `"$\\sup f = 1$"`. This mostly
+   matters in the one-line `{ … }` figure marks.
+3. **`null`, `yes`, `no`, `on`, `off`, `y`, `n` are not strings.** Never use them as a
+   hypothesis `id` — YAML turns them into booleans or nothing.
+4. A line starting with `[`, `{`, `*`, `&`, `!`, `|`, `>`, `%` or `@` needs quotes or a block.
+
+In a `|` block, backslashes are literal, so LaTeX can be pasted as-is. When in doubt, use `|`.
 
 ---
 
@@ -129,44 +136,45 @@ are defined in `src/styles/tokens.css`.
 
 A figure is a `scene` plus an optional `caption`.
 
-### `type: function`: graphs of real functions (most counterexamples)
+### `type: function` — graphs of real functions (most counterexamples)
 
 ```yaml
 figure:
   scene:
     type: function
-    view: { x: [-0.2, 1.6], y: [-0.6, 7] }        # visible window
-    pieces:                                         # one or more pieces of the graph
+    view: { x: [-0.2, 1.6], y: [-0.6, 7] }      # the visible window
+    pieces:                                       # one or more pieces of the graph
       - { f: "1/x", from: 0, to: 1, open: [true, false], samples: 900 }
-    marks:                                          # optional annotations, see below
+    marks:                                        # optional annotations, see below
       - { kind: interval, from: 0, to: 1, open: [true, false], label: "$I=(0,1]$" }
   caption: The missing endpoint is where the maximum would have to be.
 ```
 
-**`f`** is a JavaScript expression in `x`. Everything on `Math` is available without `Math.`:
-`sin(x)`, `exp(-x)`, `abs(x)`, `floor(x)`, `sqrt(x)`, `PI`. Write powers as `x**2`.
-Use the ternary operator for quick case splits: `"x < 0 ? 0 : x**2"`.
+**`f`** is a JavaScript expression in `x`. Everything on `Math` is available without
+`Math.`: `sin(x)`, `exp(-x)`, `abs(x)`, `floor(x)`, `sqrt(x)`, `PI`. Powers are `x**2`.
+Quick case splits use the ternary operator: `"x < 0 ? 0 : x**2"`.
 
-**Pieces**: `from`/`to` set the domain of the piece. `open: [left, right]` draws hollow (open) or
-filled (closed) endpoint dots. Use several pieces for jump discontinuities. Set `endpoints: false`
-to hide the dots. Raise `samples` for fast oscillation (`sin(1/x)` needs about 4000).
+**Pieces**: `from`/`to` set the domain of the piece, and `open: [left, right]` draws
+hollow or filled endpoint dots. Use several pieces for a jump discontinuity. Set
+`endpoints: false` to hide the dots, and raise `samples` for fast oscillation
+(`sin(1/x)` wants about 4000).
 
 **Marks**:
 
 | kind | fields | draws |
 |---|---|---|
 | `point` | `x`, `y` (omit → f(x)), `open`, `label` | a dot |
-| `hline` | `y`, `label` | dashed horizontal line (sup, inf, a target value…) |
+| `hline` | `y`, `label` | dashed horizontal line (a sup, an inf, a target value) |
 | `vline` | `x`, `label` | dashed vertical line |
 | `interval` | `from`, `to`, `open: [l, r]`, `label` | thick bar on the x-axis (a domain) |
 | `note` | `x`, `y`, `text`, `place` | floating text |
 
-Every mark takes an optional `tone`: `accent` (the dropped hypothesis's colour, the default for points
-and intervals), `fail` (red), `ok` (green) or `muted` (grey). Labels may contain `$math$`.
+Every mark takes an optional `tone`: `accent` (the dropped hypothesis's colour, the
+default), `fail` (red), `ok` (green) or `muted` (grey). Labels may contain `$math$`.
 
-### `type: custom`: anything else
+### `type: custom` — anything else
 
-For sequences, sets in the plane, metric spaces and so on, write a React component in
+For sequences, sets in the plane, or metric-space pictures, write a React component in
 `src/figures/custom/`, register it in `src/figures/registry.ts`, and use it:
 
 ```yaml
@@ -176,23 +184,11 @@ scene:
   props: { term: "(-1)**n * (1 + 1/n)", count: 30, view: { x: [0, 31], y: [-2.2, 2.2] } }
 ```
 
-`SequenceDots` already exists and is a short example to copy.
+`SequenceDots` already exists and is short enough to copy.
 
 ---
 
-## Checklist for a finished page
-
-- [ ] Statement and proof copied from a cited source (`source` filled in)
-- [ ] Every hypothesis has a `meaning`
-- [ ] Every hypothesis has a `counterexample` **or** a `stillHolds`
-- [ ] Each counterexample explains why the *other* hypotheses still hold
-- [ ] Each proof step lists the hypotheses it `uses`
-- [ ] The figure shows the failure at a glance (a label on the exact spot)
-- [ ] `status: ready`
-
----
-
-# The map
+## The map
 
 `src/content/map/concepts.yaml` is one list. Each entry:
 
@@ -200,7 +196,8 @@ scene:
 - id: heine-cantor                  # kebab-case; same as the theorem file name, if there is one
   title: Heine–Cantor Theorem
   kind: theorem                     # axiom | definition | theorem
-  unit: metric                      # which band of the map it sits in (see src/data/units.ts)
+  unit: compactness                 # which band of the map it sits in
+  source: Lecture 13 · Thm 44.5
   statement: >-
     A continuous function on a compact metric space is uniformly continuous.
   why: >-                           # optional one-line intuition
@@ -209,16 +206,25 @@ scene:
   alsoFrom: [some-other-id]         # optional: another route, listed but not drawn
 ```
 
-**What an arrow means:** `A → B` means a standard proof of B uses A, or B is defined in terms of A.
-Keep `requires` to *direct* dependencies. The map works out the indirect ones itself, which is how
-it can say that the Fundamental Theorem of Calculus rests on 13 concepts.
+**What an arrow means:** `A → B` means the lecture's proof of B uses A, or B is defined
+in terms of A. Keep `requires` to *direct* dependencies — the map works out the indirect
+ones itself.
 
-**Layout is automatic.** Bands follow the course order. Inside a band, a node sits one row below
-its deepest requirement from the same band, and the order within a row is chosen to keep connected
-nodes close. You never place anything by hand.
+**Layout is automatic.** Bands follow the lecture order; inside a band a node sits below
+its deepest requirement, and the order within a row is chosen to keep connected nodes
+close. You never position anything by hand.
 
-**The build checks the map** and stops with a clear message if:
-- an id in `requires` or `alsoFrom` doesn't exist,
-- there is a cycle (A needs B needs A),
-- something requires a concept from a *later* unit (move one of them, or use `alsoFrom`),
-- a theorem file has no map node.
+**The build checks the map** and stops with a clear message if an id doesn't exist, there
+is a cycle, something requires a concept from a later unit, or a theorem file has no node.
+
+---
+
+## Checklist for a finished page
+
+- [ ] Statement and proof match the lecture, and `source` names the lecture and theorem
+- [ ] Every hypothesis has a `meaning`
+- [ ] Every hypothesis has a `counterexample` **or** a `stillHolds`
+- [ ] Each counterexample says why the *other* hypotheses still hold
+- [ ] Each proof step lists the hypotheses it `uses`
+- [ ] The figure shows the failure at a glance, with a label on the exact spot
+- [ ] `status: ready`

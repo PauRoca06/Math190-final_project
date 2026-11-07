@@ -43,6 +43,7 @@ function Details({ node, byId, focus, onSelect, onClose }: Required<Omit<Props, 
       <h2 className="map-panel__title">{node.title}</h2>
       <div className="map-panel__statement" dangerouslySetInnerHTML={{ __html: node.statementHtml }} />
       {node.whyHtml && <p className="map-panel__why" dangerouslySetInnerHTML={{ __html: node.whyHtml }} />}
+      {node.source && <p className="map-panel__source">{node.source}</p>}
 
       {node.page && (
         <a className="btn btn--primary map-panel__cta" href={node.page}>

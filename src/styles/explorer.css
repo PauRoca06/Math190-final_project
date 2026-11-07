@@ -104,9 +104,13 @@
   padding: clamp(16px, 3vw, 28px);
 }
 @media (min-width: 900px) {
-  .stage {
+  .stage:not([data-figureless]) {
     grid-template-columns: 1.45fr 1fr;
   }
+}
+/* No figures on this page yet: one readable column instead of an empty frame. */
+.stage[data-figureless] .stage__notes {
+  max-width: var(--measure);
 }
 
 .stage__figure {
@@ -186,8 +190,13 @@
   display: grid;
   gap: 0.7rem;
 }
+.note__legend > div {
+  border-left: 3px solid var(--hc, var(--rule));
+  padding-left: 0.7rem;
+}
 .note__legend dt {
   font-weight: 600;
+  color: var(--hc, inherit);
 }
 .note__legend dd {
   margin: 0.1rem 0 0;
@@ -197,8 +206,9 @@
 .note--todo {
   border: 1px dashed var(--rule);
   border-radius: var(--radius-sm);
-  padding: 1rem;
+  padding: 1rem 1.1rem;
   color: var(--ink-2);
+  background: var(--paper-2);
 }
 .stage__notes > .btn {
   margin-top: 1.2rem;

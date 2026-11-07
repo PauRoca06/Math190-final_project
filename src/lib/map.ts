@@ -17,6 +17,7 @@ export interface MapNode {
   unit: string;
   statementHtml: string;
   whyHtml: string | null;
+  source: string | null;
   requires: string[];
   leadsTo: string[];
   alsoFrom: string[];
@@ -67,6 +68,7 @@ async function build() {
       unit: n.unit,
       statementHtml: renderRich(n.statement),
       whyHtml: n.why ? renderRich(n.why) : null,
+      source: n.source ?? null,
       requires: graph.preds.get(n.id)!,
       leadsTo: graph.succs.get(n.id)!,
       alsoFrom: n.alsoFrom,

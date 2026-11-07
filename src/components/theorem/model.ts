@@ -25,14 +25,17 @@ export function parseStatement(statement: string): StatementPart[] {
 /**
  * What we currently know about the conclusion:
  *  holds    – every hypothesis is on, or the dropped one is not needed
- *  unknown  – a hypothesis is off and the student has not looked yet
- *  fails    – the counterexample has been revealed
+ *  unknown  – a hypothesis is off and we have not seen a counterexample
+ *  fails    – a counterexample has been revealed
+ *
+ * With no counterexample written yet the state stays `unknown`: the site should
+ * never assert that the theorem breaks before it can show why.
  */
 export type ConclusionState = 'holds' | 'unknown' | 'fails';
 
 export function conclusionState(dropped: Hypothesis | null, revealed: boolean): ConclusionState {
   if (!dropped || dropped.stillHolds) return 'holds';
-  return revealed ? 'fails' : 'unknown';
+  return revealed && dropped.counterexample ? 'fails' : 'unknown';
 }
 
 /** 1-based numbers of the proof steps that use a hypothesis. */

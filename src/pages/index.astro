@@ -3,6 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CourseOutline from '../components/home/CourseOutline.astro';
 import { SITE } from '../data/site';
 import { href } from '../lib/url';
+import { loadMap } from '../lib/map';
+
+const { data: map } = await loadMap();
+const conceptCount = map.nodes.length;
+const edgeCount = map.nodes.reduce((n, c) => n + c.requires.length, 0);
 
 ---
 
@@ -22,8 +27,8 @@ import { href } from '../lib/url';
         <span class="door__label">Map of Analysis →</span>
         <h2 class="door__title">See how it all connects</h2>
         <p class="door__text">
-          Every definition and theorem of the course, from the Completeness Axiom to the Fundamental Theorem of Calculus.
-          Pick one to light up what it rests on and what it leads to.
+          All {conceptCount} definitions and theorems from the lectures, joined by {edgeCount} arrows — one wherever
+          a proof uses an earlier result. Pick any of them to light up what it rests on and what it makes possible.
         </p>
         <svg class="door__art" viewBox="0 0 320 128" aria-hidden="true">
           <g class="door__edges">
@@ -47,8 +52,8 @@ import { href } from '../lib/url';
         <span class="door__label">Break a theorem →</span>
         <h2 class="door__title">Drop a hypothesis</h2>
         <p class="door__text">
-          Every hypothesis is a switch. Turn one off, predict what goes wrong, then see the counterexample and the
-          exact step of the proof that fails.
+          Every hypothesis is a switch. Turn one off, predict what goes wrong, then see the counterexample — and
+          watch the step of the proof that needed it turn red.
         </p>
         <p class="door__sentence">
           If <i>f</i> is <span class="chip" style="--hc: var(--h1)">continuous</span> on a

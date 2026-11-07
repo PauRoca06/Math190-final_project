@@ -13,10 +13,10 @@ const groups = await theoremsByUnit();
   <h2 class="course__title">Math 171, in the order you learn it</h2>
   <ol class="course__units">
     {
-      groups.map(({ unit, theorems }, i) => (
+      groups.map(({ unit, index, theorems }) => (
         <li class="course__unit">
           <div class="course__unit-head">
-            <span class="course__unit-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="course__unit-num">{String(index + 1).padStart(2, '0')}</span>
             <div>
               <h3>{unit.title}</h3>
               <p>{unit.weeks}</p>

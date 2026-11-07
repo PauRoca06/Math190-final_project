@@ -1,12 +1,15 @@
 /**
- * The picture plus the explanation next to it. Four situations:
+ * The picture plus the explanation next to it.
  *
- *   1. nothing dropped        → the "everything works" example
- *   2. dropped, not revealed  → predict first: think before you look
- *   3. dropped, revealed      → the counterexample and what fails
- *   4. dropped, not needed    → why the theorem survives anyway
+ *   nothing dropped        → the "everything works" example and the hypothesis list
+ *   dropped, not revealed  → predict first: think before you look
+ *   dropped, revealed      → the counterexample and what fails
+ *   dropped, not needed    → why the theorem survives anyway
+ *
+ * A theorem with no figures yet (statement and proof written, counterexamples
+ * still to come) drops the figure column rather than showing an empty frame.
  */
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { Hypothesis, Theorem } from '../../content/schema';
 import { FigureView } from '../../figures/FigureView';
 import { Rich } from './Rich';
@@ -22,26 +25,31 @@ interface Props {
 
 export function Stage({ theorem, dropped, revealed, brokenSteps, onReveal, onRestore }: Props) {
   const cx = dropped?.counterexample;
-  const showCounterexample = dropped && cx && revealed;
-  const figure = showCounterexample && cx.figure ? cx.figure : theorem.example;
-  const predicting = Boolean(dropped && cx && !revealed);
+  const showCounterexample = Boolean(dropped && cx && revealed);
+  const figure = showCounterexample && cx?.figure ? cx.figure : theorem.example;
+  const predicting = Boolean(dropped && !dropped.stillHolds && !revealed);
+
+  // Is there any figure anywhere on this page?
+  const hasFigures = Boolean(theorem.example) || theorem.hypotheses.some((h) => h.counterexample?.figure);
 
   return (
-    <div className="stage">
-      <div className="stage__figure" data-dimmed={predicting || undefined}>
-        {figure ? (
-          <FigureView figure={figure} animKey={showCounterexample ? `cx-${dropped.id}` : 'example'} />
-        ) : (
-          <EmptyFigure />
-        )}
-      </div>
+    <div className="stage" data-figureless={!hasFigures || undefined}>
+      {hasFigures && (
+        <div className="stage__figure" data-dimmed={predicting || undefined}>
+          {figure ? (
+            <FigureView figure={figure} animKey={showCounterexample ? `cx-${dropped!.id}` : 'example'} />
+          ) : (
+            <div className="figure figure--empty">No figure for this one yet</div>
+          )}
+        </div>
+      )}
 
       <div className="stage__notes" aria-live="polite">
         {!dropped && <AllHold theorem={theorem} />}
-        {dropped && predicting && <Predict key={dropped.id} hypothesis={dropped} onReveal={onReveal} />}
-        {dropped && showCounterexample && <Counterexample hypothesis={dropped} brokenSteps={brokenSteps} />}
         {dropped && dropped.stillHolds && <StillHolds hypothesis={dropped} />}
-        {dropped && !cx && !dropped.stillHolds && <NotWrittenYet hypothesis={dropped} />}
+        {dropped && predicting && <Predict key={dropped.id} hypothesis={dropped} onReveal={onReveal} />}
+        {dropped && revealed && cx && <Counterexample hypothesis={dropped} brokenSteps={brokenSteps} />}
+        {dropped && revealed && !cx && !dropped.stillHolds && <NotWrittenYet hypothesis={dropped} />}
         {dropped && (
           <button type="button" className="btn btn--ghost" onClick={onRestore}>
             ↺ Restore every hypothesis
@@ -57,12 +65,12 @@ function AllHold({ theorem }: { theorem: Theorem }) {
     <div className="note">
       <p className="note__kicker note__kicker--ok">Every hypothesis holds</p>
       <p>
-        So the theorem guarantees the conclusion. Now click a coloured hypothesis in the statement to <strong>drop it</strong>{' '}
-        and see whether the theorem survives.
+        So the theorem guarantees the conclusion. Now <strong>switch one off</strong> in the statement above and see
+        whether it survives.
       </p>
       <dl className="note__legend">
-        {theorem.hypotheses.map((h) => (
-          <div key={h.id}>
+        {theorem.hypotheses.map((h, i) => (
+          <div key={h.id} style={{ '--hc': `var(--h${(i % 6) + 1})` } as CSSProperties}>
             <dt>
               <Rich text={h.label} />
             </dt>
@@ -80,24 +88,24 @@ function AllHold({ theorem }: { theorem: Theorem }) {
 
 function Predict({ hypothesis, onReveal }: { hypothesis: Hypothesis; onReveal: () => void }) {
   const [hint, setHint] = useState(false);
-  const cx = hypothesis.counterexample!;
+  const cx = hypothesis.counterexample;
   return (
     <div className="note">
       <p className="note__kicker">Predict before you look</p>
       <p>
-        You dropped <Rich className="note__hyp" text={hypothesis.label} />. Every other hypothesis still holds. Can you build
-        an example where the conclusion fails?
+        You dropped <Rich className="note__hyp" text={hypothesis.label} />. Every other hypothesis still holds. Can you
+        build an example where the conclusion fails?
       </p>
-      {hint && cx.hint && (
+      {hint && cx?.hint && (
         <p className="note__hint">
           <Rich text={cx.hint} />
         </p>
       )}
       <div className="note__actions">
         <button type="button" className="btn btn--primary" onClick={onReveal}>
-          Show the counterexample
+          {cx ? 'Show the counterexample' : 'Show which steps break'}
         </button>
-        {cx.hint && !hint && (
+        {cx?.hint && !hint && (
           <button type="button" className="btn btn--ghost" onClick={() => setHint(true)}>
             I need a hint
           </button>
@@ -137,7 +145,7 @@ function Counterexample({ hypothesis, brokenSteps }: { hypothesis: Hypothesis; b
 function StillHolds({ hypothesis }: { hypothesis: Hypothesis }) {
   return (
     <div className="note">
-      <p className="note__kicker note__kicker--ok">Still true!</p>
+      <p className="note__kicker note__kicker--ok">Still true</p>
       <Rich block text={hypothesis.stillHolds!} />
     </div>
   );
@@ -146,14 +154,12 @@ function StillHolds({ hypothesis }: { hypothesis: Hypothesis }) {
 function NotWrittenYet({ hypothesis }: { hypothesis: Hypothesis }) {
   return (
     <div className="note note--todo">
-      <p className="note__kicker">Counterexample coming soon</p>
+      <p className="note__kicker">Not written up yet</p>
       <p>
-        The counterexample for dropping <Rich text={hypothesis.label} /> hasn’t been written yet.
+        The worked counterexample for dropping <Rich className="note__hyp" text={hypothesis.label} /> hasn’t been
+        written up yet, so the conclusion above stays marked “unknown”. The proof below does show the steps that
+        relied on this hypothesis — they are the ones to attack.
       </p>
     </div>
   );
-}
-
-function EmptyFigure() {
-  return <div className="figure figure--empty">Figure coming soon</div>;
 }
