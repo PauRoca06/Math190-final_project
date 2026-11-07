@@ -1,31 +1,24 @@
 ---
 title: Connected Subsets of ℝ
-short: A set of real numbers is all in one piece exactly when it is a point or an interval.
+short: The connected subsets of the real line are exactly the points and intervals.
 unit: compactness
 order: 6
 status: draft
+source: Lecture 13 · Thm 45.4
 
 statement: >-
-  A set of [[real-line]] numbers is all in one piece — it cannot be split into two
-  separated halves — exactly when [[conclusion]].
-conclusion: it is a single point or an interval
-
-formal: |
-  A non-empty set $X \subset \mathbb{R}$ is connected if and only if $X$ is a single point
-  or an interval. In particular $\mathbb{R}$ itself is connected.
-source: Lecture 13 · Thm 45.4
+  A non-empty set $X \subset$ [[real-line]] is connected if and only if [[conclusion]].
+  In particular $\mathbb{R}$ itself is connected.
+conclusion: $X$ is a single point or an interval
 
 hypotheses:
   - id: real-line
-    label: real
+    label: $\mathbb{R}$
     meaning: >-
-      **In $\mathbb{R}$.** $X$ sits inside $\mathbb{R}$ with its usual distance, where completeness makes suprema and infima available.
+      $X$ carries the relative metric from $\mathbb{R}$, where completeness makes suprema
+      and infima available.
 
 proof:
-  idea: |
-    A set with a gap in it falls apart at that gap. The other way round, splitting an
-    interval in two would create a boundary point with nowhere to live: it would have to
-    belong to both halves at once.
   steps:
     - text: |
         **A connected set is a point or an interval.** Let $a$ be the infimum of $X$ and $b$
@@ -39,9 +32,9 @@ proof:
       uses: [real-line]
     - text: |
         Then the part of $X$ lying to the left of $c$ is both relatively open and relatively
-        closed in $X$, since $c$ itself is absent and so the two descriptions
-        $X \cap (-\infty, c)$ and $X \cap (-\infty, c]$ agree. Connectedness leaves only two
-        possibilities: that part is empty, or it is all of $X$.
+        closed in $X$: because $c$ itself is absent, the two descriptions
+        $X \cap (-\infty, c)$ and $X \cap (-\infty, c]$ describe the same set. Connectedness
+        leaves only two possibilities — that part is empty, or it is all of $X$.
     - text: |
         If it is empty, every point of $X$ exceeds $c$, making the infimum at least $c$, which
         is bigger than $a$. If it is all of $X$, every point falls short of $c$, making the
@@ -50,8 +43,9 @@ proof:
       uses: [real-line]
     - text: |
         **A point or an interval is connected.** A single point is clear. So let $X$ be an
-        interval, and suppose it splits as $X = C_1 \cup C_2$ with both parts non-empty,
-        disjoint, and relatively closed.
+        interval and suppose it splits as $X = C_1 \cup C_2$ with both parts non-empty,
+        disjoint and relatively closed — which by Thm 45.2 is one of the equivalent ways of
+        saying $X$ is not connected.
     - text: |
         Pick a point $y_2$ in $C_2$, and let $y_1$ be the supremum of the points of $C_1$ lying
         below $y_2$. Because $C_1$ is relatively closed it contains this supremum, so $y_1$
@@ -64,10 +58,3 @@ proof:
         $y_1$ in both parts, contradicting that they are disjoint.
       uses: [real-line]
 ---
-
-## Why it matters
-
-This is what makes connectedness useful rather than merely abstract. Combined with "the
-continuous image of a connected set is connected", it delivers the Intermediate Value
-Theorem in a single line. It is also the second place in the course where "interval"
-turns out to be shorthand for a topological property.

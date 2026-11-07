@@ -22,12 +22,18 @@ someone else's course.
 The statements, the proofs, and the dependency arrows are in place. What is missing, on
 every page, is the part the site exists for:
 
-| For each hypothesis | Field | Who |
+| What | Where | Who |
 |---|---|---|
-| A counterexample when you drop it | `counterexample` | **you** |
+| A counterexample for each hypothesis you drop | `counterexample` | **you** |
 | Or an explanation of why the theorem survives | `stillHolds` | **you** |
-| A picture of it | `counterexample.figure` | **you** |
+| A picture of the counterexample | `counterexample.figure` | **you** |
 | A picture of the theorem working | `example` | **you** |
+| The one-paragraph idea before the proof steps | `proof.idea` | **you** |
+| The "Why it matters" section | the body, below the frontmatter | **you** |
+
+The last two render as dashed "to be written" boxes until you fill them in: `proof.idea`
+is the **Idea** box above the numbered steps, and anything you write below the
+frontmatter becomes the **Why it matters** section at the foot of the page.
 
 Until you add them, dropping a hypothesis still works: the student is asked to predict,
 and the proof steps that used that hypothesis turn red. The conclusion stays marked
@@ -40,10 +46,8 @@ Change `status: draft` to `status: ready` when a page is finished.
 
 ## Anatomy of a theorem page
 
-Each page opens with two statements, one above the other:
-
-1. **What it says** — the claim in plain English, with the hypotheses as switches.
-2. **Precisely, as stated in lecture** — the lecture's own wording, unchanged.
+Each page opens with the theorem exactly as stated in lecture, with the hypotheses as
+switches you can drop. There is no second, informal statement.
 
 ```yaml
 ---
@@ -53,22 +57,19 @@ unit: continuity        # reals | sequences | series | continuity | metric | com
 order: 3                # position within the unit
 status: draft           # planned | draft | ready
 
-# 1. The plain-English claim. [[id]] becomes a switch; [[conclusion]] is the conclusion.
-statement: >-
-  A function with [[continuous]] on an interval that [[closed]] and [[bounded]]
-  [[conclusion]].
-conclusion: actually reaches a highest and a lowest value somewhere on that interval
+source: Lecture 8 · Thm 34.4    # shown beside the statement
 
-# 2. The lecture's own statement, shown directly underneath.
-formal: |
-  Let $f : [a,b] \to \mathbb{R}$ be continuous. Then there exist $c, d \in [a,b]$ …
-source: Lecture 8 · Thm 34.4
+# The lecture's statement. [[id]] becomes a switch; [[conclusion]] is the conclusion.
+statement: >-
+  Let $f : [a,b] \to \mathbb{R}$ be [[continuous]] on the [[closed]], [[bounded]]
+  interval $[a,b]$. Then [[conclusion]].
+conclusion: >-
+  there exist $c, d \in [a,b]$ with $f(c) \le f(x) \le f(d)$ for every $x \in [a,b]$
 
 hypotheses:
   - id: closed           # lowercase-kebab-case; used in [[closed]] and in proof `uses`
-    label: includes its endpoints   # the words that appear in the plain-English claim
-    meaning: >-          # starts with the technical name in bold
-      **Closed.** The interval $[a,b]$ contains both of its endpoints.
+    label: closed        # the words that appear in the statement
+    meaning: The interval $[a,b]$ contains both of its endpoints.
 
     # ── YOUR PART ──────────────────────────────────────────────────────────
     counterexample:
@@ -101,17 +102,13 @@ proof:
 Anything below the frontmatter is the essay at the bottom of the page. `$…$` works here too.
 ```
 
-### Write the switch as the phrase it replaces
+### Phrase the statement so every hypothesis is visible
 
-The label is **the plain-English phrase itself**, not the technical word. Then crossing
-it out leaves a sentence that is actually false, which is the whole effect:
-
-> A function with no jumps or breaks on an interval that ~~includes its endpoints~~ and
-> has finite length actually reaches a highest and a lowest value.
-
-If the label were "closed" the sentence would still read "a function … on an interval
-that includes its endpoints", and nothing would look wrong. The technical name goes at
-the front of `meaning`, in bold, where the legend teaches it.
+The statement is the lecture's, but write it so each hypothesis is a phrase you can
+cross out. The lectures often hide hypotheses inside notation — "let $f : [a,b] \to
+\mathbb{R}$ be continuous" buries *closed* and *bounded* in the symbol $[a,b]$ — so name
+them: "continuous on the [[closed]], [[bounded]] interval $[a,b]$". Same theorem, with
+the moving parts exposed.
 
 ### Write proofs in words, not symbols
 
@@ -126,6 +123,20 @@ English:
 | $A \Rightarrow B$ in a sentence | so, therefore, which gives |
 
 Keep $\le$, $\ge$, $\ne$ and the formulas themselves — those *are* the mathematics.
+
+### Say what a cited theorem says
+
+Never cite a result by number alone. The reader should be able to follow the proof
+without going to look it up, so give the number *and* a clause saying what it says:
+
+> By Thm 43.8 — a closed subset of a compact space is compact — the set $C$ is compact.
+
+> **If the sequence converges, it is bounded.** This is Thm 13.2, which says that every
+> convergent sequence is bounded: past some index the terms all sit within $1$ of the
+> limit, and the finitely many earlier terms have a largest size.
+
+The number stays so the reader can find the original; the gloss is what makes the proof
+readable straight through.
 
 ### The order of hypotheses sets their colours
 

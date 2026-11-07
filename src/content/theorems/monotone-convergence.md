@@ -1,42 +1,41 @@
 ---
 title: Monotone Convergence Theorem
-short: A sequence that only moves one way and cannot escape a fixed range must settle down.
+short: A monotone sequence converges exactly when it is bounded.
 unit: sequences
 order: 1
 status: draft
+source: Lecture 4 · Thm 16.2
 
 statement: >-
-  If a sequence [[monotone]] and [[bounded]], then [[conclusion]].
-conclusion: it has to settle on a single limit
-
-formal: |
-  A monotone sequence $\{a_n\}$ of real numbers is convergent if and only if it is bounded.
-  If $\{a_n\}$ is increasing and bounded, its limit is $\sup\{a_n : n \in \mathbb{N}\}$.
-source: Lecture 4 · Thm 16.2
+  A [[monotone]] sequence $\{a_n\}$ of real numbers is convergent if and only if it is
+  [[bounded]]. If $\{a_n\}$ is increasing and bounded, then [[conclusion]].
+conclusion: >-
+  $\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$
 
 hypotheses:
   - id: monotone
-    label: always moves in the same direction
+    label: monotone
     meaning: >-
-      **Monotone.** Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing).
+      Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every
+      $n$ (decreasing). The sequence never changes direction.
   - id: bounded
-    label: never leaves a fixed range
+    label: bounded
     meaning: >-
-      **Bounded.** There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$.
+      There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$, so the whole
+      sequence fits inside one finite range.
 
 proof:
-  idea: |
-    For an increasing sequence there is only one candidate for the limit: the smallest
-    number the sequence never passes. Completeness guarantees that number exists, and
-    monotonicity is what stops the sequence from ever falling back away from it.
   steps:
     - text: |
-        **If the sequence converges, it is bounded.** This is Thm 13.2, and it uses nothing
-        about direction: every convergent sequence is bounded.
+        **If the sequence converges, it is bounded.** This is Thm 13.2, which says that
+        every convergent sequence is bounded: past some index the terms all sit within $1$
+        of the limit, and the finitely many earlier terms have a largest size. Notice that
+        this direction never uses monotonicity.
     - text: |
         **If the sequence is bounded, it converges.** Take the increasing case. The set of
         values $X = \{a_n : n \in \mathbb{N}\}$ is not empty and has an upper bound, so the
-        Completeness Axiom gives it a least upper bound. Call it $L$.
+        Completeness Axiom — every non-empty set of reals that is bounded above has a least
+        upper bound — gives us one. Call it $L$.
       uses: [bounded]
     - text: |
         Now take any $\varepsilon > 0$. Because $L$ is the *least* upper bound, the smaller
@@ -50,16 +49,10 @@ proof:
     - text: |
         Putting the two facts together, every term past $N$ satisfies
         $L - \varepsilon < a_N \le a_n \le L$. So each such term is within $\varepsilon$ of
-        $L$, which is exactly what it means to say the sequence converges to $L$.
+        $L$, which is exactly what it means to say the sequence converges to $L$ — and the
+        limit is the supremum, as claimed.
       uses: [monotone, bounded]
     - text: |
         A decreasing sequence is handled by applying the same argument to $\{-a_n\}$, which
         is increasing.
 ---
-
-## Why it matters
-
-This is the first theorem in the course that produces a limit out of nothing: it asserts
-that a limit exists without ever naming it in advance. Every later existence result —
-Bolzano–Weierstrass, the Cauchy Criterion, the number $e$, the convergence of a
-non-negative series — is built on it, and so on the Completeness Axiom.

@@ -181,15 +181,15 @@ export const theoremSchema = z
      */
     status: z.enum(['planned', 'draft', 'ready']).default('planned'),
     /**
-     * The statement as a sentence with hypothesis slots, e.g.
-     *   "If $f$ is [[continuous]] on a [[closed]] interval, then [[conclusion]]."
+     * The theorem exactly as stated in lecture, written as a sentence with
+     * hypothesis slots, e.g.
+     *   "Let $f$ be [[continuous]] on the [[closed]] interval $[a,b]$. Then [[conclusion]]."
+     * This is the only statement on the page: the hypotheses are dropped from it.
      */
     statement: z.string().optional(),
     /** The conclusion, inserted where [[conclusion]] appears. */
     conclusion: z.string().optional(),
-    /** The precise textbook statement (rendered below the interactive one). */
-    formal: z.string().optional(),
-    /** Where `formal` and the proof come from, e.g. "Johnsonbaugh & Pfaffenberger, Thm 22.3". */
+    /** Where the statement and proof come from, e.g. "Lecture 8 · Thm 34.4". */
     source: z.string().optional(),
 
     hypotheses: z.array(hypothesisSchema).default([]),
