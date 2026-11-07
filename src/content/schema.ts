@@ -118,6 +118,8 @@ export const conceptSchema = z.object({
   statement: z.string(),
   /** Optional one-line intuition, shown under the statement. */
   why: z.string().optional(),
+  /** Where it comes from, e.g. "Lecture 8 · Thm 34.4". */
+  source: z.string().optional(),
   /**
    * Concepts this one is built on: the results a standard proof uses, or the
    * notions a definition is made from. Drawn as arrows into this node.

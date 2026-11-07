@@ -17,8 +17,9 @@ const { data } = await loadMap();
       <p class="eyebrow">Map of Analysis</p>
       <h1>How it all fits together</h1>
       <p class="map-head__lede">
-        Every definition and theorem of the course, from the Completeness Axiom down to the Fundamental Theorem of
-        Calculus. Pick a concept to see what it rests on and what it makes possible.
+        Every definition and theorem from the Math 171 lectures, from the Completeness Axiom down to connectedness.
+        An arrow means the lecture's proof of one result uses the other. Pick a concept to see what it rests on and
+        what it makes possible.
       </p>
     </header>
     <ConceptMap client:load data={data} />

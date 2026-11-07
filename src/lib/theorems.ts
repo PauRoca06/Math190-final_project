@@ -19,10 +19,16 @@ export async function allTheorems(): Promise<TheoremEntry[]> {
   );
 }
 
-/** Theorems grouped by course unit, keeping the syllabus order. */
+/**
+ * Theorems grouped by course unit, in lecture order. `index` is the unit's
+ * position in the whole course, so the numbering matches the Map of Analysis
+ * even when a unit has no theorem pages yet.
+ */
 export async function theoremsByUnit() {
   const all = await allTheorems();
-  return UNITS.map((unit) => ({ unit, theorems: all.filter((t) => t.data.unit === unit.id) })).filter(
-    (g) => g.theorems.length > 0,
-  );
+  return UNITS.map((unit, index) => ({
+    unit,
+    index,
+    theorems: all.filter((t) => t.data.unit === unit.id),
+  })).filter((g) => g.theorems.length > 0);
 }

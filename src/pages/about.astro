@@ -1,29 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { href } from '../lib/url';
 ---
 
 <BaseLayout title="About">
   <article class="wrap prose about">
     <p class="eyebrow">About this project</p>
-    <h1>Why the hypotheses?</h1>
+    <h1>Why are the hypotheses there?</h1>
 
-    <p>
-      {SITE.name} is a {SITE.course} by {SITE.author}, made for <strong>{SITE.audience}</strong>.
-    </p>
-    <p>
-      In an analysis course you meet a theorem as a list of hypotheses followed by a conclusion. It is easy to memorise the
-      list. It is harder to know why each item is on it. This site puts the hypotheses on switches: drop one, try to
-      find a counterexample, then see one, along with the step of the proof that no longer works.
+    <p class="about__lede">
+      The purpose of this site is to help Math 171 students understand the important results of the course deeply —
+      not to prepare them for an exam.
     </p>
 
-    <h2>Sources</h2>
+    <p>
+      In an analysis course a theorem arrives as a list of hypotheses followed by a conclusion. The list is easy to
+      memorise. What is harder, and what the list hides, is <em>why each item is on it</em>. This site puts the
+      hypotheses on switches: drop one, try to find a counterexample yourself, then see one, together with the step
+      of the proof that stops working.
+    </p>
+    <p>
+      The <a href={href('map')}>Map of Analysis</a> does the same thing at the scale of the whole course. Every
+      definition and theorem from the lectures is there, with an arrow from each result to the ones its proof
+      actually uses. Selecting the Completeness Axiom lights up most of the map, which is the point: the structure of
+      the subject is a fact about it, not a matter of presentation.
+    </p>
+
+    <h2>Where the mathematics comes from</h2>
+    <p>
+      Every statement and proof is taken from the Math 171 lecture notes, and each one is labelled with the lecture
+      and theorem number it came from. Where the lectures prove a result one way and a textbook proves it another,
+      the map follows the lectures — otherwise the arrows would be describing someone else's course.
+    </p>
     <ul>
-      <li>R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em>.</li>
+      <li>Math 171 lecture notes (Lectures 1–13), the primary source for every statement, proof and dependency.</li>
+      <li>R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em> — the course text,
+        whose numbering the lecture notes follow.</li>
       <li>W. Rudin, <em>Principles of Mathematical Analysis</em>.</li>
       <li>B. R. Gelbaum &amp; J. M. H. Olmsted, <em>Counterexamples in Analysis</em>.</li>
     </ul>
-    <p class="about__todo">TODO: add theorem-by-theorem citations, feedback acknowledgements and a note on tools used.</p>
+
+    <h2>Colophon</h2>
+    <p>
+      {SITE.name} is a {SITE.course} by {SITE.author}. Built with Astro and React; mathematics typeset with KaTeX;
+      the figures are drawn from the descriptions stored alongside each theorem.
+    </p>
+
+    <p class="about__todo">
+      To add before submission: the one-page statement, acknowledgement of feedback, and a full account of which
+      tools were used and for what.
+    </p>
   </article>
 </BaseLayout>
 
@@ -33,12 +60,24 @@ import { SITE } from '../data/site';
   }
   .about h1 {
     font-size: var(--text-hero);
+    margin-bottom: 0.4em;
+  }
+  .about__lede {
+    font-size: var(--text-lg);
+    color: var(--ink);
   }
   .about h2 {
     font-size: var(--text-xl);
     margin-top: 2em;
   }
+  .about li {
+    margin-bottom: 0.4em;
+  }
   .about__todo {
+    margin-top: 2.5rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius-sm);
     font-family: var(--font-sans);
     font-size: var(--text-sm);
     color: var(--ink-3);

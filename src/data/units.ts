@@ -1,15 +1,17 @@
 /**
- * Course units, in the order of the Math 171 syllabus.
- * Every theorem's `unit` field must be one of these ids.
+ * Course units, following the order of the Math 171 lectures.
+ * Every theorem and map concept's `unit` field must be one of these ids.
+ *
+ * `lectures` is the lecture range the unit covers, shown on the map and the
+ * course outline.
  */
 export const UNITS = [
-  { id: 'foundations', title: 'The Real Numbers', weeks: 'Weeks 1–2' },
-  { id: 'sequences', title: 'Sequences & Limits', weeks: 'Weeks 3–4' },
-  { id: 'series', title: 'Series', weeks: 'Week 5' },
-  { id: 'continuity', title: 'Continuity', weeks: 'Week 6' },
-  { id: 'metric', title: 'Metric Spaces & Compactness', weeks: 'Weeks 7–8' },
-  { id: 'differentiation', title: 'Differentiation', weeks: 'Week 9' },
-  { id: 'integration', title: 'Integration', weeks: 'Week 10' },
+  { id: 'reals', title: 'The Real Numbers', weeks: 'Lectures 1–2' },
+  { id: 'sequences', title: 'Sequences', weeks: 'Lectures 3–5' },
+  { id: 'series', title: 'Infinite Series', weeks: 'Lectures 5–6' },
+  { id: 'continuity', title: 'Limits & Continuity on ℝ', weeks: 'Lectures 7–8' },
+  { id: 'metric', title: 'Metric Spaces', weeks: 'Lectures 8–11' },
+  { id: 'compactness', title: 'Compactness & Connectedness', weeks: 'Lectures 12–13' },
 ] as const;
 
 export type UnitId = (typeof UNITS)[number]['id'];

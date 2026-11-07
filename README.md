@@ -4,8 +4,8 @@
 
 An interactive website for Stanford Math 171 students, with two ways in:
 
-- **Map of Analysis** (`/map`): every axiom, definition and theorem of the course as one connected
-  graph. Pick a concept to see its statement and light up everything it rests on and leads to.
+- **Map of Analysis** (`/map`): all 86 axioms, definitions and theorems from the lectures as one
+  connected graph. Pick a concept to see its statement and light up everything it rests on and leads to.
 - **Theorem pages** (`/theorems/…`): each theorem is a sentence whose hypotheses are switches. Drop
   one, predict what goes wrong, then see the counterexample and the exact proof step that fails.
 
@@ -95,8 +95,13 @@ src/
     └── plot.css               ← figures
 ```
 
-**Design rules:** content lives in `.md` files, never in components. Colours live only in
-`tokens.css`. Each hypothesis keeps one colour everywhere: chip, figure, proof tags.
+**Design rules:** content lives in `.md` and `.yaml` files, never in components. Colours live only
+in `tokens.css`. Each hypothesis keeps one colour everywhere: chip, figure, proof tags.
+
+**Source of the mathematics:** every statement, proof and dependency comes from the Math 171
+lecture notes (Lectures 1–13), and carries the lecture and theorem number. The course units in
+`src/data/units.ts` follow the lectures, which at Lecture 13 reach connectedness; differentiation
+and integration are not covered yet.
 
 ## Stack
 
