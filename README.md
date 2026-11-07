@@ -4,7 +4,7 @@
 
 An interactive website for Stanford Math 171 students, with two ways in:
 
-- **Map of Analysis** (`/map`): every theorem from the lectures, and the definitions they are
+- **Map of Analysis** (`/map`): the theorems from the lectures, and the definitions they are
   built on, as one connected graph. Pick a concept to see its statement and light up everything it rests on and leads to.
 - **Theorem pages** (`/theorems/…`): each theorem is a sentence whose hypotheses are switches. Drop
   one, predict what goes wrong, then see the counterexample and the exact proof step that fails.

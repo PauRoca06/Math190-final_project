@@ -2,8 +2,10 @@
 
 Everything on the site is plain text. There are two content files to know about:
 
-- **The map** — `src/content/map/concepts.yaml`. Every theorem from the lectures, and the
-  definitions they are built on, with what each one rests on.
+- **The map** — `src/content/map/concepts.yaml`. The theorems from the lectures, and the
+  definitions they are built on, with what each one rests on. A few results too trivial to
+  study were left out on purpose (De Morgan, Thm 3.3, and $1/n \to 0$, which is immediate
+  from the Archimedean Property). Git still has them if you want one back.
 - **Theorem pages** — one Markdown file per theorem in `src/content/theorems/`. The
   interactive "drop a hypothesis" pages. **Every theorem on the map has one**, with its
   statement and proof already written.
