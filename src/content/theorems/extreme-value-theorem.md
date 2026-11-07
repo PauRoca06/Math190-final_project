@@ -10,7 +10,6 @@ short: A continuous function on a closed, bounded interval reaches a highest and
 unit: continuity
 order: 2
 status: draft
-buildsOn: [bolzano-weierstrass]
 
 statement: >-
   If $f$ is [[continuous]] on a [[closed]] and [[bounded]] interval $I$,

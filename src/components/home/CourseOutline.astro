@@ -1,6 +1,6 @@
 ---
 /**
- * The home-page map: every theorem, grouped by course unit in syllabus order.
+ * The home-page course outline: every theorem, grouped by course unit in syllabus order.
  */
 import { theoremsByUnit } from '../../lib/theorems';
 import TheoremCard from './TheoremCard.astro';
@@ -8,21 +8,21 @@ import TheoremCard from './TheoremCard.astro';
 const groups = await theoremsByUnit();
 ---
 
-<section id="map" class="map">
+<section id="course" class="course">
   <p class="eyebrow">The course, theorem by theorem</p>
-  <h2 class="map__title">Math 171, in the order you learn it</h2>
-  <ol class="map__units">
+  <h2 class="course__title">Math 171, in the order you learn it</h2>
+  <ol class="course__units">
     {
       groups.map(({ unit, theorems }, i) => (
-        <li class="map__unit">
-          <div class="map__unit-head">
-            <span class="map__unit-num">{String(i + 1).padStart(2, '0')}</span>
+        <li class="course__unit">
+          <div class="course__unit-head">
+            <span class="course__unit-num">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3>{unit.title}</h3>
               <p>{unit.weeks}</p>
             </div>
           </div>
-          <div class="map__cards">
+          <div class="course__cards">
             {theorems.map((entry) => (
               <TheoremCard entry={entry} />
             ))}
@@ -34,54 +34,54 @@ const groups = await theoremsByUnit();
 </section>
 
 <style>
-  .map {
+  .course {
     padding-top: 3rem;
   }
-  .map__title {
+  .course__title {
     font-size: var(--text-xl);
     margin-bottom: 2rem;
   }
-  .map__units {
+  .course__units {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
     gap: 2.2rem;
   }
-  .map__unit {
+  .course__unit {
     display: grid;
     gap: 1rem;
     padding-top: 1.6rem;
     border-top: 1px solid var(--rule);
   }
   @media (min-width: 860px) {
-    .map__unit {
+    .course__unit {
       grid-template-columns: 230px 1fr;
       gap: 2rem;
     }
   }
-  .map__unit-head {
+  .course__unit-head {
     display: flex;
     gap: 0.9rem;
     align-items: baseline;
   }
-  .map__unit-num {
+  .course__unit-num {
     font-family: var(--font-sans);
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-3);
   }
-  .map__unit-head h3 {
+  .course__unit-head h3 {
     font-size: var(--text-lg);
     margin: 0;
   }
-  .map__unit-head p {
+  .course__unit-head p {
     font-family: var(--font-sans);
     font-size: var(--text-xs);
     color: var(--ink-3);
     margin: 0.2rem 0 0;
   }
-  .map__cards {
+  .course__cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 1rem;

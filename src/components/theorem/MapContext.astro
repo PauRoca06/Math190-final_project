@@ -1,0 +1,76 @@
+---
+/**
+ * "Where this fits" at the bottom of a theorem page, read from the Map of
+ * Analysis: what the theorem is built on, what it leads to, and a link to the map.
+ */
+import { loadMap, mapHref } from '../../lib/map';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const { data } = await loadMap();
+const byId = new Map(data.nodes.map((n) => [n.id, n]));
+const node = byId.get(id)!;
+const groups = [
+  { title: 'Built on', tone: 'prereq', items: node.requires.map((r) => byId.get(r)!) },
+  { title: 'Leads to', tone: 'consequence', items: node.leadsTo.map((r) => byId.get(r)!) },
+].filter((g) => g.items.length > 0);
+---
+
+<section class="map-context">
+  <h2 class="section-title">Where this fits</h2>
+  <div class="map-context__grid">
+    {
+      groups.map((g) => (
+        <div>
+          <p class={`eyebrow tone-${g.tone}`}>{g.title}</p>
+          <ul>
+            {g.items.map((n) => (
+              <li>
+                <a href={n.page ?? mapHref(n.id)}>{n.title}</a>
+                <span class="map-context__kind">{n.kind}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <a class="btn btn--ghost map-context__cta" href={mapHref(id)}>See it on the Map of Analysis →</a>
+</section>
+
+<style>
+  .map-context__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 820px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: var(--text-lg);
+  }
+  .map-context__kind {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .map-context__cta {
+    display: inline-block;
+    margin-top: 1.6rem;
+    text-decoration: none;
+  }
+</style>

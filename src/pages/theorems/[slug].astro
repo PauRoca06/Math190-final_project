@@ -7,7 +7,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TheoremExplorer from '../../components/theorem/TheoremExplorer';
-import RelatedTheorems from '../../components/theorem/RelatedTheorems.astro';
+import MapContext from '../../components/theorem/MapContext.astro';
 import { UNITS } from '../../data/units';
 import { allTheorems, hasPage, type TheoremEntry } from '../../lib/theorems';
 import { renderRich } from '../../lib/rich';
@@ -29,7 +29,7 @@ const hasBody = Boolean(entry.body?.trim());
   <article class="wrap theorem-page">
     <header class="theorem-page__head">
       <p class="eyebrow">
-        <a href={href('#map')}>{unit.title}</a>
+        <a href={href('#course')}>{unit.title}</a>
         {t.status === 'draft' && <span class="badge badge--draft">Draft</span>}
       </p>
       <h1 class="theorem-page__title">{t.title}</h1>
@@ -58,7 +58,7 @@ const hasBody = Boolean(entry.body?.trim());
       )
     }
 
-    <RelatedTheorems current={entry} />
+    <MapContext id={entry.id} />
   </article>
 </BaseLayout>
 

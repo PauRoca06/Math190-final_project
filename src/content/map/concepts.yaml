@@ -1,0 +1,428 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# THE MAP OF ANALYSIS
+#
+# One entry per concept. `requires` lists what a standard proof uses (for a
+# theorem) or what a definition is built from. Arrows always point from a
+# requirement to the thing that needs it.
+#
+# Rules (checked at build time, with a clear error if broken):
+#   • every id in `requires` / `alsoFrom` must exist
+#   • no cycles
+#   • a requirement may not come from a LATER unit than the concept itself
+#
+# If an id matches a file in src/content/theorems/, the node links to that page.
+# Write statements in `|` or `>-` blocks so LaTeX backslashes and colons are safe.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── The Real Numbers ────────────────────────────────────────────────────────
+
+- id: completeness
+  title: Completeness Axiom
+  kind: axiom
+  unit: foundations
+  statement: >-
+    Every nonempty subset of $\mathbb{R}$ that is bounded above has a least upper bound
+    (supremum) in $\mathbb{R}$.
+  why: >-
+    The one property that separates $\mathbb{R}$ from $\mathbb{Q}$. Almost everything
+    on this map depends on it.
+
+- id: archimedean
+  title: Archimedean Property
+  kind: theorem
+  unit: foundations
+  statement: >-
+    For every $x \in \mathbb{R}$ there is $n \in \mathbb{N}$ with $n > x$.
+    Equivalently, $1/n \to 0$.
+  requires: [completeness]
+
+- id: density-of-rationals
+  title: Density of ℚ
+  kind: theorem
+  unit: foundations
+  statement: >-
+    Between any two real numbers $a < b$ there is a rational number $q$ with $a < q < b$.
+  requires: [archimedean]
+
+- id: nested-intervals
+  title: Nested Interval Property
+  kind: theorem
+  unit: foundations
+  statement: >-
+    If $I_1 \supseteq I_2 \supseteq I_3 \supseteq \cdots$ are nonempty, closed, bounded
+    intervals, then $\bigcap_{n} I_n \neq \varnothing$.
+  requires: [completeness]
+
+- id: uncountability
+  title: ℝ is Uncountable
+  kind: theorem
+  unit: foundations
+  statement: >-
+    There is no surjection $\mathbb{N} \to \mathbb{R}$, whereas $\mathbb{Q}$ is countable.
+  why: >-
+    Choose nested intervals that each avoid one more term of a proposed list; the point
+    in their intersection is on no one's list.
+  requires: [nested-intervals]
+
+# ── Sequences & Limits ──────────────────────────────────────────────────────
+
+- id: convergence
+  title: Convergent Sequence
+  kind: definition
+  unit: sequences
+  statement: >-
+    $a_n \to L$ if for every $\varepsilon > 0$ there is an $N$ such that
+    $|a_n - L| < \varepsilon$ for all $n \ge N$.
+
+- id: monotone-convergence
+  title: Monotone Convergence Theorem
+  kind: theorem
+  unit: sequences
+  statement: >-
+    Every bounded monotone sequence of real numbers converges: an increasing one to its
+    supremum, a decreasing one to its infimum.
+  requires: [completeness, convergence]
+
+- id: limsup
+  title: lim sup and lim inf
+  kind: definition
+  unit: sequences
+  statement: >-
+    $\limsup a_n = \lim_{n \to \infty} \sup_{k \ge n} a_k$ and
+    $\liminf a_n = \lim_{n \to \infty} \inf_{k \ge n} a_k$. They exist in
+    $[-\infty, \infty]$ for every real sequence, and $a_n$ converges iff they are equal and finite.
+  requires: [monotone-convergence]
+
+- id: bolzano-weierstrass
+  title: Bolzano–Weierstrass Theorem
+  kind: theorem
+  unit: sequences
+  statement: >-
+    Every bounded sequence in $\mathbb{R}$ has a convergent subsequence.
+  why: >-
+    Every sequence has a monotone subsequence; if the sequence is bounded, that
+    subsequence converges.
+  requires: [monotone-convergence]
+  alsoFrom: [nested-intervals]
+
+- id: cauchy-sequence
+  title: Cauchy Sequence
+  kind: definition
+  unit: sequences
+  statement: >-
+    $(a_n)$ is Cauchy if for every $\varepsilon > 0$ there is an $N$ such that
+    $|a_m - a_n| < \varepsilon$ for all $m, n \ge N$.
+  why: The terms get close to each other, with no limit named in advance.
+  requires: [convergence]
+
+- id: cauchy-criterion
+  title: Cauchy Criterion
+  kind: theorem
+  unit: sequences
+  statement: >-
+    A sequence of real numbers converges if and only if it is Cauchy.
+  why: It fails in $\mathbb{Q}$, where the decimal truncations of $\sqrt2$ are Cauchy but have no limit.
+  requires: [bolzano-weierstrass, cauchy-sequence]
+
+# ── Series ──────────────────────────────────────────────────────────────────
+
+- id: series
+  title: Infinite Series
+  kind: definition
+  unit: series
+  statement: >-
+    $\sum a_n$ converges if its sequence of partial sums $s_n = a_1 + \cdots + a_n$
+    converges; its sum is $\lim s_n$.
+  requires: [convergence]
+
+- id: comparison-test
+  title: Comparison Test
+  kind: theorem
+  unit: series
+  statement: >-
+    If $0 \le a_n \le b_n$ for all $n$ and $\sum b_n$ converges, then $\sum a_n$ converges.
+  why: The partial sums of $\sum a_n$ increase and are bounded by $\sum b_n$.
+  requires: [series, monotone-convergence]
+
+- id: absolute-convergence
+  title: Absolute Convergence
+  kind: theorem
+  unit: series
+  statement: >-
+    If $\sum |a_n|$ converges, then $\sum a_n$ converges.
+  requires: [series, cauchy-criterion]
+
+- id: alternating-series-test
+  title: Alternating Series Test
+  kind: theorem
+  unit: series
+  statement: >-
+    If $a_n$ is decreasing and $a_n \to 0$, then $\sum (-1)^{n+1} a_n$ converges.
+  why: The even partial sums decrease, the odd ones increase, and they squeeze together.
+  requires: [series, monotone-convergence]
+
+- id: ratio-root-tests
+  title: Ratio & Root Tests
+  kind: theorem
+  unit: series
+  statement: >-
+    If $\limsup |a_n|^{1/n} < 1$, or $a_n \neq 0$ and $\limsup |a_{n+1}/a_n| < 1$,
+    then $\sum a_n$ converges absolutely.
+  why: Eventually the terms are dominated by a convergent geometric series.
+  requires: [comparison-test, limsup]
+
+# ── Continuity ──────────────────────────────────────────────────────────────
+
+- id: continuity
+  title: Limits & Continuity
+  kind: definition
+  unit: continuity
+  statement: >-
+    $f$ is continuous at $c$ if for every $\varepsilon > 0$ there is a $\delta > 0$ such
+    that $|f(x) - f(c)| < \varepsilon$ whenever $|x - c| < \delta$.
+
+- id: sequential-continuity
+  title: Sequential Criterion
+  kind: theorem
+  unit: continuity
+  statement: >-
+    $f$ is continuous at $c$ if and only if $f(x_n) \to f(c)$ for every sequence
+    $x_n \to c$ in the domain.
+  why: Turns questions about functions into questions about sequences.
+  requires: [continuity, convergence]
+
+- id: intermediate-value-theorem
+  title: Intermediate Value Theorem
+  kind: theorem
+  unit: continuity
+  statement: >-
+    If $f$ is continuous on $[a, b]$ and $y$ lies between $f(a)$ and $f(b)$, then
+    $f(c) = y$ for some $c \in [a, b]$.
+  why: Take $c$ to be the supremum of the points where $f$ is still below $y$.
+  requires: [continuity, completeness]
+  alsoFrom: [continuous-image-connected, intervals-connected]
+
+- id: extreme-value-theorem
+  title: Extreme Value Theorem
+  kind: theorem
+  unit: continuity
+  statement: >-
+    If $f$ is continuous on $[a, b]$, then $f$ attains a maximum and a minimum on $[a, b]$.
+  requires: [bolzano-weierstrass, sequential-continuity]
+  alsoFrom: [continuous-image-compact, heine-borel]
+
+- id: uniform-continuity
+  title: Uniform Continuity
+  kind: definition
+  unit: continuity
+  statement: >-
+    $f$ is uniformly continuous if for every $\varepsilon > 0$ there is one $\delta > 0$
+    that works at every point: $|x - y| < \delta \implies |f(x) - f(y)| < \varepsilon$.
+  why: >-
+    $f(x) = 1/x$ on $(0, 1)$ is continuous but not uniformly continuous, because near $0$
+    no single $\delta$ is small enough.
+  requires: [continuity]
+
+# ── Metric Spaces & Compactness ─────────────────────────────────────────────
+
+- id: metric-space
+  title: Metric Space
+  kind: definition
+  unit: metric
+  statement: >-
+    A set $X$ with a distance $d$ such that $d(x, y) \ge 0$ with equality iff $x = y$,
+    $d(x, y) = d(y, x)$, and $d(x, z) \le d(x, y) + d(y, z)$.
+  why: Everything that only uses distances now works in $\mathbb{R}^k$, in function spaces, and beyond.
+
+- id: open-closed-sets
+  title: Open & Closed Sets
+  kind: definition
+  unit: metric
+  statement: >-
+    $U$ is open if every $x \in U$ has a ball $B_r(x) \subseteq U$. $F$ is closed if its
+    complement is open, or equivalently if $F$ contains the limit of every convergent
+    sequence of points of $F$.
+  requires: [metric-space, convergence]
+
+- id: compactness
+  title: Compactness
+  kind: definition
+  unit: metric
+  statement: >-
+    $K$ is compact if every open cover of $K$ has a finite subcover. In a metric space this
+    is equivalent to: every sequence in $K$ has a subsequence converging to a point of $K$.
+  why: The abstract form of "closed and bounded" that makes the proofs work.
+  requires: [open-closed-sets]
+
+- id: connectedness
+  title: Connectedness
+  kind: definition
+  unit: metric
+  statement: >-
+    $E$ is connected if it is not the union of two nonempty separated sets $A$ and $B$,
+    that is, sets with $\overline{A} \cap B = A \cap \overline{B} = \varnothing$.
+  requires: [open-closed-sets]
+
+- id: heine-borel
+  title: Heine–Borel Theorem
+  kind: theorem
+  unit: metric
+  statement: >-
+    A subset of $\mathbb{R}^k$ is compact if and only if it is closed and bounded.
+  why: It fails in general metric spaces. In $\mathbb{Z}$ with the discrete metric, the whole space is closed and bounded but not compact.
+  requires: [compactness, bolzano-weierstrass]
+  alsoFrom: [nested-intervals]
+
+- id: continuous-image-compact
+  title: Continuous Image of a Compact Set
+  kind: theorem
+  unit: metric
+  statement: >-
+    If $f : X \to Y$ is continuous and $K \subseteq X$ is compact, then $f(K)$ is compact.
+  why: Together with Heine–Borel this gives the Extreme Value Theorem in every dimension.
+  requires: [compactness, continuity]
+
+- id: heine-cantor
+  title: Heine–Cantor Theorem
+  kind: theorem
+  unit: metric
+  statement: >-
+    A continuous function on a compact metric space is uniformly continuous.
+  requires: [compactness, uniform-continuity]
+
+- id: continuous-image-connected
+  title: Continuous Image of a Connected Set
+  kind: theorem
+  unit: metric
+  statement: >-
+    If $f : X \to Y$ is continuous and $E \subseteq X$ is connected, then $f(E)$ is connected.
+  requires: [connectedness, continuity]
+
+- id: intervals-connected
+  title: Connected Subsets of ℝ
+  kind: theorem
+  unit: metric
+  statement: >-
+    A subset of $\mathbb{R}$ is connected if and only if it is an interval.
+  requires: [connectedness, completeness]
+
+# ── Differentiation ─────────────────────────────────────────────────────────
+
+- id: derivative
+  title: Derivative
+  kind: definition
+  unit: differentiation
+  statement: >-
+    $f'(c) = \lim_{x \to c} \dfrac{f(x) - f(c)}{x - c}$, when this limit exists.
+  requires: [continuity]
+
+- id: differentiable-continuous
+  title: Differentiable ⇒ Continuous
+  kind: theorem
+  unit: differentiation
+  statement: >-
+    If $f$ is differentiable at $c$, then $f$ is continuous at $c$.
+  why: The converse fails, since $|x|$ is continuous but not differentiable at $0$.
+  requires: [derivative]
+
+- id: interior-extremum
+  title: Interior Extremum Theorem
+  kind: theorem
+  unit: differentiation
+  statement: >-
+    If $f$ has a local maximum or minimum at an interior point $c$ and $f'(c)$ exists,
+    then $f'(c) = 0$.
+  requires: [derivative]
+
+- id: rolle
+  title: Rolle’s Theorem
+  kind: theorem
+  unit: differentiation
+  statement: >-
+    If $f$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then
+    $f'(c) = 0$ for some $c \in (a, b)$.
+  why: The Extreme Value Theorem gives an extremum. If it lies in the interior, the derivative there is $0$.
+  requires: [extreme-value-theorem, interior-extremum]
+
+- id: mean-value-theorem
+  title: Mean Value Theorem
+  kind: theorem
+  unit: differentiation
+  statement: >-
+    If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then
+    $f'(c) = \dfrac{f(b) - f(a)}{b - a}$ for some $c \in (a, b)$.
+  why: Tilt Rolle’s Theorem by subtracting the secant line.
+  requires: [rolle]
+
+- id: monotone-derivative
+  title: Derivatives and Monotonicity
+  kind: theorem
+  unit: differentiation
+  statement: >-
+    If $f' \ge 0$ on an interval, then $f$ is increasing there. If $f' = 0$ on an interval,
+    then $f$ is constant there.
+  requires: [mean-value-theorem]
+
+- id: taylor
+  title: Taylor’s Theorem
+  kind: theorem
+  unit: differentiation
+  statement: >-
+    If $f^{(n-1)}$ is continuous on $[a, b]$ and $f^{(n)}$ exists on $(a, b)$, then for
+    $x_0 \ne x$ in $[a, b]$ there is $\xi$ strictly between them with
+    $f(x) = \sum_{k=0}^{n-1} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + \frac{f^{(n)}(\xi)}{n!}(x - x_0)^n$.
+  why: The Mean Value Theorem is the case $n = 1$.
+  requires: [rolle]
+
+# ── Integration ─────────────────────────────────────────────────────────────
+
+- id: riemann-integral
+  title: Riemann Integral
+  kind: definition
+  unit: integration
+  statement: >-
+    A bounded $f$ on $[a, b]$ is integrable if $\sup_P L(f, P) = \inf_P U(f, P)$, the sup and
+    inf of its lower and upper sums over all partitions $P$; the common value is $\int_a^b f$.
+  requires: [completeness]
+
+- id: riemann-criterion
+  title: Riemann’s Criterion
+  kind: theorem
+  unit: integration
+  statement: >-
+    A bounded $f$ is integrable on $[a, b]$ if and only if for every $\varepsilon > 0$ there
+    is a partition $P$ with $U(f, P) - L(f, P) < \varepsilon$.
+  requires: [riemann-integral]
+
+- id: continuous-integrable
+  title: Continuous Functions are Integrable
+  kind: theorem
+  unit: integration
+  statement: >-
+    If $f$ is continuous on $[a, b]$, then $f$ is Riemann integrable on $[a, b]$.
+  why: >-
+    Uniform continuity makes $f$ vary by less than $\varepsilon$ on every small enough
+    subinterval, so $U - L \le \varepsilon(b - a)$.
+  requires: [riemann-criterion, heine-cantor, heine-borel]
+
+- id: monotone-integrable
+  title: Monotone Functions are Integrable
+  kind: theorem
+  unit: integration
+  statement: >-
+    If $f$ is monotone on $[a, b]$, then $f$ is Riemann integrable on $[a, b]$, even though
+    it may have infinitely many jumps.
+  requires: [riemann-criterion]
+
+- id: fundamental-theorem-calculus
+  title: Fundamental Theorem of Calculus
+  kind: theorem
+  unit: integration
+  statement: >-
+    **(I)** If $f$ is integrable on $[a, b]$ and $F' = f$ on $[a, b]$, then
+    $\int_a^b f = F(b) - F(a)$. **(II)** If $f$ is continuous on $[a, b]$, then
+    $G(x) = \int_a^x f$ is differentiable with $G' = f$.
+  why: >-
+    Part I applies the Mean Value Theorem on each subinterval of a partition. Part II is
+    continuity at the point $x$.
+  requires: [mean-value-theorem, riemann-criterion, continuity]

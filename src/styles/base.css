@@ -69,6 +69,10 @@ code {
   padding: 0 var(--gutter);
 }
 
+.wrap--wide {
+  max-width: 1640px;
+}
+
 .prose {
   max-width: var(--measure);
 }

@@ -102,6 +102,33 @@ export const figureSchema = z.object({
   caption: z.string().optional(),
 });
 
+/* ───────────────────────── Map of Analysis ───────────────────────── */
+
+/**
+ * One node of the concept map (src/content/map/concepts.yaml).
+ * The map is the single source of truth for how results depend on each other.
+ */
+export const conceptSchema = z.object({
+  /** kebab-case; if a theorem file has the same name, the node links to its page. */
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/, 'ids are lowercase-kebab-case'),
+  title: z.string(),
+  kind: z.enum(['axiom', 'definition', 'theorem']),
+  unit: z.enum(UNIT_IDS),
+  /** The precise statement or definition (rich text with $math$). */
+  statement: z.string(),
+  /** Optional one-line intuition, shown under the statement. */
+  why: z.string().optional(),
+  /**
+   * Concepts this one is built on: the results a standard proof uses, or the
+   * notions a definition is made from. Drawn as arrows into this node.
+   */
+  requires: z.array(z.string()).default([]),
+  /** Other routes to the same result (listed in the panel, not drawn). */
+  alsoFrom: z.array(z.string()).default([]),
+});
+
+export type Concept = z.infer<typeof conceptSchema>;
+
 /* ───────────────────────── Theorems ───────────────────────── */
 
 export const counterexampleSchema = z.object({
@@ -151,9 +178,6 @@ export const theoremSchema = z
      * ready   → finished.
      */
     status: z.enum(['planned', 'draft', 'ready']).default('planned'),
-    /** Slugs (file names without .md) of theorems this one relies on. */
-    buildsOn: z.array(z.string()).default([]),
-
     /**
      * The statement as a sentence with hypothesis slots, e.g.
      *   "If $f$ is [[continuous]] on a [[closed]] interval, then [[conclusion]]."

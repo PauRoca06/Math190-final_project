@@ -6,7 +6,6 @@ short: A continuous function on an interval takes every value between any two of
 unit: continuity
 order: 1
 status: draft
-buildsOn: []
 
 statement: >-
   If $f$ is [[continuous]] on an [[interval]] $I$, $a, b \in I$, and $y$ lies between
