@@ -29,7 +29,12 @@ jobs:
         with:
           path: dist
 
+  # Runs only once GitHub Pages is switched on for the repo. Until then the build
+  # job above still runs on every push, and doubles as a check that every content
+  # file is valid. To turn deploying on: Settings → Pages → Source: GitHub Actions,
+  # then Settings → Secrets and variables → Actions → Variables → PAGES_ENABLED = true.
   deploy:
+    if: vars.PAGES_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:

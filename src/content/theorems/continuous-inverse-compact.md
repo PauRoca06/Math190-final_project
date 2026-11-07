@@ -2,7 +2,7 @@
 title: Continuous Inverse on a Compact Space
 short: A continuous bijection out of a compact space has a continuous inverse.
 unit: compactness
-order: 4
+order: 8
 status: draft
 source: Lecture 13 · Thm 44.3
 
@@ -10,7 +10,7 @@ statement: >-
   Let $f : M_1 \to M_2$ be a [[continuous]], [[bijective]] map between metric spaces,
   with $M_1$ [[compact]]. Then [[conclusion]].
 conclusion: >-
-  $f^{-1} : M_2 \to M_1$ is continuous, so $f$ is a homeomorphism
+  $f^{-1} : M_2 \to M_1$ is continuous
 
 hypotheses:
   - id: continuous
@@ -38,9 +38,9 @@ proof:
         space is compact — the set $C$ is compact.
       uses: [compact]
     - text: |
-        By Thm 44.1 — the continuous image of a compact space is compact — the set $f(C)$ is
-        compact.
-      uses: [continuous]
+        The restriction of $f$ to $C$ is still continuous, and $C$ is compact, so by Thm 44.1 —
+        the continuous image of a compact space is compact — the set $f(C)$ is compact.
+      uses: [continuous, compact]
     - text: |
         By Thm 43.7 — every compact subset of a metric space is closed and bounded — the set
         $f(C)$ is closed in $M_2$.

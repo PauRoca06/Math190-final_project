@@ -264,6 +264,29 @@
   color: var(--ink-3);
 }
 
+.proof__note {
+  max-width: var(--measure);
+  margin-bottom: 1.2rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--h2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--h2) 8%, var(--card));
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.proof__note p:last-child {
+  margin-bottom: 0;
+}
+.proof__note-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--h2);
+  margin-bottom: 0.25rem;
+}
 .proof__idea-todo {
   margin-bottom: 1.2rem;
 }

@@ -2,7 +2,7 @@
 title: Boundedness Theorem
 short: A continuous function on a closed bounded interval is bounded.
 unit: continuity
-order: 2
+order: 9
 status: draft
 source: Lecture 8 · Thm 34.3
 

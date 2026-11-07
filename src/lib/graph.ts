@@ -101,6 +101,8 @@ export const LAYOUT = {
   bandHead: 50,
   bandPad: 26,
   sidePad: 40,
+  /** Longest row before a depth wraps onto a second line. */
+  maxPerRow: 5,
 } as const;
 
 export interface PlacedNode {
@@ -112,7 +114,7 @@ export interface PlacedNode {
 export interface Band {
   unit: string;
   title: string;
-  weeks: string;
+  lectures: string;
   index: number;
   top: number;
   height: number;
@@ -141,16 +143,24 @@ export function layoutGraph(g: Graph): MapLayout {
   g.nodes.forEach((n) => depthOf(n.id));
 
   // 2. Rows, top to bottom: (unit, depth). Units without concepts are skipped.
+  //    A depth with more than `maxPerRow` concepts wraps onto extra rows. That is
+  //    safe because concepts at the same depth never depend on one another, so
+  //    every arrow still points downward — and it keeps the map readable at
+  //    ordinary screen widths however large a unit grows.
   const units = UNITS.filter((u) => g.nodes.some((n) => n.unit === u.id));
   const rows: string[][] = [];
   const rowOfUnit: { unit: (typeof units)[number]; first: number; count: number }[] = [];
   for (const unit of units) {
     const inUnit = g.nodes.filter((n) => n.unit === unit.id);
     const maxDepth = Math.max(...inUnit.map((n) => depth.get(n.id)!));
-    rowOfUnit.push({ unit, first: rows.length, count: maxDepth + 1 });
+    const first = rows.length;
     for (let d = 0; d <= maxDepth; d++) {
-      rows.push(inUnit.filter((n) => depth.get(n.id) === d).map((n) => n.id));
+      const atDepth = inUnit.filter((n) => depth.get(n.id) === d).map((n) => n.id);
+      const lines = Math.ceil(atDepth.length / L.maxPerRow);
+      const per = Math.ceil(atDepth.length / lines); // spread evenly: 7 → 4 + 3, not 5 + 2
+      for (let k = 0; k < atDepth.length; k += per) rows.push(atDepth.slice(k, k + per));
     }
+    rowOfUnit.push({ unit, first, count: rows.length - first });
   }
 
   // 3. Order within rows: a few up/down sweeps of the barycenter heuristic.
@@ -184,7 +194,7 @@ export function layoutGraph(g: Graph): MapLayout {
   let top = 0;
   rowOfUnit.forEach(({ unit, first, count }, index) => {
     const height = L.bandHead + count * L.rowH + L.bandPad - (L.rowH - L.nodeH);
-    bands.push({ unit: unit.id, title: unit.title, weeks: unit.weeks, index, top, height });
+    bands.push({ unit: unit.id, title: unit.title, lectures: unit.lectures, index, top, height });
     for (let r = 0; r < count; r++) {
       const y = top + L.bandHead + r * L.rowH + L.nodeH / 2;
       for (const id of rows[first + r]) positions[id] = { id, x: xOf.get(id)!, y };

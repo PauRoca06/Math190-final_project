@@ -28,6 +28,7 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const hasHypotheses = theorem.hypotheses.length > 0;
   const droppedIndex = theorem.hypotheses.findIndex((h) => h.id === dropped);
   const droppedHyp = droppedIndex >= 0 ? theorem.hypotheses[droppedIndex] : null;
   const isRevealed = dropped ? Boolean(revealed[dropped]) : false;
@@ -56,21 +57,25 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
             onHover={setHovered}
           />
           <p className="explorer__hint">
-            {droppedHyp
-              ? 'One hypothesis is off. Click it again (or press Esc) to restore it.'
-              : 'Each coloured phrase is a hypothesis. Click one to drop it.'}
+            {!hasHypotheses
+              ? 'This result has no hypotheses to drop: it holds with no conditions attached.'
+              : droppedHyp
+                ? 'One hypothesis is off. Click it again (or press Esc) to restore it.'
+                : 'Each coloured phrase is a hypothesis. Click one to drop it.'}
           </p>
         </div>
       )}
 
-      <Stage
-        theorem={theorem}
-        dropped={droppedHyp}
-        revealed={isRevealed}
-        brokenSteps={dropped ? stepsUsing(theorem, dropped) : []}
-        onReveal={() => dropped && setRevealed((r) => ({ ...r, [dropped]: true }))}
-        onRestore={restore}
-      />
+      {hasHypotheses && (
+        <Stage
+          theorem={theorem}
+          dropped={droppedHyp}
+          revealed={isRevealed}
+          brokenSteps={dropped ? stepsUsing(theorem, dropped) : []}
+          onReveal={() => dropped && setRevealed((r) => ({ ...r, [dropped]: true }))}
+          onRestore={restore}
+        />
+      )}
 
       <ProofSteps theorem={theorem} dropped={isRevealed ? dropped : null} hovered={hovered} />
     </div>

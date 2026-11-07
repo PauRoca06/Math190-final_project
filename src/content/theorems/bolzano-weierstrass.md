@@ -2,7 +2,7 @@
 title: Bolzano–Weierstrass Theorem
 short: Every bounded sequence of real numbers has a convergent subsequence.
 unit: sequences
-order: 2
+order: 13
 status: draft
 source: Lecture 4 · Thm 18.1
 
@@ -46,11 +46,12 @@ proof:
         The left endpoints $c_k$ increase and never pass $d$; the right endpoints $d_k$
         decrease and never fall below $c$. So both are monotone and bounded, and the Monotone
         Convergence Theorem — a monotone bounded sequence converges — gives each of them a
-        limit. Call the limits $L$ and $M$.
+        limit. Call the limits $L$ and $L'$.
       uses: [bounded, real]
     - text: |
-        Their difference is $M - L = \lim_k (d_k - c_k) = \lim_k \dfrac{d-c}{2^k} = 0$, so the
-        two limits are in fact the same number.
+        By the algebra of limits (the limit of a difference is the difference of the limits),
+        $L' - L = \lim_k (d_k - c_k) = \lim_k (d - c)\left(\tfrac12\right)^k$, and this is $0$ by
+        Thm 16.3 ($a^n \to 0$ when $|a| < 1$). So the two limits are the same number.
       uses: [real]
     - text: |
         Each chosen term is trapped between the endpoints, $c_k \le a_{n_k} \le d_k$, and both

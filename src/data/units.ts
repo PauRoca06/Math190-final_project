@@ -2,16 +2,17 @@
  * Course units, following the order of the Math 171 lectures.
  * Every theorem and map concept's `unit` field must be one of these ids.
  *
- * `lectures` is the lecture range the unit covers, shown on the map and the
- * course outline.
+ * `lectures` is the range of lectures the unit's results come from, shown on the
+ * map and the course outline. The ranges overlap where a lecture ended one topic
+ * and began the next.
  */
 export const UNITS = [
-  { id: 'reals', title: 'The Real Numbers', weeks: 'Lectures 1–2' },
-  { id: 'sequences', title: 'Sequences', weeks: 'Lectures 3–5' },
-  { id: 'series', title: 'Infinite Series', weeks: 'Lectures 5–6' },
-  { id: 'continuity', title: 'Limits & Continuity on ℝ', weeks: 'Lectures 7–8' },
-  { id: 'metric', title: 'Metric Spaces', weeks: 'Lectures 8–11' },
-  { id: 'compactness', title: 'Compactness & Connectedness', weeks: 'Lectures 12–13' },
+  { id: 'reals', title: 'Sets and the Real Numbers', lectures: 'Lectures 1–2' },
+  { id: 'sequences', title: 'Sequences', lectures: 'Lectures 2–5' },
+  { id: 'series', title: 'Infinite Series', lectures: 'Lectures 5–6' },
+  { id: 'continuity', title: 'Limits & Continuity on ℝ', lectures: 'Lectures 7–8' },
+  { id: 'metric', title: 'Metric Spaces', lectures: 'Lectures 8–12' },
+  { id: 'compactness', title: 'Compactness & Connectedness', lectures: 'Lectures 12–13' },
 ] as const;
 
 export type UnitId = (typeof UNITS)[number]['id'];

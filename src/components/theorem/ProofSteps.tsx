@@ -15,7 +15,18 @@ interface Props {
 
 export function ProofSteps({ theorem, dropped, hovered }: Props) {
   const proof = theorem.proof;
-  if (!proof || proof.steps.length === 0) return null;
+  if (!proof || proof.steps.length === 0) {
+    return (
+      <section className="proof" aria-labelledby="proof-heading">
+        <h2 id="proof-heading" className="section-title">
+          Proof, step by step
+        </h2>
+        <p className="todo-box">
+          <strong>Proof — to be written.</strong> Not yet transcribed for this page.
+        </p>
+      </section>
+    );
+  }
   const index = new Map(theorem.hypotheses.map((h, i) => [h.id, i]));
   const label = (id: string) => theorem.hypotheses[index.get(id)!].label;
 
@@ -34,6 +45,12 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
           <strong>Idea — to be written.</strong> A short paragraph saying what makes the proof work,
           before the steps below.
         </p>
+      )}
+      {proof.note && (
+        <div className="proof__note">
+          <span className="proof__note-label">Source of this proof</span>
+          <Rich block text={proof.note} />
+        </div>
       )}
       <ol className="proof__steps">
         {proof.steps.map((step, i) => {

@@ -19,6 +19,18 @@
 
 # ══ THE REAL NUMBERS ════════════════════════════════════════════ Lectures 1–2
 
+- id: de-morgan
+  title: De Morgan's Laws
+  kind: theorem
+  unit: reals
+  source: Lecture 1 · Thm 1.6
+  statement: >-
+    For subsets $A, B$ of a universe $U$, with $X' = U \setminus X$ denoting the
+    complement: $(A \cup B)' = A' \cap B'$ and $(A \cap B)' = A' \cup B'$.
+  why: >-
+    Complements swap unions and intersections. In Lecture 11 this is what turns every
+    fact about closed sets into the matching fact about open sets.
+
 - id: field-order-axioms
   title: Ordered Field Axioms
   kind: axiom
@@ -46,6 +58,27 @@
     The single axiom that separates $\mathbb{R}$ from $\mathbb{Q}$, and the root of
     almost every theorem on this map. In $\mathbb{Q}$ the set
     $\{r : r^2 < 2\}$ is bounded above but has no least upper bound.
+
+- id: field-basics
+  title: First Consequences of the Axioms
+  kind: theorem
+  unit: reals
+  source: Lecture 1 · Thm 3.3
+  statement: The additive identity $0$ is unique, and $x \cdot 0 = 0$ for every $x \in \mathbb{R}$.
+  requires: [field-order-axioms]
+
+- id: order-properties
+  title: Properties of the Order
+  kind: theorem
+  unit: reals
+  source: Lecture 1 · Thm 4.2
+  statement: >-
+    $1 > 0$; if $x > y$ and $y > z$ then $x > z$; if $x > y$ then $x + z > y + z$; if $x > y$
+    and $z > 0$ then $xz > yz$; and if $x > y$ and $z < 0$ then $xz < yz$.
+  why: >-
+    Here $x > y$ means $x - y \in P$. Every manipulation of an inequality in the course
+    comes back to these five rules.
+  requires: [field-order-axioms, field-basics]
 
 - id: sup-inf
   title: Supremum and Infimum
@@ -76,7 +109,7 @@
   statement: >-
     Every non-empty subset of $\mathbb{R}$ that is bounded below has a greatest lower bound.
   why: Apply the Completeness Axiom to the set of its lower bounds, or to $-S$.
-  requires: [completeness, sup-inf]
+  requires: [completeness, sup-inf, order-properties]
 
 - id: triangle-inequality
   title: Triangle Inequality
@@ -85,7 +118,7 @@
   source: Lecture 1 · Thm 4.5
   statement: For all $x, y \in \mathbb{R}$, $|x + y| \le |x| + |y|$.
   why: The workhorse of every $\varepsilon$ estimate in the course.
-  requires: [field-order-axioms]
+  requires: [field-order-axioms, order-properties]
 
 - id: naturals
   title: The Natural Numbers
@@ -113,12 +146,12 @@
   title: Archimedean Property
   kind: theorem
   unit: reals
-  source: Lecture 2 · Cor to Thm 6.11
+  source: Lecture 2 · Corollary to Thm 6.11
   statement: For every real $\varepsilon > 0$ there is $n \in \mathbb{N}$ with $\tfrac1n < \varepsilon$.
   why: >-
     Otherwise $\tfrac1n \ge \varepsilon$ for all $n$, which forces
     $\tfrac1\varepsilon \ge n$ for all $n$ and bounds $\mathbb{N}$.
-  requires: [n-unbounded]
+  requires: [n-unbounded, order-properties]
 
 - id: sqrt2-irrational
   title: √2 is Irrational
@@ -137,13 +170,13 @@
   source: Lecture 2 · Thm 7.8
   statement: If $a < b$ are real, there is a rational $r$ with $a < r < b$.
   why: Choose $n$ with $\tfrac1n < b - a$, then step through multiples of $\tfrac1n$.
-  requires: [archimedean]
+  requires: [archimedean, n-unbounded]
 
 - id: nth-roots
   title: Existence of nth Roots
   kind: theorem
   unit: reals
-  source: Lecture 4 · Thm 7.5
+  source: Lecture 2 and Lecture 4 · Thm 7.5
   statement: >-
     If $0 \le a \in \mathbb{R}$ and $n \in \mathbb{N}$, there is $0 \le b \in \mathbb{R}$
     with $b^n = a$.
@@ -152,6 +185,18 @@
     shows completeness really does add new numbers.
   requires: [completeness, sup-inf]
 
+- id: q-not-complete
+  title: ℚ is Not Complete
+  kind: theorem
+  unit: reals
+  source: Lecture 2 · Remark after Thm 7.8
+  statement: >-
+    The set $\{r \in \mathbb{Q} : r < \sqrt2\}$ is non-empty and bounded above, but it has
+    no least upper bound in $\mathbb{Q}$.
+  why: >-
+    $\mathbb{Q}$ satisfies every one of the axioms A1–A12 and still fails A13. So the
+    Completeness Axiom is genuinely new information, not a consequence of the rest.
+  requires: [sqrt2-irrational, density-q, nth-roots, sup-inf]
 # ══ SEQUENCES ═══════════════════════════════════════════════════ Lectures 3–5
 
 - id: sequence-limit
@@ -166,6 +211,15 @@
     Read it as a game: you name $\varepsilon$, the sequence must produce an $N$ beyond
     which it stays inside the band $(L - \varepsilon, L + \varepsilon)$.
   requires: [field-order-axioms]
+
+- id: one-over-n
+  title: 1/n → 0
+  kind: theorem
+  unit: sequences
+  source: Lecture 3 · Lemma, Ch 10
+  statement: $\lim_{n \to \infty} \tfrac1n = 0$.
+  why: The first limit computed from the definition, and it is the Archimedean Property in disguise.
+  requires: [sequence-limit, archimedean]
 
 - id: limit-unique
   title: Limits are Unique
@@ -211,7 +265,7 @@
   requires: [sequence-limit, triangle-inequality]
 
 - id: convergent-bounded
-  title: Convergent ⟹ Bounded
+  title: Convergent Sequences are Bounded
   kind: theorem
   unit: sequences
   source: Lecture 3 · Thm 13.2
@@ -220,6 +274,26 @@
     Past some $N$ the terms sit within $1$ of $L$; the finitely many earlier terms are
     bounded because a finite set has a maximum.
   requires: [sequence-limit, triangle-inequality]
+
+- id: bounded-times-null
+  title: Bounded × Null is Null
+  kind: theorem
+  unit: sequences
+  source: Lecture 2 · Thm 13.3
+  statement: >-
+    If $\{a_n\}$ is bounded and $\lim_{n \to \infty} b_n = 0$, then
+    $\lim_{n \to \infty} a_n b_n = 0$.
+  requires: [sequence-limit]
+
+- id: limits-preserve-order
+  title: Limits Preserve Inequalities
+  kind: theorem
+  unit: sequences
+  source: Lecture 2 · Thm 14.2
+  statement: >-
+    If $\lim a_n = L$, $\lim b_n = M$ and $a_n \le b_n$ for every $n \in \mathbb{N}$, then
+    $L \le M$.
+  requires: [sequence-limit]
 
 - id: squeeze
   title: Squeeze Theorem
@@ -250,7 +324,15 @@
   why: >-
     For $0 < a < 1$ the sequence decreases and is bounded, so it has a limit $L$ with
     $L = aL$, forcing $L = 0$. The general case follows by the Squeeze Theorem.
-  requires: [monotone-convergence, squeeze]
+  requires: [monotone-convergence, squeeze, algebra-of-limits, subsequence-limit]
+
+- id: root-to-one
+  title: a^(1/n) → 1
+  kind: theorem
+  unit: sequences
+  source: Lecture 4 · Ch 16
+  statement: If $a > 0$, then $\lim_{n \to \infty} a^{1/n} = 1$.
+  requires: [monotone-convergence, algebra-of-limits, subsequence-limit, limit-unique, limits-preserve-order, nth-roots]
 
 - id: eulers-number
   title: The Number e
@@ -293,7 +375,7 @@
   title: Cauchy Criterion
   kind: theorem
   unit: sequences
-  source: Lecture 4 · Thm 19.3
+  source: Lecture 4 · Thm 19.1 and Thm 19.3
   statement: A sequence of real numbers converges if and only if it is Cauchy.
   why: >-
     A Cauchy sequence is bounded, so Bolzano–Weierstrass gives a convergent
@@ -320,11 +402,11 @@
   title: Convergence via lim sup and lim inf
   kind: theorem
   unit: sequences
-  source: Lecture 5 · Thm 21.4
+  source: Lecture 5 · Ch 20–21
   statement: >-
     If $\lim a_n = L$ then $\liminf a_n = \limsup a_n = L$; conversely, if
     $\limsup a_n = \liminf a_n = L$ is finite then $\lim a_n = L$.
-  requires: [limsup-liminf]
+  requires: [limsup-liminf, squeeze]
 
 # ══ INFINITE SERIES ═════════════════════════════════════════════ Lectures 5–6
 
@@ -350,7 +432,7 @@
   why: >-
     $a_{n+1} = s_{n+1} - s_n$, and both partial sums tend to the same limit. The converse
     is famously false.
-  requires: [series, algebra-of-limits]
+  requires: [series, algebra-of-limits, subsequence-limit]
 
 - id: geometric-series
   title: Geometric Series
@@ -362,7 +444,7 @@
   why: >-
     Telescoping gives $s_n = \frac{1-r^n}{1-r}$; the rest is $r^n \to 0$. Nearly every
     convergence test ends by comparing with this series.
-  requires: [series, geometric-null]
+  requires: [series, geometric-null, algebra-of-limits, term-test]
 
 - id: series-algebra
   title: Algebra of Series
@@ -375,7 +457,7 @@
   requires: [series, algebra-of-limits]
 
 - id: nonneg-bounded
-  title: Non-negative Series Converge iff Bounded
+  title: Non-negative Series Converge Exactly When Bounded
   kind: theorem
   unit: series
   source: Lecture 5 · Thm 24.1
@@ -386,6 +468,25 @@
     With non-negative terms the partial sums increase, so this is the Monotone
     Convergence Theorem restated for series.
   requires: [series, monotone-convergence]
+
+- id: harmonic-diverges
+  title: The Harmonic Series Diverges
+  kind: theorem
+  unit: series
+  source: Lecture 5 · Ch 24
+  statement: $\sum_{n=1}^\infty \dfrac1n$ diverges.
+  why: >-
+    Its terms tend to $0$, so the Term Test cannot detect this. Grouping the terms in
+    blocks of length $2^k$ shows the partial sums grow without bound.
+  requires: [nonneg-bounded]
+
+- id: p-series
+  title: p-Series
+  kind: theorem
+  unit: series
+  source: Lecture 5 · Ch 24
+  statement: If $p > 1$, then $\sum_{n=1}^\infty \dfrac{1}{n^p}$ converges.
+  requires: [nonneg-bounded]
 
 - id: alternating-series-test
   title: Alternating Series Test
@@ -410,7 +511,7 @@
   why: >-
     Split $a_n$ into positive and negative parts $p_n, q_n \ge 0$; both series converge by
     comparison, and $\sum a_n = \sum p_n - \sum q_n$.
-  requires: [series, nonneg-bounded, series-algebra, triangle-inequality]
+  requires: [series, nonneg-bounded, series-algebra, triangle-inequality, limits-preserve-order]
 
 - id: comparison-test
   title: Comparison Test
@@ -419,7 +520,9 @@
   source: Lecture 6 · Thm 26.3
   statement: >-
     Suppose $|a_n| \le |b_n|$ for all $n$. If $\sum b_n$ converges absolutely then so does
-    $\sum a_n$; equivalently, if $\sum a_n$ diverges then so does $\sum b_n$.
+    $\sum a_n$; equivalently, if $\sum a_n$ does not converge absolutely, neither does
+    $\sum b_n$. (The lecture's part (ii), "if $\sum a_n$ diverges then $\sum b_n$ diverges",
+    is false.)
   why: The partial sums of $\sum |a_n|$ are bounded by $\sum |b_n|$, so Thm 24.1 applies.
   requires: [nonneg-bounded]
 
@@ -431,7 +534,7 @@
   statement: >-
     If $\{b_n\}$ is bounded and $\sum a_n$ converges absolutely, then $\sum a_n b_n$
     converges absolutely.
-  requires: [comparison-test]
+  requires: [comparison-test, series-algebra]
 
 - id: ratio-test
   title: Ratio Test
@@ -444,7 +547,7 @@
   why: >-
     For $L < 1$ pick $M \in (L, 1)$; past some $N$ the terms are dominated by the
     geometric series $|a_N| \sum M^n$.
-  requires: [comparison-test, geometric-series]
+  requires: [comparison-test, geometric-series, term-test]
 
 - id: root-test
   title: Root Test
@@ -457,7 +560,7 @@
   why: >-
     Stronger than the ratio test, because $\limsup$ exists even when the ratios do not
     settle down.
-  requires: [comparison-test, geometric-series, limsup-liminf]
+  requires: [comparison-test, geometric-series, limsup-liminf, term-test]
 
 - id: power-series
   title: Power Series
@@ -479,7 +582,7 @@
     $0 < L < \infty$, and $R = \infty$ if $L = 0$. Then $\sum a_n (x - t)^n$ converges
     absolutely when $|x - t| < R$ and diverges when $|x - t| > R$.
   why: Apply the root test to the terms $a_n(x-t)^n$ and solve $|x-t|\,L < 1$.
-  requires: [power-series, root-test, limsup-liminf]
+  requires: [power-series, root-test, limsup-liminf, term-test]
 
 # ══ LIMITS & CONTINUITY ON ℝ ════════════════════════════════════ Lectures 7–8
 
@@ -518,7 +621,7 @@
   why: >-
     The bridge between the two halves of the course: it turns every theorem about
     sequences into a theorem about functions.
-  requires: [function-limit, sequence-limit]
+  requires: [function-limit, sequence-limit, one-over-n]
 
 - id: function-limit-algebra
   title: Algebra of Function Limits
@@ -530,7 +633,7 @@
     $\lim_{x \to a} |f(x)| = |L|$, $\lim_{x \to a} cf(x) = cL$ and
     $\lim_{x \to a} (f + g)(x) = L + M$.
   why: Proved by passing to sequences and quoting the algebra of limits.
-  requires: [function-limit-sequential, algebra-of-limits]
+  requires: [function-limit-sequential, algebra-of-limits, triangle-inequality]
 
 - id: one-sided-limits
   title: One-sided Limits
@@ -574,8 +677,10 @@
   unit: continuity
   source: Lecture 7 · Thm 33.2
   statement: >-
-    If $f$ and $g$ are continuous at $a$, so are $|f|$, $f + g$, $f - g$ and $f \cdot g$.
-  requires: [continuity, function-limit-algebra]
+    If $f$ and $g$ are continuous at $a$, so are $|f|$, $f + g$, $f - g$ and $f \cdot g$,
+    and $f/g$ when $g(a) \ne 0$. (The lecture lists all but the quotient, which its proof
+    of the Extreme Value Theorem needs.)
+  requires: [continuity, function-limit-algebra, function-limit-sequential, algebra-of-limits]
 
 - id: continuity-composition
   title: Composition of Continuous Functions
@@ -600,7 +705,7 @@
   why: >-
     Take $\varepsilon = 1$: near $c$ the values sit within $1$ of $f(c)$. Small but
     essential — it is the local fact that compactness turns into a global one.
-  requires: [continuity-epsilon-delta]
+  requires: [continuity-epsilon-delta, triangle-inequality]
 
 - id: heine-borel-interval
   title: Heine–Borel Theorem
@@ -663,11 +768,18 @@
   statement: >-
     A **norm** on a real vector space $V$ satisfies (N1) $\|v\| \ge 0$ with equality iff
     $v = 0$, (N2) $\|\lambda v\| = |\lambda|\,\|v\|$, and (N3) $\|v + w\| \le \|v\| + \|w\|$.
-    Then $d(v,w) = \|v - w\|$ is a metric on $V$.
   why: >-
     Examples on $\mathbb{R}^n$: $\|x\|_1 = \sum |x_i|$, $\|x\|_2 = (\sum |x_i|^2)^{1/2}$,
     $\|x\|_\infty = \max_i |x_i|$.
   requires: [metric-space]
+
+- id: norm-metric
+  title: A Norm Defines a Metric
+  kind: theorem
+  unit: metric
+  source: Lecture 8 · Lemma, Ch 69
+  statement: If $\|\cdot\|$ is a norm on $V$, then $d(v,w) = \|v - w\|$ is a metric on $V$.
+  requires: [normed-space, metric-space]
 
 - id: inner-product-space
   title: Inner Product Space
@@ -695,6 +807,29 @@
     It is what makes $\|\cdot\|_2$ satisfy the triangle inequality.
   requires: [inner-product-space]
 
+- id: norm-from-inner-product
+  title: An Inner Product Defines a Norm
+  kind: theorem
+  unit: metric
+  source: Lecture 9 · Corollary to Thm 71.4
+  statement: >-
+    If $\langle \cdot, \cdot \rangle$ is an inner product on $V$, then
+    $\|v\| = \langle v, v \rangle^{1/2}$ is a norm on $V$.
+  why: >-
+    The triangle inequality for this norm is exactly where Cauchy–Schwarz is needed.
+  requires: [inner-product-space, normed-space, cauchy-schwarz]
+
+- id: ell2-products
+  title: Products of ℓ² Sequences are Summable
+  kind: theorem
+  unit: metric
+  source: Lecture 9 · Lemma, Ch 71
+  statement: >-
+    Let $\ell^2$ be the set of real sequences with $\sum |a_n|^2 < \infty$. If $\{a_n\}$ and
+    $\{b_n\}$ are in $\ell^2$, then $\sum_{n=1}^\infty a_n b_n$ converges absolutely.
+  why: This is what makes $\langle a, b \rangle = \sum a_n b_n$ a well-defined inner product on $\ell^2$.
+  requires: [cauchy-schwarz, nonneg-bounded]
+
 - id: metric-sequence
   title: Sequences in a Metric Space
   kind: definition
@@ -717,8 +852,7 @@
     A sequence $\{a^{(k)}\}$ in $\mathbb{R}^n$ converges to $a$ if and only if
     $\lim_{k \to \infty} a_j^{(k)} = a_j$ for each coordinate $j$.
   why: >-
-    One direction needs $|a_j^{(k)} - a_j| \le d(a^{(k)}, a)$; the other splits
-    $\varepsilon$ into $\varepsilon/\sqrt{n}$ per coordinate. It fails in $\ell^2$.
+    One direction needs $|a_j^{(k)} - a_j| \le d(a^{(k)}, a)$; the other splits $\varepsilon$ into $\varepsilon/\sqrt{n}$ per coordinate.
   requires: [metric-sequence]
 
 - id: limit-point-closure
@@ -749,14 +883,14 @@
   title: Operations on Closed Sets
   kind: theorem
   unit: metric
-  source: Lecture 10 · Thm 38.4–38.8
+  source: Lecture 10 · Thm 38.4, Cor 38.7, Thm 38.8
   statement: >-
     $M$, $\varnothing$ and every one-point set are closed; a **finite** union of closed
-    sets is closed; and an **arbitrary** intersection of closed sets is closed.
+    sets is closed, so every finite set is closed; and an **arbitrary** intersection of
+    closed sets is closed.
   why: >-
-    Infinite unions can fail: $\bigcup_{n} \{1/n\}$ is not closed, since $0$ is a limit
-    point that is missing.
-  requires: [closed-set]
+    Unions and intersections behave differently here, and the difference is exactly the word "finite".
+  requires: [closed-set, subsequence-limit]
 
 - id: open-set
   title: Open Set
@@ -781,7 +915,7 @@
   requires: [open-set]
 
 - id: open-closed-duality
-  title: Open ⟺ Closed Complement
+  title: Open Sets and Closed Complements
   kind: theorem
   unit: metric
   source: Lecture 11 · Thm 39.5
@@ -789,18 +923,19 @@
   why: >-
     The dictionary that lets every statement about open sets be read as one about closed
     sets, and back.
-  requires: [open-set, closed-set]
+  requires: [open-set, closed-set, one-over-n]
 
 - id: open-operations
   title: Operations on Open Sets
   kind: theorem
   unit: metric
-  source: Lecture 11 · Thm 39.6
+  source: Lecture 11 · Thm 39.3 and Thm 39.6
   statement: >-
-    A **finite** intersection of open sets is open, and an **arbitrary** union of open
-    sets is open. So the open sets of a metric space form a topology.
+    $M$ and $\varnothing$ are open; a **finite** intersection of open sets is open; and an
+    **arbitrary** union of open sets is open. So the open sets of a metric space form a
+    topology.
   why: De Morgan plus the corresponding facts about closed sets.
-  requires: [open-closed-duality, closed-operations]
+  requires: [open-closed-duality, closed-operations, de-morgan]
 
 - id: metric-continuity
   title: Continuity between Metric Spaces
@@ -822,6 +957,26 @@
     sequence $x_n \to x$.
   requires: [metric-continuity, metric-sequence]
 
+- id: distance-continuous
+  title: Distance is Continuous
+  kind: theorem
+  unit: metric
+  source: Lecture 11 · Ch 40
+  statement: >-
+    For any point $a$ of a metric space $(M,d)$, the function $f : M \to \mathbb{R}$,
+    $f(x) = d(a,x)$, is continuous.
+  requires: [metric-continuity]
+
+- id: metric-continuity-algebra
+  title: Algebra of Continuous Real Functions
+  kind: theorem
+  unit: metric
+  source: Lecture 11 · Thm 40.4
+  statement: >-
+    If $f, g : (M,d) \to \mathbb{R}$ are continuous, then so are $|f|$, $f + g$, $f \cdot g$,
+    $af$ for $a \in \mathbb{R}$, and $f/g$ where $g$ is never $0$.
+  requires: [metric-sequential-continuity, algebra-of-limits, triangle-inequality]
+
 - id: topological-continuity
   title: Topological Characterisation of Continuity
   kind: theorem
@@ -833,7 +988,20 @@
   why: >-
     Continuity with no $\varepsilon$ and no $\delta$ — the form that generalises past
     metric spaces altogether. Note it is about *preimages*: images of open sets need not be open.
-  requires: [metric-continuity, open-set, closed-set, metric-sequential-continuity]
+  requires: [metric-continuity, metric-sequential-continuity, open-ball-open, open-closed-duality]
+
+- id: metric-composition
+  title: Composition of Continuous Maps
+  kind: theorem
+  unit: metric
+  source: Lecture 11 · Cor 40.6
+  statement: >-
+    If $g : M_1 \to M_2$ and $f : M_2 \to M_3$ are continuous maps between metric spaces,
+    then $f \circ g : M_1 \to M_3$ is continuous.
+  why: >-
+    With the open-set description of continuity this is one line; compare the
+    $\varepsilon$–$\delta$ proof of Thm 33.4.
+  requires: [topological-continuity]
 
 - id: relative-metric
   title: Relative Metric
@@ -857,7 +1025,7 @@
     For $X \subset M$: $C \subset X$ is relatively closed iff $C = X \cap C_1$ for some
     closed $C_1 \subset M$; and $U \subset X$ is relatively open iff $U = X \cap U_1$ for
     some open $U_1 \subset M$.
-  requires: [relative-metric, open-set, closed-set]
+  requires: [relative-metric, open-ball-open, open-operations, open-closed-duality]
 
 # ══ COMPACTNESS & CONNECTEDNESS ═════════════════════════════════ Lectures 12–13
 
@@ -892,12 +1060,12 @@
   unit: compactness
   source: Lecture 12 · Thm 42.6
   statement: >-
-    If $(M,d)$ is compact and $f : M \to \mathbb{R}$ is continuous, then $f$ is bounded
+    If $(M,d)$ is a non-empty compact metric space and $f : M \to \mathbb{R}$ is continuous, then $f$ is bounded
     and attains a maximum and a minimum.
   why: >-
     The Extreme Value Theorem again, now with "closed bounded interval" replaced by
     "compact" — the hypothesis that was doing the work all along.
-  requires: [compactness, metric-continuity, sup-inf]
+  requires: [compactness, metric-continuity, metric-continuity-algebra, sup-inf, completeness]
   alsoFrom: [continuous-image-compact, compact-closed-bounded]
 
 - id: sequential-compactness
@@ -911,7 +1079,7 @@
   requires: [metric-sequence, subsequence]
 
 - id: compact-iff-seq-compact
-  title: Compact ⟺ Sequentially Compact
+  title: Compact if and only if Sequentially Compact
   kind: theorem
   unit: compactness
   source: Lecture 12 · Thm 43.5
@@ -923,15 +1091,15 @@
   requires: [compactness, sequential-compactness]
 
 - id: compact-closed-bounded
-  title: Compact ⟹ Closed and Bounded
+  title: Compact Sets are Closed and Bounded
   kind: theorem
   unit: compactness
-  source: Lecture 13 · Thm 43.7
+  source: Lecture 12 and Lecture 13 · Thm 43.7
   statement: If $C$ is a compact subset of a metric space $(M,d)$, then $C$ is closed and bounded.
   why: >-
     The converse is false in general metric spaces — which is exactly what makes
     Thm 43.9 a statement about $\mathbb{R}^n$ and not about metric spaces.
-  requires: [compact-iff-seq-compact, closed-set]
+  requires: [compact-iff-seq-compact, closed-set, n-unbounded, subsequence-limit, limit-unique]
 
 - id: closed-subset-compact
   title: Closed Subsets of Compact Spaces
@@ -945,12 +1113,11 @@
   title: Heine–Borel in ℝⁿ
   kind: theorem
   unit: compactness
-  source: Lecture 13 · Thm 43.9
+  source: Lecture 13 · Thm 43.9, with Thm 43.7
   statement: A subset of $\mathbb{R}^n$ is compact if and only if it is closed and bounded.
   why: >-
-    The converse direction extracts a convergent subsequence one coordinate at a time by
-    Bolzano–Weierstrass — which is why this is special to $\mathbb{R}^n$.
-  requires: [compact-closed-bounded, bolzano-weierstrass, coordinatewise-convergence]
+    The converse direction extracts a convergent subsequence one coordinate at a time by Bolzano–Weierstrass — this is where $\mathbb{R}^n$ is used.
+  requires: [compact-closed-bounded, compact-iff-seq-compact, bolzano-weierstrass, coordinatewise-convergence]
 
 - id: continuous-image-compact
   title: Continuous Image of a Compact Space
@@ -973,8 +1140,7 @@
     If $f : M_1 \to M_2$ is continuous and bijective and $M_1$ is compact, then $f^{-1}$
     is continuous.
   why: >-
-    Without compactness it fails: $f : [0,1) \cup \{2\} \to [0,1]$ with $f(x) = x$ and
-    $f(2) = 1$ is a continuous bijection whose inverse is not continuous.
+    A continuous bijection need not have a continuous inverse; compactness is what rules out the inverse tearing things apart.
   requires: [continuous-image-compact, closed-subset-compact, compact-closed-bounded, topological-continuity]
 
 - id: uniform-continuity
@@ -987,8 +1153,7 @@
     one $\delta > 0$ such that $d_1(x,y) < \delta$ implies $d_2(f(x), f(y)) < \varepsilon$
     for all $x, y$.
   why: >-
-    The $\delta$ may not depend on the point. $x \mapsto x^2$ on $\mathbb{R}$ is continuous
-    but not uniformly continuous.
+    The $\delta$ may not depend on the point: one $\delta$ has to work everywhere at once.
   requires: [metric-continuity]
 
 - id: heine-cantor
@@ -1021,7 +1186,7 @@
   statement: >-
     The following are equivalent: (1) $M$ is not connected; (2) $M = U \cup V$ for
     non-empty disjoint **open** sets; (3) $M = C \cup D$ for non-empty disjoint **closed** sets.
-  requires: [connectedness]
+  requires: [connectedness, open-closed-duality]
 
 - id: connected-subsets-r
   title: Connected Subsets of ℝ

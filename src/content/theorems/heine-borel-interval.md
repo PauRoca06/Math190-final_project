@@ -2,7 +2,7 @@
 title: Heine–Borel Theorem
 short: Any cover of a closed bounded interval by open intervals has a finite subcover.
 unit: continuity
-order: 1
+order: 8
 status: draft
 source: Lecture 8 · Thm 34.2
 
@@ -28,16 +28,20 @@ hypotheses:
     meaning: $a$ and $b$ are real numbers, so the interval has finite length.
 
 proof:
+  note: >-
+    One repair to the lecture's proof: it picks "any $x_0$ with $a < x_0 < t_0$", which may
+    lie beyond $b$ and so outside $X$. Step 2 chooses $x_0$ no larger than $b$.
   steps:
     - text: |
         Let $X$ be the set of points $x$ in $(a,b]$ for which the piece $[a,x]$ can be covered
         by finitely many members of $\mathcal{I}$. The whole proof is to show that $b$
         belongs to $X$.
     - text: |
-        **$X$ is not empty.** Some $I_0 = (s_0, t_0)$ in $\mathcal{I}$ contains $a$. Any point
-        $x_0$ with $a < x_0 < t_0$ then has all of $[a, x_0]$ inside that one interval, so
-        $x_0$ belongs to $X$.
-      uses: [open]
+        **$X$ is not empty.** We may assume $a < b$, since a single point is covered by one
+        interval. Some $I_0 = (s_0, t_0)$ in $\mathcal{I}$ contains $a$, because $a$ belongs to
+        the closed interval. Take $x_0 = \min\{b, \tfrac{a + t_0}{2}\}$: then $a < x_0 < t_0$ and
+        $x_0 \le b$, so all of $[a, x_0]$ lies inside that one interval, and $x_0$ belongs to $X$.
+      uses: [open, closed]
     - text: |
         **$X$ has a furthest point, and it belongs to $X$.** The set $X$ is not empty and is
         bounded above by $b$, so by the Completeness Axiom — every non-empty set of reals
@@ -48,16 +52,16 @@ proof:
         $s_1$ is too small to be an upper bound for $X$, so there is a point $x$ in $X$ with
         $s_1 \le x \le c$. Finitely many intervals cover $[a,x]$, and throwing in $I$ covers
         everything from $x$ up to $c$ as well. So $[a,c]$ is covered by finitely many, which
-        means $c$ belongs to $X$.
-      uses: [open]
+        means $c$ belongs to $X$. (This needs a patch containing $c$, which exists because $c$
+        lies in the closed interval $[a,b]$ — possibly $c = b$.)
+      uses: [open, closed]
     - text: |
         **That furthest point is $b$.** Suppose instead that $c < b$. Choose $d$ with
         $c < d < b$ and also $d < t_1$. Then $[a,d]$ splits into $[a,c]$ together with
         $[c,d]$, and the same finite collection plus $I$ covers both pieces. So $d$ belongs
         to $X$ even though $d > c$ — contradicting that $c$ was the least upper bound.
-      uses: [open, closed]
+      uses: [open]
     - text: |
         Therefore $c = b$, and $b$ belongs to $X$: finitely many members of $\mathcal{I}$
         cover all of $[a,b]$.
-      uses: [closed, bounded]
 ---

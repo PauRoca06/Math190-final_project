@@ -2,7 +2,7 @@
 title: Ratio Test
 short: If the ratio of consecutive terms settles below 1, the series converges absolutely.
 unit: series
-order: 2
+order: 11
 status: draft
 source: Lecture 6 · Thm 26.6
 
@@ -38,12 +38,13 @@ proof:
         (Thm 22.4).
       uses: [less-than-one]
     - text: |
-        By the Comparison Test — a series dominated term by term by a convergent one
-        converges absolutely — the tail $\sum_{n=1}^\infty |a_{N+n}|$ converges. Putting back
+        By the Comparison Test — a series dominated term by term by an absolutely convergent
+        one converges absolutely — the tail $\sum_{n=1}^\infty |a_{N+n}|$ converges. Putting back
         the finitely many terms before $N$ changes nothing, so $\sum a_n$ converges absolutely.
       uses: [exists, less-than-one]
     - text: |
         If instead $L > 1$, the ratios are eventually above $1$, so the sizes $|a_n|$ increase
         from some point on and cannot approach $0$. By the Term Test — the terms of a
         convergent series must tend to $0$ (Thm 22.3) — the series diverges.
+      uses: [exists]
 ---

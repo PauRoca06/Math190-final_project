@@ -27,8 +27,9 @@ const edgeCount = map.nodes.reduce((n, c) => n + c.requires.length, 0);
         <span class="door__label">Map of Analysis →</span>
         <h2 class="door__title">See how it all connects</h2>
         <p class="door__text">
-          All {conceptCount} definitions and theorems from the lectures, joined by {edgeCount} arrows — one wherever
-          a proof uses an earlier result. Pick any of them to light up what it rests on and what it makes possible.
+          Every theorem from the lectures and the definitions they are built on — {conceptCount} in all, joined by
+          {edgeCount} arrows, one wherever a proof uses an earlier result. Pick any of them to light up what it
+          rests on and what it makes possible.
         </p>
         <svg class="door__art" viewBox="0 0 320 128" aria-hidden="true">
           <g class="door__edges">

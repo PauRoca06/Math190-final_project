@@ -1,0 +1,29 @@
+---
+/** Shown by GitHub Pages for any address that does not exist. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/url';
+---
+
+<BaseLayout title="Page not found">
+  <article class="wrap prose notfound">
+    <p class="eyebrow">404</p>
+    <h1>There is no page here.</h1>
+    <p>
+      The address may have a typo, or the theorem it pointed to may have been renamed. Everything on
+      the site is reachable from one of these:
+    </p>
+    <ul>
+      <li><a href={href('map')}>The Map of Analysis</a> — every concept in the course</li>
+      <li><a href={href('#course')}>The course outline</a> — every theorem page, in lecture order</li>
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-top: clamp(3rem, 9vw, 6rem);
+  }
+  .notfound h1 {
+    font-size: var(--text-xl);
+  }
+</style>

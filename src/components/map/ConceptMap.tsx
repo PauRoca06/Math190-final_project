@@ -131,7 +131,7 @@ export default function ConceptMap({ data }: { data: MapData }) {
                   <span className="map-band__label">
                     <span className="map-band__num">{String(b.index + 1).padStart(2, '0')}</span>
                     {b.title}
-                    <span className="map-band__weeks">{b.weeks}</span>
+                    <span className="map-band__lectures">{b.lectures}</span>
                   </span>
                 </div>
               ))}
