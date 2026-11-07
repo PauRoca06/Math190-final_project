@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="About">
+  <article class="wrap prose about">
+    <p class="eyebrow">About this project</p>
+    <h1>Why the hypotheses?</h1>
+
+    <p>
+      {SITE.name} is a {SITE.course} by {SITE.author}, made for <strong>{SITE.audience}</strong>.
+    </p>
+    <p>
+      In an analysis course you meet a theorem as a list of hypotheses followed by a conclusion. It is easy to memorise the
+      list. It is harder to know why each item is on it. This site puts the hypotheses on switches: drop one, try to
+      find a counterexample, then see one, along with the step of the proof that no longer works.
+    </p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em>.</li>
+      <li>W. Rudin, <em>Principles of Mathematical Analysis</em>.</li>
+      <li>B. R. Gelbaum &amp; J. M. H. Olmsted, <em>Counterexamples in Analysis</em>.</li>
+    </ul>
+    <p class="about__todo">TODO: add theorem-by-theorem citations, feedback acknowledgements and a note on tools used.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-top: clamp(2.5rem, 7vw, 5rem);
+  }
+  .about h1 {
+    font-size: var(--text-hero);
+  }
+  .about h2 {
+    font-size: var(--text-xl);
+    margin-top: 2em;
+  }
+  .about__todo {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+</style>

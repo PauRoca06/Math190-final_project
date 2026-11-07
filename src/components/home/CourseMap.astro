@@ -1,0 +1,89 @@
+---
+/**
+ * The home-page map: every theorem, grouped by course unit in syllabus order.
+ */
+import { theoremsByUnit } from '../../lib/theorems';
+import TheoremCard from './TheoremCard.astro';
+
+const groups = await theoremsByUnit();
+---
+
+<section id="map" class="map">
+  <p class="eyebrow">The course, theorem by theorem</p>
+  <h2 class="map__title">Math 171, in the order you learn it</h2>
+  <ol class="map__units">
+    {
+      groups.map(({ unit, theorems }, i) => (
+        <li class="map__unit">
+          <div class="map__unit-head">
+            <span class="map__unit-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{unit.title}</h3>
+              <p>{unit.weeks}</p>
+            </div>
+          </div>
+          <div class="map__cards">
+            {theorems.map((entry) => (
+              <TheoremCard entry={entry} />
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .map {
+    padding-top: 3rem;
+  }
+  .map__title {
+    font-size: var(--text-xl);
+    margin-bottom: 2rem;
+  }
+  .map__units {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2.2rem;
+  }
+  .map__unit {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 860px) {
+    .map__unit {
+      grid-template-columns: 230px 1fr;
+      gap: 2rem;
+    }
+  }
+  .map__unit-head {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+  }
+  .map__unit-num {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .map__unit-head h3 {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .map__unit-head p {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+    margin: 0.2rem 0 0;
+  }
+  .map__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+</style>

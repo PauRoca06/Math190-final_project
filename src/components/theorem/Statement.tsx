@@ -1,0 +1,67 @@
+/**
+ * The theorem as a sentence in which every hypothesis is a toggle.
+ */
+import type { CSSProperties } from 'react';
+import type { Hypothesis } from '../../content/schema';
+import { hypothesisColor, parseStatement, type ConclusionState } from './model';
+import { Rich } from './Rich';
+
+interface Props {
+  statement: string;
+  conclusion: string;
+  hypotheses: Hypothesis[];
+  dropped: string | null;
+  conclusionState: ConclusionState;
+  onToggle: (id: string) => void;
+  onHover: (id: string | null) => void;
+}
+
+const CONCLUSION_BADGE: Record<ConclusionState, string> = {
+  holds: '✓',
+  unknown: '?',
+  fails: '✗',
+};
+
+export function Statement({ statement, conclusion, hypotheses, dropped, conclusionState, onToggle, onHover }: Props) {
+  const index = new Map(hypotheses.map((h, i) => [h.id, i]));
+
+  return (
+    <p className="statement">
+      {parseStatement(statement).map((part, i) => {
+        if (part.kind === 'text') return <Rich key={i} text={part.text} />;
+
+        if (part.kind === 'conclusion') {
+          return (
+            <span key={i} className="statement__conclusion" data-state={conclusionState}>
+              <Rich text={conclusion} />
+              <span className="statement__badge" aria-label={`Conclusion ${conclusionState}`}>
+                {CONCLUSION_BADGE[conclusionState]}
+              </span>
+            </span>
+          );
+        }
+
+        const h = hypotheses[index.get(part.id)!];
+        const off = dropped === h.id;
+        return (
+          <button
+            key={i}
+            type="button"
+            className="chip"
+            data-off={off || undefined}
+            style={{ '--hc': hypothesisColor(index.get(h.id)!) } as CSSProperties}
+            aria-pressed={!off}
+            title={off ? `Restore “${h.label}”` : `Drop “${h.label}”`}
+            onClick={() => onToggle(h.id)}
+            onMouseEnter={() => onHover(h.id)}
+            onMouseLeave={() => onHover(null)}
+            onFocus={() => onHover(h.id)}
+            onBlur={() => onHover(null)}
+          >
+            <Rich text={h.label} />
+          </button>
+        );
+      })}
+    </p>
+  );
+}
