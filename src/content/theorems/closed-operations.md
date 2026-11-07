@@ -1,0 +1,47 @@
+---
+title: Operations on Closed Sets
+short: Finite unions and arbitrary intersections of closed sets are closed.
+unit: metric
+order: 6
+status: draft
+source: Lecture 10 · Thm 38.4, Cor 38.7, Thm 38.8
+
+statement: >-
+  In a metric space $M$, the sets $M$, $\varnothing$ and every one-point set $\{x\}$ are
+  closed, and the intersection of any collection of closed sets is closed. If
+  $X_1, \dots, X_N$ is a [[finite]] collection of closed sets, then [[conclusion]]; in
+  particular every finite set is closed.
+conclusion: $X_1 \cup \cdots \cup X_N$ is closed
+
+hypotheses:
+  - id: finite
+    label: finite
+    meaning: There are only finitely many sets in the union.
+
+proof:
+  steps:
+    - text: |
+        **$M$ is closed:** a limit point of $M$ is a point of $M$ by definition.
+        **$\varnothing$ is closed:** there is no sequence in $\varnothing$, so it has no limit
+        points to check. **$\{x\}$ is closed:** a sequence in $\{x\}$ is constantly $x$, so its
+        limit is $x \in \{x\}$.
+    - text: |
+        **Finite unions.** Let $a$ be a limit point of $X = X_1 \cup \cdots \cup X_N$, so some
+        sequence $\{a_n\}$ in $X$ converges to $a$. There are only $N$ sets, so at least one of
+        them, say $X_j$, contains $a_n$ for infinitely many $n$.
+      uses: [finite]
+    - text: |
+        Those terms form a subsequence, which also converges to $a$ (subsequences inherit the
+        limit). They all lie in $X_j$, which is closed, so $a \in X_j \subset X$. Hence $X$ is
+        closed.
+      uses: [finite]
+    - text: |
+        **Finite sets (Cor 38.7).** $\{x_1, \dots, x_N\} = \{x_1\} \cup \cdots \cup \{x_N\}$ is a
+        finite union of closed one-point sets.
+      uses: [finite]
+    - text: |
+        **Intersections (Thm 38.8).** Let $a$ be a limit point of $\bigcap X$, the intersection
+        of a collection of closed sets, with $a_n \to a$ and every $a_n$ in the intersection.
+        For each set $X$ in the collection, the whole sequence lies in $X$, and $X$ is closed,
+        so $a \in X$. Hence $a$ lies in every one of them, that is, in $\bigcap X$.
+---

@@ -2,7 +2,7 @@
 title: Monotone Convergence Theorem
 short: A monotone sequence converges exactly when it is bounded.
 unit: sequences
-order: 1
+order: 9
 status: draft
 source: Lecture 4 · Thm 16.2
 
@@ -25,6 +25,11 @@ hypotheses:
       sequence fits inside one finite range.
 
 proof:
+  note: >-
+    Two small departures from the lecture. Its proof cites "Thm 13.4" for the first
+    direction; the result meant is Thm 13.2. And the identification of the limit as the
+    supremum appears in the lecture's proof rather than its statement; it is stated here
+    because the proof establishes it.
   steps:
     - text: |
         **If the sequence converges, it is bounded.** This is Thm 13.2, which says that
@@ -53,6 +58,8 @@ proof:
         limit is the supremum, as claimed.
       uses: [monotone, bounded]
     - text: |
-        A decreasing sequence is handled by applying the same argument to $\{-a_n\}$, which
-        is increasing.
+        A decreasing bounded sequence $\{a_n\}$ gives an increasing bounded sequence
+        $\{-a_n\}$, which converges by the argument above; then $a_n = (-1)(-a_n)$ converges
+        too, because a constant multiple of a convergent sequence converges (Thm 12.2–12.9 (ii)).
+      uses: [monotone, bounded]
 ---

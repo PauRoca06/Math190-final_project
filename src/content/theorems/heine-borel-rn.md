@@ -1,8 +1,8 @@
 ---
 title: Heine–Borel in ℝⁿ
-short: In ℝⁿ, and only there, compactness is the same as closed and bounded.
+short: In ℝⁿ, a set is compact exactly when it is closed and bounded.
 unit: compactness
-order: 2
+order: 6
 status: draft
 source: Lecture 13 · Thm 43.9, with Thm 43.7
 

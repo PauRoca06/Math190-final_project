@@ -2,18 +2,25 @@
 
 Everything on the site is plain text. There are two content files to know about:
 
-- **The map** — `src/content/map/concepts.yaml`. Every axiom, definition and theorem from
-  the lectures, and what each one is built on. 86 concepts, already written.
+- **The map** — `src/content/map/concepts.yaml`. Every theorem from the lectures, and the
+  definitions they are built on, with what each one rests on.
 - **Theorem pages** — one Markdown file per theorem in `src/content/theorems/`. The
-  interactive "drop a hypothesis" pages. 15 of them, statements and proofs already written.
+  interactive "drop a hypothesis" pages. **Every theorem on the map has one**, with its
+  statement and proof already written.
 
 A theorem page and its map node share an id (the file name), and the build refuses to
-start if a theorem file has no map node.
+start if a theorem file has no map node. Where both give a `source`, the page's is the one
+shown everywhere, including on the map.
 
 **Everything here is taken from the Math 171 lecture notes**, and each statement carries
 the lecture and theorem number it came from. Where the lectures prove something
 differently from a textbook, the lectures win — otherwise the map would be describing
 someone else's course.
+
+**Where a page departs from the lecture, it says so** in `proof.note`, shown in an amber box
+above the proof. That covers three cases: a result the lecture states without proving, so
+the proof is supplied; a proof the lecture only sketches; and a correction of something the
+lecture gets wrong. Every such note is a place to check against your own understanding.
 
 ---
 
@@ -97,6 +104,8 @@ proof:
     - text: |
         Step text with $math$.
       uses: [closed, bounded]   # → this step turns red when one of them is dropped
+  note: >-              # optional: say how the proof departs from the lecture
+    Stated in lecture without proof; the argument below is the standard one.
 ---
 
 Anything below the frontmatter is the essay at the bottom of the page. `$…$` works here too.
@@ -138,6 +147,25 @@ without going to look it up, so give the number *and* a clause saying what it sa
 The number stays so the reader can find the original; the gloss is what makes the proof
 readable straight through.
 
+### Tag a step where the hypothesis is first used
+
+A step's `uses` lists the hypotheses **that step itself invokes** — not ones it depends on
+only through an earlier step. Dropping a hypothesis then lights up exactly the places a
+reader should attack: the first step that would fail.
+
+> In the proof that infima exist, "the reflected set is not empty" uses *non-empty*, "it is
+> bounded above" uses *bounded below*, and "so it has a least upper bound" uses *ℝ*
+> (completeness). The later steps that build on these are not tagged.
+
+The build checks that every hypothesis appears in the statement as `[[id]]`, so each one
+has a switch.
+
+### Results with no hypotheses
+
+Some results have nothing to drop — $\sqrt2$ is irrational, limits are unique. Write
+`hypotheses: []`; the page then shows the statement and proof with a short note in place of
+the switches.
+
 ### The order of hypotheses sets their colours
 
 The 1st hypothesis is blue, the 2nd amber, the 3rd teal, then magenta, violet, olive.
@@ -169,7 +197,8 @@ These are the only things that will waste your time.
    ```
 2. **Inside `"double quotes"`, double every backslash**: `"$\\sup f = 1$"`. This mostly
    matters in the one-line `{ … }` figure marks.
-3. **`null`, `yes`, `no`, `on`, `off`, `y`, `n` are not strings.** Never use them as a
+3. **`null`, `yes`, `no`, `on`, `off`, `y`, `n` are not strings.** (This has bitten twice
+   already — use `to-zero` rather than `null`.) Never use them as a
    hypothesis `id` — YAML turns them into booleans or nothing.
 4. A line starting with `[`, `{`, `*`, `&`, `!`, `|`, `>`, `%` or `@` needs quotes or a block.
 
@@ -270,6 +299,19 @@ is a cycle, something requires a concept from a later unit, or a theorem file ha
 - [ ] Every hypothesis has a `meaning`
 - [ ] Every hypothesis has a `counterexample` **or** a `stillHolds`
 - [ ] Each counterexample says why the *other* hypotheses still hold
-- [ ] Each proof step lists the hypotheses it `uses`
+- [ ] Each proof step lists the hypotheses it invokes, in `uses`
+- [ ] Every cited result says what it states, not just its number
+- [ ] Any departure from the lecture is explained in `proof.note`
 - [ ] The figure shows the failure at a glance, with a label on the exact spot
 - [ ] `status: ready`
+
+---
+
+## Troubleshooting
+
+- **The build stops with a YAML error.** Nine times in ten, a value contains `": "`. Put it
+  in a `>-` block. The error names the file and the line.
+- **You changed `src/content/schema.ts` and the dev server ignores the new field.** The
+  dev server caches the compiled schema. Stop it, delete the `.astro` folder and
+  `node_modules/.astro`, and start it again. A full `npm run build` is never affected.
+- **A formula shows as red text.** KaTeX could not parse it; the red text is the source.

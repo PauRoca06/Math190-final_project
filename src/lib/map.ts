@@ -23,6 +23,8 @@ export interface MapNode {
   alsoFrom: string[];
   /** link to the interactive theorem page, when there is one */
   page: string | null;
+  /** how many hypotheses that page lets you drop (0 for an unconditional result) */
+  hypothesisCount: number;
   x: number;
   y: number;
 }
@@ -54,7 +56,10 @@ async function build() {
     );
   }
 
-  const pages = new Map(theorems.filter(hasPage).map((t) => [t.id, href(`theorems/${t.id}`)]));
+  const withPages = theorems.filter(hasPage);
+  const pages = new Map(withPages.map((t) => [t.id, href(`theorems/${t.id}`)]));
+  const hypothesisCounts = new Map(withPages.map((t) => [t.id, t.data.hypotheses.length]));
+  const pageSources = new Map(withPages.filter((t) => t.data.source).map((t) => [t.id, t.data.source!]));
   const layout = layoutGraph(graph);
 
   const data: MapData = {
@@ -68,11 +73,13 @@ async function build() {
       unit: n.unit,
       statementHtml: renderRich(n.statement),
       whyHtml: n.why ? renderRich(n.why) : null,
-      source: n.source ?? null,
+      // A theorem page's citation is the authoritative one; the map shows the same text.
+      source: pageSources.get(n.id) ?? n.source ?? null,
       requires: graph.preds.get(n.id)!,
       leadsTo: graph.succs.get(n.id)!,
       alsoFrom: n.alsoFrom,
       page: pages.get(n.id) ?? null,
+      hypothesisCount: hypothesisCounts.get(n.id) ?? 0,
       x: layout.positions[n.id].x,
       y: layout.positions[n.id].y,
     })),

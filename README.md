@@ -4,8 +4,8 @@
 
 An interactive website for Stanford Math 171 students, with two ways in:
 
-- **Map of Analysis** (`/map`): all 86 axioms, definitions and theorems from the lectures as one
-  connected graph. Pick a concept to see its statement and light up everything it rests on and leads to.
+- **Map of Analysis** (`/map`): every theorem from the lectures, and the definitions they are
+  built on, as one connected graph. Pick a concept to see its statement and light up everything it rests on and leads to.
 - **Theorem pages** (`/theorems/…`): each theorem is a sentence whose hypotheses are switches. Drop
   one, predict what goes wrong, then see the counterexample and the exact proof step that fails.
 
@@ -25,8 +25,14 @@ npm run preview    # serve the built site
 npm run check      # type-check everything
 ```
 
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
-One-time setup: in the repo, go to *Settings → Pages* and set *Source* to **GitHub Actions**.
+Every push to `main` runs `.github/workflows/deploy.yml`. Its build job always runs, and
+fails if any content file is invalid, so it doubles as a check on edits. Its deploy job runs
+only once GitHub Pages is switched on, which needs a plan that allows Pages for this repo:
+
+1. *Settings → Pages → Source*: **GitHub Actions**.
+2. *Settings → Secrets and variables → Actions → Variables*: add `PAGES_ENABLED` = `true`.
+
+The site is then served at https://pauroca06.github.io/Math190-final_project/.
 
 ## Adding or editing a theorem
 
@@ -50,7 +56,8 @@ src/
 ├── pages/                     ← one file per URL
 │   ├── index.astro            ← home: hero, two entry points, course outline
 │   ├── map.astro              ← the Map of Analysis
-│   ├── theorems/[slug].astro  ← a theorem page (generated for each draft/ready theorem)
+│   ├── 404.astro              ← shown for any address that does not exist
+│   ├── theorems/[slug].astro  ← a theorem page, with previous/next links in course order
 │   └── about.astro            ← audience, sources, acknowledgements
 │
 ├── components/
@@ -102,6 +109,9 @@ in `tokens.css`. Each hypothesis keeps one colour everywhere: chip, figure, proo
 lecture notes (Lectures 1–13), and carries the lecture and theorem number. The course units in
 `src/data/units.ts` follow the lectures, which at Lecture 13 reach connectedness; differentiation
 and integration are not covered yet.
+
+Where a page departs from the lecture — a proof the lecture omits, a sketch filled in, or a
+correction of an error in the notes — it says so in a note above the proof.
 
 ## Stack
 

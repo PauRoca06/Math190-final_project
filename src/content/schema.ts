@@ -200,6 +200,11 @@ export const theoremSchema = z
     proof: z
       .object({
         idea: z.string().optional(),
+        /**
+         * Where the proof comes from when it is not simply the lecture's, e.g.
+         * "Not proved in lecture; supplied here." Shown above the steps.
+         */
+        note: z.string().optional(),
         steps: z.array(proofStepSchema).default([]),
       })
       .optional(),
@@ -212,6 +217,12 @@ export const theoremSchema = z
     for (const m of t.statement?.matchAll(/\[\[([a-z0-9-]+)\]\]/g) ?? []) {
       if (m[1] !== 'conclusion' && !ids.has(m[1])) {
         ctx.addIssue({ code: 'custom', message: `statement uses [[${m[1]}]] but no hypothesis has that id.` });
+      }
+    }
+    // The reverse: a hypothesis that never appears in the statement would have no switch.
+    for (const h of t.hypotheses) {
+      if (t.statement && !t.statement.includes(`[[${h.id}]]`)) {
+        ctx.addIssue({ code: 'custom', message: `hypothesis "${h.id}" is never placed in the statement as [[${h.id}]], so it cannot be dropped.` });
       }
     }
     t.proof?.steps.forEach((s, i) =>

@@ -1,8 +1,8 @@
 ---
-title: Compact ⟺ Sequentially Compact
+title: Compact if and only if Sequentially Compact
 short: For metric spaces, finite subcovers and convergent subsequences say the same thing.
 unit: compactness
-order: 1
+order: 3
 status: draft
 source: Lecture 12 · Thm 43.5
 
@@ -50,8 +50,9 @@ proof:
         and pick any point $x_1$. If the ball around it is not already everything, pick $x_2$
         outside it; if those two balls are not everything, pick $x_3$ outside both; and so
         on. If this never stopped we would have a sequence whose points are all at distance
-        at least $\varepsilon$ from one another, and such a sequence has no convergent
-        subsequence.
+        at least $\varepsilon$ from one another. Such a sequence has no convergent subsequence:
+        the terms of a convergent subsequence would eventually all lie within
+        $\tfrac\varepsilon2$ of its limit, and so within $\varepsilon$ of one another.
       uses: [metric]
     - text: |
         *Third claim (a Lebesgue number): given an open cover, there is one radius
@@ -59,8 +60,10 @@ proof:
         inside some single member of the cover. If no radius worked, then for each $n$ there
         would be a point $x_n$ whose ball of radius $\tfrac1n$ fits inside no member. Pass to
         a convergent subsequence $x_{n_k} \to x$, and take a member $U$ of the cover
-        containing $x$, with $B_\delta(x)$ inside $U$. For large $k$ the small ball around
-        $x_{n_k}$ sits inside $B_\delta(x)$, hence inside $U$ — a contradiction.
+        containing $x$, with $B_\delta(x)$ inside $U$. Choose $k$ with
+        $d(x_{n_k}, x) < \tfrac\delta2$ and $\tfrac{1}{n_k} < \tfrac\delta2$. Any $y$ in the small
+        ball around $x_{n_k}$ then has $d(y, x) \le d(y, x_{n_k}) + d(x_{n_k}, x) < \delta$, so that
+        ball sits inside $B_\delta(x)$, hence inside $U$ — a contradiction.
       uses: [metric]
     - text: |
         Now take $\varepsilon$ from the third claim. By the second claim the space is covered

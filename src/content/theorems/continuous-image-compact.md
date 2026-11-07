@@ -2,7 +2,7 @@
 title: Continuous Image of a Compact Space
 short: Continuous maps carry compact sets to compact sets.
 unit: compactness
-order: 3
+order: 7
 status: draft
 source: Lecture 13 · Thm 44.1
 

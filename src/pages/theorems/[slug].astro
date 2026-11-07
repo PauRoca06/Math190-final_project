@@ -1,8 +1,9 @@
 ---
 /**
  * One page per theorem whose status is draft or ready.
- * Layout: header → interactive explorer (statement, stage, proof) → precise
- * statement → context essay (the Markdown body of the theorem file) → related.
+ * Layout: header → interactive explorer (statement, stage, proof) →
+ * "Why it matters" (the Markdown body of the theorem file) → where it fits on
+ * the map → previous / next theorem in course order.
  */
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -13,11 +14,19 @@ import { allTheorems, hasPage, type TheoremEntry } from '../../lib/theorems';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const all = await allTheorems();
-  return all.filter(hasPage).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const pages = (await allTheorems()).filter(hasPage);
+  // Each page knows its neighbours in course order, for the previous/next links.
+  return pages.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: pages[i - 1] ?? null, next: pages[i + 1] ?? null },
+  }));
 }
 
-const { entry } = Astro.props as { entry: TheoremEntry };
+const { entry, prev, next } = Astro.props as {
+  entry: TheoremEntry;
+  prev: TheoremEntry | null;
+  next: TheoremEntry | null;
+};
 const t = entry.data;
 const unit = UNITS.find((u) => u.id === t.unit)!;
 const { Content } = await render(entry);
@@ -53,6 +62,27 @@ const hasBody = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
     </section>
 
     <MapContext id={entry.id} />
+
+    <nav class="pager" aria-label="Previous and next theorem">
+      {
+        prev ? (
+          <a class="pager__link" href={href(`theorems/${prev.id}`)}>
+            <span class="pager__dir">← Previous</span>
+            <span class="pager__title">{prev.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a class="pager__link pager__link--next" href={href(`theorems/${next.id}`)}>
+            <span class="pager__dir">Next →</span>
+            <span class="pager__title">{next.data.title}</span>
+          </a>
+        )
+      }
+    </nav>
   </article>
 </BaseLayout>
 
@@ -80,6 +110,51 @@ const hasBody = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
   }
   .theorem-page__body {
     margin-top: 1rem;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+  .pager__link:hover {
+    border-color: var(--ink-3);
+    transform: translateY(-2px);
+  }
+  .pager__link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .pager__dir {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .pager__title {
+    font-size: var(--text-md);
+  }
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager__link--next {
+      grid-column: 1;
+    }
   }
   .theorem-page__body :global(h2) {
     font-size: var(--text-xl);

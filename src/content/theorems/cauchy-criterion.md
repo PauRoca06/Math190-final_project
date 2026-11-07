@@ -2,7 +2,7 @@
 title: Cauchy Criterion
 short: In ℝ, a sequence converges exactly when it is Cauchy.
 unit: sequences
-order: 3
+order: 14
 status: draft
 source: Lecture 4 · Thm 19.1 and Thm 19.3
 
@@ -40,8 +40,8 @@ proof:
         every bounded sequence of real numbers has one. Call the limit of that subsequence $L$.
       uses: [real]
     - text: |
-        Now let $\varepsilon > 0$. Choose $N$ so that any two terms past $N$ differ by less
-        than $\tfrac{\varepsilon}{2}$, and then choose one member $a_{n_k}$ of the subsequence
+        Now let $\varepsilon > 0$. Choose $N$ so that any two terms from index $N$ onwards
+        differ by less than $\tfrac{\varepsilon}{2}$, and then choose one member $a_{n_k}$ of the subsequence
         whose index satisfies $n_k \ge N$ and which lies within $\tfrac{\varepsilon}{2}$ of $L$.
       uses: [cauchy]
     - text: |

@@ -92,6 +92,9 @@
 .map-scaler {
   position: relative;
   margin: 0 auto;
+  /* The map is scaled with a transform, which does not shrink its layout box.
+     Clip that box so the frame does not scroll into empty space. */
+  overflow: hidden;
 }
 .map {
   position: absolute;
@@ -130,7 +133,7 @@
 .map-band__num {
   color: var(--ink-3);
 }
-.map-band__weeks {
+.map-band__lectures {
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: none;

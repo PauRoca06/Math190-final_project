@@ -2,7 +2,7 @@
 title: Connected Subsets of ℝ
 short: The connected subsets of the real line are exactly the points and intervals.
 unit: compactness
-order: 6
+order: 11
 status: draft
 source: Lecture 13 · Thm 45.4
 
@@ -19,6 +19,11 @@ hypotheses:
       and infima available.
 
 proof:
+  note: >-
+    Two repairs to the lecture's proof. In the first direction it writes "$c \in X$,
+    $c \notin Y$", which is backwards: the point needed is in $Y$ but missing from $X$ (step 2).
+    In the second direction it takes the supremum of the points of $C_1$ below a point of
+    $C_2$, a set that may be empty; step 6 chooses the points so that it is not.
   steps:
     - text: |
         **A connected set is a point or an interval.** Let $a$ be the infimum of $X$ and $b$
@@ -27,14 +32,18 @@ proof:
       uses: [real-line]
     - text: |
         Otherwise $a < b$. Let $Y$ be the interval running from $a$ to $b$, including each
-        endpoint exactly when $X$ does. Suppose $X$ is not all of $Y$, so there is a number
-        $c$ strictly between $a$ and $b$ that is missing from $X$.
+        endpoint exactly when $X$ does. Every point of $X$ lies between $a$ and $b$, so
+        $X \subset Y$. Suppose $X$ is not all of $Y$: some point of $Y$ is missing from $X$. It
+        cannot be $a$ or $b$, since $Y$ contains those only when $X$ does, so it is a number
+        $c$ strictly between $a$ and $b$.
       uses: [real-line]
     - text: |
         Then the part of $X$ lying to the left of $c$ is both relatively open and relatively
-        closed in $X$: because $c$ itself is absent, the two descriptions
+        closed in $X$, by Thm 41.2 (relatively open and closed sets are traces of open and
+        closed subsets of $\mathbb{R}$): because $c$ itself is absent, the two descriptions
         $X \cap (-\infty, c)$ and $X \cap (-\infty, c]$ describe the same set. Connectedness
         leaves only two possibilities — that part is empty, or it is all of $X$.
+      uses: [real-line]
     - text: |
         If it is empty, every point of $X$ exceeds $c$, making the infimum at least $c$, which
         is bigger than $a$. If it is all of $X$, every point falls short of $c$, making the
@@ -47,9 +56,15 @@ proof:
         disjoint and relatively closed — which by Thm 45.2 is one of the equivalent ways of
         saying $X$ is not connected.
     - text: |
-        Pick a point $y_2$ in $C_2$, and let $y_1$ be the supremum of the points of $C_1$ lying
-        below $y_2$. Because $C_1$ is relatively closed it contains this supremum, so $y_1$
-        belongs to $C_1$, and $y_1 < y_2$.
+        Pick a point $p$ in $C_1$ and a point $q$ in $C_2$; exchanging the names of $C_1$ and
+        $C_2$ if necessary, we may assume $p < q$. Let $y_2 = q$ and let $y_1$ be the supremum of
+        the points of $C_1$ lying below $y_2$ — a set that contains $p$, so it is not empty, and is
+        bounded above by $y_2$.
+      uses: [real-line]
+    - text: |
+        Then $p \le y_1 \le y_2$, and $X$ is an interval containing $p$ and $y_2$, so $y_1 \in X$.
+        As a limit of points of $C_1$ lying in $X$, and $C_1$ being relatively closed, $y_1$
+        belongs to $C_1$. It is not $y_2$, which lies in $C_2$, so $y_1 < y_2$.
       uses: [real-line]
     - text: |
         Since $X$ is an interval, everything strictly between $y_1$ and $y_2$ belongs to $X$,
