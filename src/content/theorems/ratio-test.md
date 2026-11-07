@@ -1,39 +1,26 @@
 ---
 title: Ratio Test
-short: If each term is a fixed fraction of the one before, the series converges.
+short: If the ratio of consecutive terms settles below 1, the series converges absolutely.
 unit: series
 order: 2
 status: draft
+source: Lecture 6 · Thm 26.6
 
 statement: >-
-  If each term of a series is a [[exists]] fraction of the one before it, and that
-  fraction [[less-than-one]], then [[conclusion]].
-conclusion: the series converges, signs ignored and all
-
-formal: |
-  Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for all $n$, and set
-  $L = \lim_{n \to \infty} \left|\dfrac{a_{n+1}}{a_n}\right|$.
-
-  (i) If $L < 1$, then $\sum a_n$ converges absolutely.
-
-  (ii) If $L > 1$, then $\sum a_n$ diverges.
-source: Lecture 6 · Thm 26.6
+  Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the
+  limit [[exists]]. If [[less-than-one]], then [[conclusion]]. If instead $L > 1$, the
+  series diverges.
+conclusion: $\sum a_n$ converges absolutely
 
 hypotheses:
   - id: exists
-    label: settled
-    meaning: >-
-      **The limit exists.** The ratios $\left|a_{n+1}/a_n\right|$ actually converge, rather than oscillating forever.
+    label: $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists
+    meaning: The ratios of consecutive terms actually converge, rather than oscillating forever.
   - id: less-than-one
-    label: is smaller than 1
-    meaning: >-
-      **$L < 1$.** The limiting ratio is strictly below $1$.
+    label: $L < 1$
+    meaning: The limiting ratio is strictly below $1$.
 
 proof:
-  idea: |
-    Once the ratios have settled below some number $M$ smaller than $1$, the tail of the
-    series is dominated term by term by a geometric series of ratio $M$ — and geometric
-    series we can sum.
   steps:
     - text: |
         Pick any number $M$ strictly between $L$ and $1$. Since the ratios converge to $L$,
@@ -46,22 +33,17 @@ proof:
         $|a_{N+n}| < M^n |a_N|$ for every $n$.
       uses: [exists]
     - text: |
-        The series $\sum_{n=1}^\infty M^n |a_N| = |a_N| \sum_{n=1}^\infty M^n$ is geometric with
-        ratio $M < 1$, so it converges.
+        The series $\sum_{n=1}^\infty M^n |a_N| = |a_N| \sum_{n=1}^\infty M^n$ is geometric
+        with ratio $M < 1$, and a geometric series with ratio of size below $1$ converges
+        (Thm 22.4).
       uses: [less-than-one]
     - text: |
-        By the Comparison Test the tail $\sum_{n=1}^\infty |a_{N+n}|$ therefore converges, and
-        putting back the finitely many terms before $N$ changes nothing. So $\sum a_n$
-        converges absolutely.
+        By the Comparison Test — a series dominated term by term by a convergent one
+        converges absolutely — the tail $\sum_{n=1}^\infty |a_{N+n}|$ converges. Putting back
+        the finitely many terms before $N$ changes nothing, so $\sum a_n$ converges absolutely.
       uses: [exists, less-than-one]
     - text: |
         If instead $L > 1$, the ratios are eventually above $1$, so the sizes $|a_n|$ increase
-        from some point on and cannot approach $0$. By the Term Test the series diverges.
+        from some point on and cannot approach $0$. By the Term Test — the terms of a
+        convergent series must tend to $0$ (Thm 22.3) — the series diverges.
 ---
-
-## Why it matters
-
-The Ratio Test is the one most often reached for and the one most often misapplied: it
-says nothing at all when $L = 1$, and it needs the ratios to settle down in the first
-place. The Root Test (Thm 26.7) replaces the limit with a $\limsup$, which always
-exists, so it is strictly stronger — at the price of a harder quantity to compute.

@@ -24,11 +24,16 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
       <h2 id="proof-heading" className="section-title">
         Proof, step by step
       </h2>
-      {proof.idea && (
+      {proof.idea ? (
         <div className="proof__idea">
           <span className="proof__idea-label">Idea</span>
           <Rich block text={proof.idea} />
         </div>
+      ) : (
+        <p className="todo-box proof__idea-todo">
+          <strong>Idea — to be written.</strong> A short paragraph saying what makes the proof work,
+          before the steps below.
+        </p>
       )}
       <ol className="proof__steps">
         {proof.steps.map((step, i) => {

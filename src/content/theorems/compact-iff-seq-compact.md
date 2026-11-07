@@ -1,37 +1,26 @@
 ---
 title: Compact ⟺ Sequentially Compact
-short: In a metric space, finite subcovers and convergent subsequences say the same thing.
+short: For metric spaces, finite subcovers and convergent subsequences say the same thing.
 unit: compactness
 order: 1
 status: draft
+source: Lecture 12 · Thm 43.5
 
 statement: >-
-  In a space where [[metric]], two very different-looking notions of smallness turn out
-  to be the same: [[conclusion]].
-conclusion: every cover has a finite subcover exactly when every sequence has a subsequence settling inside the space
-
-formal: |
-  For a metric space $(M,d)$ the following are equivalent.
-
-  (i) $M$ is compact: every open cover of $M$ has a finite subcover.
-
-  (ii) $M$ is sequentially compact: every sequence in $M$ has a subsequence converging to
-  a point of $M$.
-source: Lecture 12 · Thm 43.5
+  For a [[metric]] space $(M,d)$, [[conclusion]].
+conclusion: >-
+  $M$ is compact — every open cover has a finite subcover — if and only if $M$ is
+  sequentially compact, meaning every sequence in $M$ has a subsequence converging to a
+  point of $M$
 
 hypotheses:
   - id: metric
-    label: distance makes sense
+    label: metric
     meaning: >-
-      **Metric space.** The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work with and sequences detect everything about closure.
+      The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work
+      with and sequences detect everything about closure.
 
 proof:
-  idea: |
-    Going forwards: if some sequence never settles anywhere, then every point can be
-    surrounded by a ball holding only finitely many of its terms — and finitely many such
-    balls cannot between them hold the whole infinite sequence. Going backwards:
-    sequential compactness supplies both a finite set of small balls covering the space
-    and a single radius small enough to fit inside some member of any given cover.
   steps:
     - text: |
         **Compact implies sequentially compact.** Suppose $M$ is compact but some sequence
@@ -69,7 +58,7 @@ proof:
         $\varepsilon > 0$ that works everywhere* — meaning every ball $B_\varepsilon(x)$ fits
         inside some single member of the cover. If no radius worked, then for each $n$ there
         would be a point $x_n$ whose ball of radius $\tfrac1n$ fits inside no member. Pass to
-        a subsequence converging to some point $x$, and take a member $U$ of the cover
+        a convergent subsequence $x_{n_k} \to x$, and take a member $U$ of the cover
         containing $x$, with $B_\delta(x)$ inside $U$. For large $k$ the small ball around
         $x_{n_k}$ sits inside $B_\delta(x)$, hence inside $U$ — a contradiction.
       uses: [metric]
@@ -80,10 +69,3 @@ proof:
         finite subcover.
       uses: [metric]
 ---
-
-## Why it matters
-
-Compactness is *defined* with open covers, but it is almost always *used* through
-sequences. This theorem is what licenses the switch, and it is special to metric spaces:
-in general topological spaces the two notions come apart, so the hypothesis here is not
-decoration.

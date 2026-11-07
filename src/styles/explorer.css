@@ -10,7 +10,33 @@
   padding: clamp(20px, 3.5vw, 36px);
 }
 .explorer__statement .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: baseline;
   margin-bottom: 0.8rem;
+}
+.explorer__source {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+/* "this section is still to be written" */
+.todo-box {
+  max-width: var(--measure);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+.todo-box strong {
+  color: var(--ink-2);
+  font-weight: 600;
 }
 .explorer__hint {
   font-family: var(--font-sans);
@@ -19,29 +45,6 @@
   margin: 0.9rem 0 0;
 }
 
-/* the lecture's own wording, directly under the plain-English claim */
-.explorer__formal {
-  margin-top: 1.6rem;
-  padding-top: 1.3rem;
-  border-top: 1px solid var(--rule);
-  max-width: var(--measure);
-}
-.explorer__formal .eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: baseline;
-  margin-bottom: 0.6rem;
-}
-.explorer__source {
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--ink-3);
-}
-.explorer__formal p:last-child {
-  margin-bottom: 0;
-}
 
 .statement {
   font-size: clamp(1.2rem, 2.4vw, 1.6rem);
@@ -261,6 +264,9 @@
   color: var(--ink-3);
 }
 
+.proof__idea-todo {
+  margin-bottom: 1.2rem;
+}
 .proof__steps {
   list-style: none;
   padding: 0;

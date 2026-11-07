@@ -1,36 +1,29 @@
 ---
 title: Bolzano–Weierstrass Theorem
-short: However a bounded sequence jumps about, some infinite part of it closes in on a point.
+short: Every bounded sequence of real numbers has a convergent subsequence.
 unit: sequences
 order: 2
 status: draft
-
-statement: >-
-  However wildly a sequence of [[real]] numbers jumps about, so long as it [[bounded]],
-  you can always pick out infinitely many of its terms, in order, that [[conclusion]].
-conclusion: close in on a single value
-
-formal: |
-  Let $\{a_n\}_{n=1}^\infty$ be a bounded sequence of real numbers. Then it has a convergent
-  subsequence: there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that
-  $\{a_{f(k)}\}_{k=1}^\infty$ converges.
 source: Lecture 4 · Thm 18.1
 
+statement: >-
+  Let $\{a_n\}_{n=1}^\infty$ be a [[bounded]] sequence of [[real]] numbers. Then
+  [[conclusion]].
+conclusion: >-
+  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing
+  $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges
+
 hypotheses:
+  - id: bounded
+    label: bounded
+    meaning: There is a number $M$ with $|a_n| \le M$ for every $n$.
   - id: real
     label: real
     meaning: >-
-      **Real.** The terms lie in $\mathbb{R}$, so the Completeness Axiom — and with it the Monotone Convergence Theorem — is available.
-  - id: bounded
-    label: never leaves a fixed range
-    meaning: >-
-      **Bounded.** There is a number $M$ with $|a_n| \le M$ for every $n$.
+      The terms lie in $\mathbb{R}$, so the Completeness Axiom — and with it the Monotone
+      Convergence Theorem — is available.
 
 proof:
-  idea: |
-    Trap the sequence inside an interval, then cut the interval in half again and again,
-    each time keeping a half that still contains infinitely many terms. The halves shrink
-    to a single point, and the terms picked along the way are squeezed onto it.
   steps:
     - text: |
         Because the sequence is bounded, we can choose a closed interval $[c,d]$ that
@@ -51,8 +44,9 @@ proof:
         built really is a subsequence.
     - text: |
         The left endpoints $c_k$ increase and never pass $d$; the right endpoints $d_k$
-        decrease and never fall below $c$. By the Monotone Convergence Theorem both
-        sequences converge. Call their limits $L$ and $M$.
+        decrease and never fall below $c$. So both are monotone and bounded, and the Monotone
+        Convergence Theorem — a monotone bounded sequence converges — gives each of them a
+        limit. Call the limits $L$ and $M$.
       uses: [bounded, real]
     - text: |
         Their difference is $M - L = \lim_k (d_k - c_k) = \lim_k \dfrac{d-c}{2^k} = 0$, so the
@@ -60,12 +54,6 @@ proof:
       uses: [real]
     - text: |
         Each chosen term is trapped between the endpoints, $c_k \le a_{n_k} \le d_k$, and both
-        outer sequences tend to $L$. By the Squeeze Theorem the chosen terms tend to $L$ as well.
+        outer sequences tend to $L$. By the Squeeze Theorem — a sequence caught between two
+        sequences with a common limit shares that limit — the chosen terms tend to $L$ too.
 ---
-
-## Why it matters
-
-Bolzano–Weierstrass is the sequential face of compactness. The Cauchy Criterion and
-Heine–Borel in $\mathbb{R}^n$ are both proved by extracting a convergent subsequence from
-it, and the method of proof — cut in half, keep the crowded half, repeat — is the model
-for many later arguments in the course.

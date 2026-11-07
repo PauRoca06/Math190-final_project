@@ -21,7 +21,8 @@ const { entry } = Astro.props as { entry: TheoremEntry };
 const t = entry.data;
 const unit = UNITS.find((u) => u.id === t.unit)!;
 const { Content } = await render(entry);
-const hasBody = Boolean(entry.body?.trim());
+// An HTML comment left as a prompt for the author does not count as content.
+const hasBody = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
 ---
 
 <BaseLayout title={t.title} description={t.short}>
@@ -37,13 +38,19 @@ const hasBody = Boolean(entry.body?.trim());
 
     <TheoremExplorer client:load theorem={t} />
 
-    {
-      hasBody && (
-        <section class="theorem-page__body prose">
+    <section class="theorem-page__body prose">
+      <h2 class="section-title">Why it matters</h2>
+      {
+        hasBody ? (
           <Content />
-        </section>
-      )
-    }
+        ) : (
+          <p class="todo-box">
+            <strong>To be written.</strong> Where this result sits in the course, and why it is worth
+            caring about.
+          </p>
+        )
+      }
+    </section>
 
     <MapContext id={entry.id} />
   </article>

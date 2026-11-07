@@ -1,41 +1,34 @@
 ---
 title: Heine–Cantor Theorem
-short: On a compact space, continuity automatically happens at one rate everywhere.
+short: A continuous function on a compact space is uniformly continuous.
 unit: compactness
 order: 5
 status: draft
-
-statement: >-
-  On a [[compact]] space, a function with [[continuous]] is [[conclusion]].
-conclusion: automatically continuous at the same rate everywhere at once
-
-formal: |
-  Let $(M_1, d_1)$ and $(M_2, d_2)$ be metric spaces with $M_1$ compact, and let
-  $f : M_1 \to M_2$ be continuous. Then $f$ is uniformly continuous: for every
-  $\varepsilon > 0$ there is a single $\delta > 0$ such that $d_1(x,y) < \delta$ implies
-  $d_2(f(x), f(y)) < \varepsilon$ for all $x, y \in M_1$.
 source: Lecture 13 · Thm 44.5
 
+statement: >-
+  Let $f : M_1 \to M_2$ be [[continuous]] between metric spaces, with $M_1$ [[compact]].
+  Then [[conclusion]].
+conclusion: >-
+  $f$ is uniformly continuous — for every $\varepsilon > 0$ there is a single $\delta > 0$
+  with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all
+  $x, y \in M_1$
+
 hypotheses:
+  - id: continuous
+    label: continuous
+    meaning: $f$ is continuous at every point of $M_1$.
   - id: compact
     label: compact
-    meaning: >-
-      **Compact.** Every open cover of $M_1$ has a finite subcover.
-  - id: continuous
-    label: no jumps or breaks
-    meaning: >-
-      **Continuous.** $f$ is continuous at every point of $M_1$.
+    meaning: Every open cover of $M_1$ has a finite subcover.
 
 proof:
-  idea: |
-    Continuity hands every point its own $\delta$, and there is no reason the smallest of
-    infinitely many of them should be bigger than zero. Compactness cuts the list down to
-    finitely many, and a finite set of positive numbers does have a positive minimum.
   steps:
     - text: |
         Fix $\varepsilon > 0$. Continuity at a point $x$ supplies a radius $\delta_x > 0$ such
         that every $y$ within $\delta_x$ of $x$ has its value within
-        $\tfrac{\varepsilon}{2}$ of $f(x)$.
+        $\tfrac{\varepsilon}{2}$ of $f(x)$. The radius depends on $x$, which is the whole
+        difficulty.
       uses: [continuous]
     - text: |
         Each point lies in the ball of **half** that radius around itself, so the balls
@@ -62,9 +55,3 @@ proof:
         same $\delta$ worked for every pair of points, which is what uniform continuity means.
       uses: [continuous]
 ---
-
-## Why it matters
-
-Uniform continuity is what lets you control a function everywhere with a single
-$\delta$ — in later work, to show continuous functions are Riemann integrable, and to
-swap limits with integrals. Heine–Cantor says compactness buys you that upgrade for free.
