@@ -40,6 +40,11 @@ Change `status: draft` to `status: ready` when a page is finished.
 
 ## Anatomy of a theorem page
 
+Each page opens with two statements, one above the other:
+
+1. **What it says** — the claim in plain English, with the hypotheses as switches.
+2. **Precisely, as stated in lecture** — the lecture's own wording, unchanged.
+
 ```yaml
 ---
 title: Extreme Value Theorem
@@ -48,20 +53,22 @@ unit: continuity        # reals | sequences | series | continuity | metric | com
 order: 3                # position within the unit
 status: draft           # planned | draft | ready
 
-# The interactive sentence. [[id]] becomes a toggle; [[conclusion]] is the conclusion.
+# 1. The plain-English claim. [[id]] becomes a switch; [[conclusion]] is the conclusion.
 statement: >-
-  If $f$ is [[continuous]] on the [[closed]] and [[bounded]] interval $[a,b]$,
-  then [[conclusion]].
-conclusion: $f$ attains a maximum and a minimum on $[a,b]$
+  A function with [[continuous]] on an interval that [[closed]] and [[bounded]]
+  [[conclusion]].
+conclusion: actually reaches a highest and a lowest value somewhere on that interval
 
-formal: |                # the exact statement, shown below the interactive one
+# 2. The lecture's own statement, shown directly underneath.
+formal: |
   Let $f : [a,b] \to \mathbb{R}$ be continuous. Then there exist $c, d \in [a,b]$ …
 source: Lecture 8 · Thm 34.4
 
 hypotheses:
   - id: closed           # lowercase-kebab-case; used in [[closed]] and in proof `uses`
-    label: closed        # the words shown in the sentence
-    meaning: $[a,b]$ contains its endpoints.
+    label: includes its endpoints   # the words that appear in the plain-English claim
+    meaning: >-          # starts with the technical name in bold
+      **Closed.** The interval $[a,b]$ contains both of its endpoints.
 
     # ── YOUR PART ──────────────────────────────────────────────────────────
     counterexample:
@@ -94,11 +101,38 @@ proof:
 Anything below the frontmatter is the essay at the bottom of the page. `$…$` works here too.
 ```
 
+### Write the switch as the phrase it replaces
+
+The label is **the plain-English phrase itself**, not the technical word. Then crossing
+it out leaves a sentence that is actually false, which is the whole effect:
+
+> A function with no jumps or breaks on an interval that ~~includes its endpoints~~ and
+> has finite length actually reaches a highest and a lowest value.
+
+If the label were "closed" the sentence would still read "a function … on an interval
+that includes its endpoints", and nothing would look wrong. The technical name goes at
+the front of `meaning`, in bold, where the legend teaches it.
+
+### Write proofs in words, not symbols
+
+A proof on the page is prose. Symbols belong inside formulas; the connecting tissue is
+English:
+
+| Don't write | Write |
+|---|---|
+| $\Rightarrow$ / $\Leftarrow$ as a direction marker | **If the sequence converges, it is bounded.** |
+| $\forall \varepsilon > 0\ \exists N$ s.t. … | for every $\varepsilon > 0$ there is an index $N$ such that … |
+| NTS, iff, w.r.t. | we need to show, if and only if, with respect to |
+| $A \Rightarrow B$ in a sentence | so, therefore, which gives |
+
+Keep $\le$, $\ge$, $\ne$ and the formulas themselves — those *are* the mathematics.
+
 ### The order of hypotheses sets their colours
 
 The 1st hypothesis is blue, the 2nd amber, the 3rd teal, then magenta, violet, olive.
 They are defined in `src/styles/tokens.css`, and each hypothesis keeps its colour in the
-statement, the figure and the proof tags.
+statement, the figure and the proof tags. **List them in the order they appear in the
+claim**, so the colours run left to right as the sentence is read.
 
 ---
 

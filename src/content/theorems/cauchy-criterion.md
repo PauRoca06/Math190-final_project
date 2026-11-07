@@ -1,59 +1,67 @@
 ---
 title: Cauchy Criterion
-short: In ℝ, a sequence converges exactly when its terms bunch together.
+short: If the terms of a real sequence close in on each other, they close in on a number.
 unit: sequences
 order: 3
 status: draft
 
 statement: >-
-  A [[cauchy]] sequence of [[real]] numbers [[conclusion]].
-conclusion: converges
+  If the terms of a sequence of [[real]] numbers [[cauchy]], then [[conclusion]].
+conclusion: there is a single number they are all closing in on
 
 formal: |
-  A sequence $\{a_n\}$ in $\mathbb{R}$ is convergent if and only if it is Cauchy: for every
-  $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that $|a_n - a_m| < \varepsilon$ for all
-  $n, m \ge N$.
+  A sequence $\{a_n\}$ of real numbers is convergent if and only if it satisfies the Cauchy
+  condition: for every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that
+  $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$.
 source: Lecture 4 · Thm 19.1 and Thm 19.3
 
 hypotheses:
-  - id: cauchy
-    label: Cauchy
-    meaning: >-
-      For every $\varepsilon > 0$ there is $N$ with $|a_n - a_m| < \varepsilon$ whenever $n, m \ge N$.
   - id: real
     label: real
     meaning: >-
-      The terms lie in $\mathbb{R}$, where Bolzano–Weierstrass is available.
+      **Real.** The terms lie in $\mathbb{R}$, so Bolzano–Weierstrass applies.
+  - id: cauchy
+    label: eventually get and stay arbitrarily close to each other
+    meaning: >-
+      **Cauchy.** For every $\varepsilon > 0$ there is an index $N$ beyond which any two terms differ by less than $\varepsilon$. Notice that no limit is mentioned.
 
 proof:
   idea: |
-    A Cauchy sequence is bounded, so it has a convergent subsequence. Once one
-    subsequence lands near a point, the Cauchy condition forces the entire tail to
-    follow it there.
+    Terms that bunch together cannot run away, so the sequence is bounded and some
+    subsequence converges. Once one subsequence has found a destination, the bunching
+    condition drags everything else there too.
   steps:
     - text: |
-        **($\Rightarrow$)** If $a_n \to L$, pick $N$ with $|a_n - L| < \varepsilon/2$ for $n > N$.
-        Then $|a_n - a_m| \le |a_n - L| + |L - a_m| < \varepsilon$ for $n, m \ge N$ (Thm 19.1).
+        **A convergent sequence is Cauchy.** Suppose the terms converge to $L$, and let
+        $\varepsilon > 0$. Past some index $N$ every term lies within $\tfrac{\varepsilon}{2}$
+        of $L$, so any two such terms are within $\varepsilon$ of each other:
+        $|a_n - a_m| \le |a_n - L| + |L - a_m| < \varepsilon$. This is Thm 19.1.
     - text: |
-        **($\Leftarrow$)** First, $\{a_n\}$ is bounded: taking $\varepsilon = 1$ gives $N$ with
-        $|a_n - a_N| < 1$ for $n \ge N$, so $|a_n| \le \max\{1 + |a_N|, |a_1|, \dots, |a_{N-1}|\}$.
+        **A Cauchy sequence is bounded.** Apply the Cauchy condition with $\varepsilon = 1$:
+        there is an index $N$ with $|a_n - a_N| < 1$ for every $n \ge N$. So from $N$ onwards
+        every term stays within $1$ of the single number $a_N$, and the finitely many earlier
+        terms are bounded by themselves. Altogether
+        $|a_n| \le \max\{1 + |a_N|, |a_1|, \dots, |a_{N-1}|\}$.
       uses: [cauchy]
     - text: |
-        By Bolzano–Weierstrass there is a subsequence $\{a_{n_k}\}$ with $\lim_{k \to \infty} a_{n_k} = L$.
+        Being bounded, the sequence has a convergent subsequence by Bolzano–Weierstrass.
+        Call the limit of that subsequence $L$.
       uses: [real]
     - text: |
-        Let $\varepsilon > 0$. Choose $N$ with $|a_n - a_m| < \varepsilon/2$ for $n, m \ge N$, and
-        choose $k$ with $n_k \ge N$ and $|a_{n_k} - L| < \varepsilon/2$.
+        Now let $\varepsilon > 0$. Choose $N$ so that any two terms past $N$ differ by less
+        than $\tfrac{\varepsilon}{2}$, and then choose one member $a_{n_k}$ of the subsequence
+        whose index satisfies $n_k \ge N$ and which lies within $\tfrac{\varepsilon}{2}$ of $L$.
       uses: [cauchy]
     - text: |
-        For $n > N$, $|a_n - L| \le |a_n - a_{n_k}| + |a_{n_k} - L| < \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon$.
-        So $a_n \to L$.
+        Take any $n > N$. The term $a_n$ is within $\tfrac{\varepsilon}{2}$ of $a_{n_k}$, and
+        $a_{n_k}$ is within $\tfrac{\varepsilon}{2}$ of $L$, so $a_n$ is within $\varepsilon$
+        of $L$. Since $\varepsilon$ was arbitrary, the whole sequence converges to $L$.
       uses: [cauchy]
 ---
 
 ## Why it matters
 
-The Cauchy Criterion is the only convergence test that never mentions the limit. That
-makes it the right tool when the limit has no name — and it is the property that is
-taken as the *definition* of completeness in a general metric space, where no order and
-no supremum are available.
+The Cauchy Criterion is the only test for convergence that never mentions the limit,
+which makes it the right tool whenever the limit has no name. It is also the property
+taken as the *definition* of completeness in a general metric space, where there is no
+order and no supremum to appeal to.
