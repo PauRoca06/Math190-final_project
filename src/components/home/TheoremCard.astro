@@ -1,0 +1,87 @@
+---
+import { hasPage, type TheoremEntry } from '../../lib/theorems';
+import { href } from '../../lib/url';
+
+interface Props {
+  entry: TheoremEntry;
+}
+
+const { entry } = Astro.props;
+const t = entry.data;
+const linked = hasPage(entry);
+const Tag = linked ? 'a' : 'div';
+const statusLabel = { planned: 'Coming soon', draft: 'Draft', ready: 'Ready' }[t.status];
+---
+
+<Tag class="tcard" data-status={t.status} href={linked ? href(`theorems/${entry.id}`) : undefined}>
+  <h3 class="tcard__title">{t.title}</h3>
+  <p class="tcard__short">{t.short}</p>
+  <div class="tcard__foot">
+    {
+      t.hypotheses.length > 0 && (
+        <span class="tcard__dots" aria-label={`${t.hypotheses.length} hypotheses`}>
+          {t.hypotheses.map((_, i) => (
+            <span style={`background: var(--h${(i % 6) + 1})`} />
+          ))}
+        </span>
+      )
+    }
+    <span class={`badge badge--${t.status}`}>{statusLabel}</span>
+  </div>
+</Tag>
+
+<style>
+  .tcard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    background: var(--card);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+  }
+  a.tcard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--ink-3);
+  }
+  .tcard[data-status='planned'] {
+    background: transparent;
+    border-style: dashed;
+  }
+  .tcard[data-status='planned'] .tcard__title {
+    color: var(--ink-2);
+  }
+  .tcard__title {
+    font-size: 1.22rem;
+    margin: 0;
+  }
+  .tcard__short {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+  }
+  .tcard__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+  .tcard__dots {
+    display: flex;
+    gap: 4px;
+  }
+  .tcard__dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+  .tcard__foot .badge {
+    margin-left: auto;
+  }
+</style>

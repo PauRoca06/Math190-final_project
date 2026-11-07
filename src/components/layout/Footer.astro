@@ -1,0 +1,31 @@
+---
+import { SITE } from '../../data/site';
+import { href } from '../../lib/url';
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>{SITE.name} · {SITE.course} · {SITE.author}</p>
+    <p><a href={href('about')}>Sources &amp; acknowledgements</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 6rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+  }
+  .site-footer p {
+    margin: 0;
+  }
+</style>

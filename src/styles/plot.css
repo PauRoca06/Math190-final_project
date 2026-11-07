@@ -1,0 +1,161 @@
+/* Figures: the SVG plot frame, curves, marks and label overlays. */
+
+.figure {
+  margin: 0;
+  animation: fig-in 0.45s var(--ease) both;
+}
+.figure__canvas {
+  background: var(--card);
+  border-radius: var(--radius-sm);
+}
+.figure__caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  margin-top: 0.7rem;
+  text-align: center;
+}
+.figure--empty,
+.figure__missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.plot {
+  position: relative;
+}
+.plot__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.plot__grid line {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.plot__axes line {
+  stroke: var(--axis);
+  stroke-width: 1.2;
+}
+.plot__axes text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+
+.plot__curve {
+  fill: none;
+  stroke: var(--curve);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s var(--ease) 0.05s forwards;
+  transition: stroke 0.3s;
+}
+.plot__dot {
+  stroke-width: 2;
+  animation: pop 0.3s var(--ease) 0.75s both;
+}
+.plot__ref {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.9;
+}
+.plot__mark-point {
+  stroke-width: 2.5;
+  animation: pop 0.35s var(--ease) 0.85s both;
+}
+.plot__interval line {
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: butt;
+  opacity: 0.85;
+}
+.plot__interval circle {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.plot__interval circle.is-open {
+  fill: var(--card);
+}
+.plot__seq-dot {
+  fill: var(--curve);
+  animation: pop 0.3s var(--ease) both;
+}
+
+/* HTML labels positioned over the SVG (they can contain KaTeX). */
+.plot__label {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 1.6vw, 13.5px);
+  font-weight: 550;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  pointer-events: none;
+  animation: fade 0.4s ease 0.9s both;
+}
+.plot__label .katex {
+  font-size: 1.05em;
+}
+.plot__label--above-right {
+  transform: translate(6px, calc(-100% - 6px));
+}
+.plot__label--above-left {
+  transform: translate(calc(-100% - 2px), calc(-100% - 3px));
+}
+.plot__label--above {
+  transform: translate(-50%, calc(-100% - 8px));
+}
+.plot__label--below {
+  transform: translate(-50%, 10px);
+}
+.plot__label--right {
+  transform: translate(8px, -50%);
+}
+.plot__label--left {
+  transform: translate(calc(-100% - 6px), -50%);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fig-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* SVG circles scale around their own centre */
+.plot__dot,
+.plot__mark-point,
+.plot__seq-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
