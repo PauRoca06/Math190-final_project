@@ -1,3 +1,17 @@
+# Writing content
+
+There are two kinds of content, both plain text files:
+
+- **The Map of Analysis**: `src/content/map/concepts.yaml`. Every axiom, definition and theorem,
+  and what it is built on. See [The map](#the-map) below.
+- **Theorem pages**: one Markdown file per theorem in `src/content/theorems/`. This is where the
+  interactive "drop a hypothesis" pages live.
+
+A theorem page and its map node share an id (the file name), and the build checks that every
+theorem file has one. The page's "Where this fits" section is read from the map.
+
+---
+
 # Writing a theorem page
 
 Every theorem is **one Markdown file** in `src/content/theorems/`. You never need to touch code to add
@@ -15,7 +29,7 @@ src/content/theorems/mean-value-theorem.md  →  /theorems/mean-value-theorem
 
 | Step | You write | Status |
 |---|---|---|
-| 1. Plan it | `title`, `short`, `unit`, `order`, `buildsOn` | `planned` (card on the home page only) |
+| 1. Plan it | `title`, `short`, `unit`, `order` (+ a node on the map with the same id) | `planned` (card on the home page only) |
 | 2. State and prove it (from the book) | `statement`, `conclusion`, `hypotheses` (id/label/meaning), `formal`, `source`, `proof` | `draft` (page goes live, marked Draft) |
 | 3. Break it (your own work) | a `counterexample` (or `stillHolds`) for each hypothesis, with a `figure` | `draft` |
 | 4. Polish | context essay in the body, captions, hints | `ready` |
@@ -34,7 +48,6 @@ short: One sentence for the home-page card.
 unit: continuity            # sequences | series | continuity | metric | differentiation | integration
 order: 2                    # position within the unit
 status: draft               # planned | draft | ready
-buildsOn: [bolzano-weierstrass]   # file names of theorems this one uses
 
 # The interactive sentence. [[id]] becomes a toggle; [[conclusion]] is the conclusion.
 statement: >-
@@ -176,3 +189,36 @@ scene:
 - [ ] Each proof step lists the hypotheses it `uses`
 - [ ] The figure shows the failure at a glance (a label on the exact spot)
 - [ ] `status: ready`
+
+---
+
+# The map
+
+`src/content/map/concepts.yaml` is one list. Each entry:
+
+```yaml
+- id: heine-cantor                  # kebab-case; same as the theorem file name, if there is one
+  title: Heine–Cantor Theorem
+  kind: theorem                     # axiom | definition | theorem
+  unit: metric                      # which band of the map it sits in (see src/data/units.ts)
+  statement: >-
+    A continuous function on a compact metric space is uniformly continuous.
+  why: >-                           # optional one-line intuition
+    …
+  requires: [compactness, uniform-continuity]   # arrows INTO this node
+  alsoFrom: [some-other-id]         # optional: another route, listed but not drawn
+```
+
+**What an arrow means:** `A → B` means a standard proof of B uses A, or B is defined in terms of A.
+Keep `requires` to *direct* dependencies. The map works out the indirect ones itself, which is how
+it can say that the Fundamental Theorem of Calculus rests on 13 concepts.
+
+**Layout is automatic.** Bands follow the course order. Inside a band, a node sits one row below
+its deepest requirement from the same band, and the order within a row is chosen to keep connected
+nodes close. You never place anything by hand.
+
+**The build checks the map** and stops with a clear message if:
+- an id in `requires` or `alsoFrom` doesn't exist,
+- there is a cycle (A needs B needs A),
+- something requires a concept from a *later* unit (move one of them, or use `alsoFrom`),
+- a theorem file has no map node.

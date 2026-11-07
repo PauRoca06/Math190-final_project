@@ -2,9 +2,12 @@
 
 **The hypotheses of real analysis, and what breaks without them.**
 
-An interactive website for Stanford Math 171 students. Every theorem is shown as a sentence whose
-hypotheses are switches. Drop one, predict what goes wrong, then see the counterexample and the
-exact proof step that fails.
+An interactive website for Stanford Math 171 students, with two ways in:
+
+- **Map of Analysis** (`/map`): every axiom, definition and theorem of the course as one connected
+  graph. Pick a concept to see its statement and light up everything it rests on and leads to.
+- **Theorem pages** (`/theorems/…`): each theorem is a sentence whose hypotheses are switches. Drop
+  one, predict what goes wrong, then see the counterexample and the exact proof step that fails.
 
 Math 190 Final Project · Pau Roca
 
@@ -35,6 +38,7 @@ One-time setup: in the repo, go to *Settings → Pages* and set *Source* to **Gi
 ```
 src/
 ├── content/
+│   ├── map/concepts.yaml      ← THE MAP: every concept and what it is built on
 │   ├── theorems/*.md          ← THE CONTENT: one file per theorem (start here)
 │   └── schema.ts              ← what fields a theorem file may have (validated at build)
 ├── content.config.ts          ← registers the theorems collection with Astro
@@ -44,18 +48,26 @@ src/
 │   └── units.ts               ← course units in syllabus order
 │
 ├── pages/                     ← one file per URL
-│   ├── index.astro            ← home: hero + course map
+│   ├── index.astro            ← home: hero, two entry points, course outline
+│   ├── map.astro              ← the Map of Analysis
 │   ├── theorems/[slug].astro  ← a theorem page (generated for each draft/ready theorem)
 │   └── about.astro            ← audience, sources, acknowledgements
 │
 ├── components/
 │   ├── layout/                ← Header, Footer
-│   ├── home/                  ← CourseMap, TheoremCard
+│   ├── home/                  ← CourseOutline, TheoremCard
+│   ├── map/                   ← the Map of Analysis (React)
+│   │   ├── ConceptMap.tsx        owns the state: selected / hovered / search
+│   │   ├── MapNodeCard.tsx       one concept card
+│   │   ├── MapEdges.tsx          the arrows (under and over the cards)
+│   │   ├── ConceptPanel.tsx      side panel / bottom sheet
+│   │   └── focus.ts              what lights up (pure helpers)
 │   └── theorem/               ← the interactive explorer (React)
 │       ├── TheoremExplorer.tsx   owns the state: dropped / revealed / hovered
 │       ├── Statement.tsx         the sentence with hypothesis toggles
 │       ├── Stage.tsx             figure + notes (all-hold / predict / counterexample)
 │       ├── ProofSteps.tsx        numbered proof; steps light up or break
+│       ├── MapContext.astro      "Where this fits", read from the map
 │       ├── model.ts              pure helpers (no React)
 │       └── Rich.tsx              renders $math$ / **bold** text
 │
@@ -70,6 +82,8 @@ src/
 │   ├── rich.ts                ← KaTeX + mini-Markdown renderer
 │   ├── expr.ts                ← "1/x" → a JS function
 │   ├── theorems.ts            ← load/sort/group theorems for pages
+│   ├── graph.ts               ← map validation + automatic layout (pure)
+│   ├── map.ts                 ← loads the map for pages (server side)
 │   └── url.ts                 ← base-path-aware links
 │
 ├── layouts/BaseLayout.astro   ← <head>, fonts, global CSS
@@ -77,6 +91,7 @@ src/
     ├── tokens.css             ← ALL colours, fonts, spacing (+ dark mode)
     ├── base.css               ← typography, buttons, cards, badges
     ├── explorer.css           ← theorem explorer
+    ├── map.css                ← Map of Analysis
     └── plot.css               ← figures
 ```
 

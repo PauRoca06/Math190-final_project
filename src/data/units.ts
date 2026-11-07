@@ -3,6 +3,7 @@
  * Every theorem's `unit` field must be one of these ids.
  */
 export const UNITS = [
+  { id: 'foundations', title: 'The Real Numbers', weeks: 'Weeks 1–2' },
   { id: 'sequences', title: 'Sequences & Limits', weeks: 'Weeks 3–4' },
   { id: 'series', title: 'Series', weeks: 'Week 5' },
   { id: 'continuity', title: 'Continuity', weeks: 'Week 6' },
