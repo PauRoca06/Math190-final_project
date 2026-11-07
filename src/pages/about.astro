@@ -1,56 +1,108 @@
 ---
+/**
+ * About / colophon. Deliberately a scaffold: each section is a prompt for Pau to
+ * write, drawn from what the Math 190 final project asks for. The only thing filled
+ * in is the source list, which is a matter of fact rather than judgement.
+ *
+ * To fill one in, replace the <p class="todo"> with your own prose.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
-import { href } from '../lib/url';
+
+const todos = [
+  {
+    id: 'purpose',
+    title: 'Purpose and aim',
+    prompt:
+      'What this site is for, and what a reader should come away with. The rubric asks for the aim stated plainly.',
+  },
+  {
+    id: 'audience',
+    title: 'Who it is for',
+    prompt:
+      'The intended audience, named precisely, and what it assumes they already know. The rubric marks whether every choice answers to that audience.',
+  },
+  {
+    id: 'how-to-use',
+    title: 'How to use this site',
+    prompt:
+      'How to read a theorem page — drop a hypothesis, predict, then look — and how the Map of Analysis relates to the theorem pages.',
+  },
+  {
+    id: 'choices',
+    title: 'Choices about content, structure and medium',
+    prompt:
+      'Why an interactive website rather than a video or an article; why counterexamples as the organising idea; what was left out, and why. Give the reason behind each choice, not just the choice.',
+  },
+  {
+    id: 'feedback',
+    title: 'How feedback shaped it',
+    prompt: 'What you showed people, what they said, and what you changed as a result.',
+  },
+  {
+    id: 'course-content',
+    title: 'What this draws on from Math 190',
+    prompt:
+      'The course techniques this project uses — audience analysis, structure, exposition, use of figures — pointed to explicitly.',
+  },
+  {
+    id: 'tools',
+    title: 'Tools and generative AI',
+    prompt:
+      'Which technological tools and which generative AI you used, for what, and where you set them aside. The rubric asks for this explicitly, and it is graded.',
+  },
+  {
+    id: 'acknowledgements',
+    title: 'Acknowledgements',
+    prompt: 'Feedback, technical assistance, and anything borrowed.',
+  },
+];
 ---
 
 <BaseLayout title="About">
   <article class="wrap prose about">
     <p class="eyebrow">About this project</p>
-    <h1>Why are the hypotheses there?</h1>
-
+    <h1>About</h1>
     <p class="about__lede">
-      The purpose of this site is to help Math 171 students understand the important results of the course deeply —
-      not to prepare them for an exam.
+      {SITE.name} is a {SITE.course} by {SITE.author}.
+    </p>
+    <p class="todo-box about__banner">
+      <strong>This page is a scaffold.</strong> Each section below is a prompt, matching what the final
+      project asks for. Together they are also the raw material for the one-page statement that is
+      submitted alongside the site.
     </p>
 
-    <p>
-      In an analysis course a theorem arrives as a list of hypotheses followed by a conclusion. The list is easy to
-      memorise. What is harder, and what the list hides, is <em>why each item is on it</em>. This site puts the
-      hypotheses on switches: drop one, try to find a counterexample yourself, then see one, together with the step
-      of the proof that stops working.
-    </p>
-    <p>
-      The <a href={href('map')}>Map of Analysis</a> does the same thing at the scale of the whole course. Every
-      definition and theorem from the lectures is there, with an arrow from each result to the ones its proof
-      actually uses. Selecting the Completeness Axiom lights up most of the map, which is the point: the structure of
-      the subject is a fact about it, not a matter of presentation.
-    </p>
+    {
+      todos.map((t) => (
+        <section class="about__section">
+          <h2 id={t.id}>{t.title}</h2>
+          <p class="todo-box">
+            <strong>To be written.</strong> {t.prompt}
+          </p>
+        </section>
+      ))
+    }
 
-    <h2>Where the mathematics comes from</h2>
-    <p>
-      Every statement and proof is taken from the Math 171 lecture notes, and each one is labelled with the lecture
-      and theorem number it came from. Where the lectures prove a result one way and a textbook proves it another,
-      the map follows the lectures — otherwise the arrows would be describing someone else's course.
-    </p>
-    <ul>
-      <li>Math 171 lecture notes (Lectures 1–13), the primary source for every statement, proof and dependency.</li>
-      <li>R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em> — the course text,
-        whose numbering the lecture notes follow.</li>
-      <li>W. Rudin, <em>Principles of Mathematical Analysis</em>.</li>
-      <li>B. R. Gelbaum &amp; J. M. H. Olmsted, <em>Counterexamples in Analysis</em>.</li>
-    </ul>
-
-    <h2>Colophon</h2>
-    <p>
-      {SITE.name} is a {SITE.course} by {SITE.author}. Built with Astro and React; mathematics typeset with KaTeX;
-      the figures are drawn from the descriptions stored alongside each theorem.
-    </p>
-
-    <p class="about__todo">
-      To add before submission: the one-page statement, acknowledgement of feedback, and a full account of which
-      tools were used and for what.
-    </p>
+    <section class="about__section">
+      <h2 id="sources">Sources</h2>
+      <p>
+        Every statement, proof and dependency arrow on this site is taken from the Math 171 lecture
+        notes, and each one carries the lecture and theorem number it came from. Where the lectures
+        prove a result differently from the textbook, the site follows the lectures.
+      </p>
+      <ul>
+        <li>Math 171 lecture notes, Lectures 1–13.</li>
+        <li>
+          R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em> — the
+          course text, whose numbering the lecture notes follow.
+        </li>
+      </ul>
+      <p class="todo-box">
+        <strong>To complete.</strong> Finish the attribution of the lecture notes — whose they are,
+        which term, and the instructor — and add the edition and year of the textbook. Citations are
+        graded, so do not leave either half-named.
+      </p>
+    </section>
   </article>
 </BaseLayout>
 
@@ -60,26 +112,23 @@ import { href } from '../lib/url';
   }
   .about h1 {
     font-size: var(--text-hero);
-    margin-bottom: 0.4em;
+    margin-bottom: 0.3em;
   }
   .about__lede {
     font-size: var(--text-lg);
-    color: var(--ink);
+    color: var(--ink-2);
   }
-  .about h2 {
-    font-size: var(--text-xl);
-    margin-top: 2em;
+  .about__banner {
+    margin: 1.6rem 0 0;
+  }
+  .about__section {
+    margin-top: 2.4rem;
+  }
+  .about__section h2 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.7rem;
   }
   .about li {
     margin-bottom: 0.4em;
-  }
-  .about__todo {
-    margin-top: 2.5rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px dashed var(--rule);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    color: var(--ink-3);
   }
 </style>

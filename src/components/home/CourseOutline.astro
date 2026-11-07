@@ -3,9 +3,16 @@
  * The home-page course outline: every theorem, grouped by course unit in syllabus order.
  */
 import { theoremsByUnit } from '../../lib/theorems';
+import { loadMap } from '../../lib/map';
+import { href } from '../../lib/url';
 import TheoremCard from './TheoremCard.astro';
 
 const groups = await theoremsByUnit();
+
+// A unit can have concepts on the map but no interactive page yet; say so rather
+// than leaving a gap in the numbering.
+const { data: map } = await loadMap();
+const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId).length;
 ---
 
 <section id="course" class="course">
@@ -26,6 +33,12 @@ const groups = await theoremsByUnit();
             {theorems.map((entry) => (
               <TheoremCard entry={entry} />
             ))}
+            {theorems.length === 0 && (
+              <a class="course__empty" href={href(`map#${map.nodes.find((n) => n.unit === unit.id)?.id ?? ''}`)}>
+                <strong>{conceptsIn(unit.id)} concepts on the Map of Analysis.</strong>
+                No interactive pages for this unit yet — see it on the map →
+              </a>
+            )}
           </div>
         </li>
       ))
@@ -80,6 +93,28 @@ const groups = await theoremsByUnit();
     font-size: var(--text-xs);
     color: var(--ink-3);
     margin: 0.2rem 0 0;
+  }
+  .course__empty {
+    grid-column: 1 / -1;
+    display: block;
+    padding: 1rem 1.15rem;
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .course__empty:hover {
+    border-color: var(--ink-3);
+    color: var(--ink-2);
+  }
+  .course__empty strong {
+    display: block;
+    color: var(--ink-2);
+    font-weight: 600;
+    margin-bottom: 0.15rem;
   }
   .course__cards {
     display: grid;
