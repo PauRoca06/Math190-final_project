@@ -28,7 +28,8 @@ proof:
     - text: |
         **(i)** By A12, exactly one of $1 \in P$, $1 = 0$, $-1 \in P$ holds, and $1 \ne 0$. Suppose
         $-1 \in P$. Then $(-1)(-1) \in P$, since $P$ is closed under multiplication. But
-        $(-1)(-1) = 1$: from $x \cdot 0 = 0$ we get
+        $(-1)(-1) = 1$: first $x \cdot 0 = 0$, since $x \cdot 0 = x(0 + 0) = x \cdot 0 + x \cdot 0$
+        and subtracting $x \cdot 0$ leaves $0$; so
         $0 = (-1)\big(1 + (-1)\big) = -1 + (-1)(-1)$. So $1 \in P$ as well, contradicting "exactly
         one". Hence $1 \in P$, that is, $1 > 0$.
     - text: |
@@ -43,5 +44,5 @@ proof:
     - text: |
         **(v)** If $x > y$ and $z < 0$, then $x - y \in P$ and $-z \in P$, so
         $(x - y)(-z) = yz - xz \in P$, that is, $yz > xz$. (The identity $(x - y)(-z) = yz - xz$
-        uses $a(-b) = -(ab)$, which follows from $x \cdot 0 = 0$ in the same way as in step 1.)
+        uses $a(-b) = -(ab)$, which follows from $x \cdot 0 = 0$ as in step 1.)
 ---

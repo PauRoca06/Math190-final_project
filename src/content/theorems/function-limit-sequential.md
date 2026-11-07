@@ -39,7 +39,8 @@ proof:
         Apply this with $\delta = \tfrac1n$ for each $n$: it produces $a_n \in X$ with
         $0 < |a_n - a| < \tfrac1n$ and $|f(a_n) - L| \ge \varepsilon$.
     - text: |
-        This sequence satisfies $a_n \to a$ (because $\tfrac1n \to 0$) and $a_n \ne a$, yet
+        This sequence satisfies $a_n \to a$ — because $\tfrac1n \to 0$, which is the Archimedean
+        Property: for every $\varepsilon > 0$ some $\tfrac1N$ is smaller — and $a_n \ne a$, yet
         $f(a_n)$ stays at least $\varepsilon$ away from $L$, so it does not tend to $L$. That
         contradicts the assumption that every such sequence works, so the limit is $L$.
 ---

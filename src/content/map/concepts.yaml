@@ -19,18 +19,6 @@
 
 # ══ THE REAL NUMBERS ════════════════════════════════════════════ Lectures 1–2
 
-- id: de-morgan
-  title: De Morgan's Laws
-  kind: theorem
-  unit: reals
-  source: Lecture 1 · Thm 1.6
-  statement: >-
-    For subsets $A, B$ of a universe $U$, with $X' = U \setminus X$ denoting the
-    complement: $(A \cup B)' = A' \cap B'$ and $(A \cap B)' = A' \cup B'$.
-  why: >-
-    Complements swap unions and intersections. In Lecture 11 this is what turns every
-    fact about closed sets into the matching fact about open sets.
-
 - id: field-order-axioms
   title: Ordered Field Axioms
   kind: axiom
@@ -59,14 +47,6 @@
     almost every theorem on this map. In $\mathbb{Q}$ the set
     $\{r : r^2 < 2\}$ is bounded above but has no least upper bound.
 
-- id: field-basics
-  title: First Consequences of the Axioms
-  kind: theorem
-  unit: reals
-  source: Lecture 1 · Thm 3.3
-  statement: The additive identity $0$ is unique, and $x \cdot 0 = 0$ for every $x \in \mathbb{R}$.
-  requires: [field-order-axioms]
-
 - id: order-properties
   title: Properties of the Order
   kind: theorem
@@ -78,7 +58,7 @@
   why: >-
     Here $x > y$ means $x - y \in P$. Every manipulation of an inequality in the course
     comes back to these five rules.
-  requires: [field-order-axioms, field-basics]
+  requires: [field-order-axioms]
 
 - id: sup-inf
   title: Supremum and Infimum
@@ -211,15 +191,6 @@
     Read it as a game: you name $\varepsilon$, the sequence must produce an $N$ beyond
     which it stays inside the band $(L - \varepsilon, L + \varepsilon)$.
   requires: [field-order-axioms]
-
-- id: one-over-n
-  title: 1/n → 0
-  kind: theorem
-  unit: sequences
-  source: Lecture 3 · Lemma, Ch 10
-  statement: $\lim_{n \to \infty} \tfrac1n = 0$.
-  why: The first limit computed from the definition, and it is the Archimedean Property in disguise.
-  requires: [sequence-limit, archimedean]
 
 - id: limit-unique
   title: Limits are Unique
@@ -621,7 +592,7 @@
   why: >-
     The bridge between the two halves of the course: it turns every theorem about
     sequences into a theorem about functions.
-  requires: [function-limit, sequence-limit, one-over-n]
+  requires: [function-limit, sequence-limit, archimedean]
 
 - id: function-limit-algebra
   title: Algebra of Function Limits
@@ -923,7 +894,7 @@
   why: >-
     The dictionary that lets every statement about open sets be read as one about closed
     sets, and back.
-  requires: [open-set, closed-set, one-over-n]
+  requires: [open-set, closed-set, archimedean]
 
 - id: open-operations
   title: Operations on Open Sets
@@ -935,7 +906,7 @@
     **arbitrary** union of open sets is open. So the open sets of a metric space form a
     topology.
   why: De Morgan plus the corresponding facts about closed sets.
-  requires: [open-closed-duality, closed-operations, de-morgan]
+  requires: [open-closed-duality, closed-operations]
 
 - id: metric-continuity
   title: Continuity between Metric Spaces
