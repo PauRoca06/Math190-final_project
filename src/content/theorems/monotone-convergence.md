@@ -1,59 +1,65 @@
 ---
 title: Monotone Convergence Theorem
-short: A monotone sequence converges exactly when it is bounded.
+short: A sequence that only moves one way and cannot escape a fixed range must settle down.
 unit: sequences
 order: 1
 status: draft
 
 statement: >-
-  If a sequence $\{a_n\}$ is [[monotone]] and [[bounded]], then [[conclusion]].
-conclusion: $\{a_n\}$ converges
+  If a sequence [[monotone]] and [[bounded]], then [[conclusion]].
+conclusion: it has to settle on a single limit
 
 formal: |
-  A monotone sequence $\{a_n\}$ of real numbers is convergent if and only if it is
-  bounded. If $\{a_n\}$ is increasing and bounded, then $\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$.
+  A monotone sequence $\{a_n\}$ of real numbers is convergent if and only if it is bounded.
+  If $\{a_n\}$ is increasing and bounded, its limit is $\sup\{a_n : n \in \mathbb{N}\}$.
 source: Lecture 4 · Thm 16.2
 
 hypotheses:
   - id: monotone
-    label: monotone
+    label: always moves in the same direction
     meaning: >-
-      $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing).
+      **Monotone.** Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing).
   - id: bounded
-    label: bounded
+    label: never leaves a fixed range
     meaning: >-
-      There is $M \in \mathbb{R}$ with $-|M| \le a_n \le |M|$ for every $n$.
+      **Bounded.** There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$.
 
 proof:
   idea: |
-    For an increasing sequence the supremum of its terms is the only candidate for the
-    limit. Completeness provides that supremum, and monotonicity is what stops the
-    sequence from ever coming back down below it.
+    For an increasing sequence there is only one candidate for the limit: the smallest
+    number the sequence never passes. Completeness guarantees that number exists, and
+    monotonicity is what stops the sequence from ever falling back away from it.
   steps:
     - text: |
-        **($\Rightarrow$)** If $\{a_n\}$ converges then it is bounded, by Thm 13.2. This direction
-        needs no monotonicity.
+        **If the sequence converges, it is bounded.** This is Thm 13.2, and it uses nothing
+        about direction: every convergent sequence is bounded.
     - text: |
-        **($\Leftarrow$)** Assume $\{a_n\}$ is increasing. The set $X = \{a_n : n \in \mathbb{N}\}$ is
-        non-empty and bounded above, so by the Completeness Axiom $L = \sup X$ exists.
+        **If the sequence is bounded, it converges.** Take the increasing case. The set of
+        values $X = \{a_n : n \in \mathbb{N}\}$ is not empty and has an upper bound, so the
+        Completeness Axiom gives it a least upper bound. Call it $L$.
       uses: [bounded]
     - text: |
-        Let $\varepsilon > 0$. Since $L - \varepsilon$ is not an upper bound for $X$, there is
-        $N \in \mathbb{N}$ with $L - \varepsilon < a_N$.
+        Now take any $\varepsilon > 0$. Because $L$ is the *least* upper bound, the smaller
+        number $L - \varepsilon$ fails to be an upper bound, so some term of the sequence
+        overshoots it: there is an index $N$ with $L - \varepsilon < a_N$.
       uses: [bounded]
     - text: |
-        Because $\{a_n\}$ is increasing, $a_N \le a_n$ for all $n > N$.
+        Because the sequence is increasing, no later term ever drops back below $a_N$. That
+        is, $a_N \le a_n$ for every $n > N$.
       uses: [monotone]
     - text: |
-        Hence $L - \varepsilon < a_N \le a_n \le L < L + \varepsilon$ for all $n > N$, that is
-        $|a_n - L| < \varepsilon$. So $\lim_{n \to \infty} a_n = L$. The decreasing case follows by
-        applying this to $\{-a_n\}$.
+        Putting the two facts together, every term past $N$ satisfies
+        $L - \varepsilon < a_N \le a_n \le L$. So each such term is within $\varepsilon$ of
+        $L$, which is exactly what it means to say the sequence converges to $L$.
       uses: [monotone, bounded]
+    - text: |
+        A decreasing sequence is handled by applying the same argument to $\{-a_n\}$, which
+        is increasing.
 ---
 
 ## Why it matters
 
 This is the first theorem in the course that produces a limit out of nothing: it asserts
-convergence without ever naming the limit in advance. Every later existence result —
+that a limit exists without ever naming it in advance. Every later existence result —
 Bolzano–Weierstrass, the Cauchy Criterion, the number $e$, the convergence of a
-non-negative series — is built on it, and through it on the Completeness Axiom.
+non-negative series — is built on it, and so on the Completeness Axiom.

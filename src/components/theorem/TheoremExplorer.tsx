@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import type { Theorem } from '../../content/schema';
 import { conclusionState, hypothesisColor, stepsUsing } from './model';
 import { ProofSteps } from './ProofSteps';
+import { Rich } from './Rich';
 import { Stage } from './Stage';
 import { Statement } from './Statement';
 
@@ -42,9 +43,7 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
     <div className="explorer" style={style}>
       {theorem.statement && theorem.conclusion && (
         <div className="explorer__statement card">
-          <p className="explorer__hint">
-            {droppedHyp ? 'One hypothesis is off. Click it again (or press Esc) to restore it.' : 'Click a hypothesis to drop it.'}
-          </p>
+          <p className="eyebrow">What it says</p>
           <Statement
             statement={theorem.statement}
             conclusion={theorem.conclusion}
@@ -54,6 +53,21 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
             onToggle={toggle}
             onHover={setHovered}
           />
+          <p className="explorer__hint">
+            {droppedHyp
+              ? 'One hypothesis is off. Click it again (or press Esc) to restore it.'
+              : 'Each coloured phrase is a hypothesis. Click one to drop it.'}
+          </p>
+
+          {theorem.formal && (
+            <div className="explorer__formal">
+              <p className="eyebrow">
+                Precisely, as stated in lecture
+                {theorem.source && <span className="explorer__source">{theorem.source}</span>}
+              </p>
+              <Rich block text={theorem.formal} />
+            </div>
+          )}
         </div>
       )}
 

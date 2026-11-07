@@ -10,7 +10,6 @@ import TheoremExplorer from '../../components/theorem/TheoremExplorer';
 import MapContext from '../../components/theorem/MapContext.astro';
 import { UNITS } from '../../data/units';
 import { allTheorems, hasPage, type TheoremEntry } from '../../lib/theorems';
-import { renderRich } from '../../lib/rich';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -37,18 +36,6 @@ const hasBody = Boolean(entry.body?.trim());
     </header>
 
     <TheoremExplorer client:load theorem={t} />
-
-    {
-      t.formal && (
-        <section class="theorem-page__formal">
-          <h2 class="section-title">Precise statement</h2>
-          <blockquote class="formal">
-            <div set:html={renderRich(t.formal, { block: true })} />
-            {t.source && <cite>{t.source}</cite>}
-          </blockquote>
-        </section>
-      )
-    }
 
     {
       hasBody && (
@@ -83,23 +70,6 @@ const hasBody = Boolean(entry.body?.trim());
     font-size: var(--text-lg);
     color: var(--ink-2);
     font-style: italic;
-  }
-  .formal {
-    margin: 0;
-    max-width: var(--measure);
-    padding: 1.2rem 1.4rem;
-    border-left: 3px solid var(--ink);
-    background: var(--paper-2);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-  .formal :global(p:last-of-type) {
-    margin-bottom: 0.4rem;
-  }
-  .formal cite {
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    font-style: normal;
-    color: var(--ink-3);
   }
   .theorem-page__body {
     margin-top: 1rem;
