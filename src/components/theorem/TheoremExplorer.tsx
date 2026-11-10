@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import type { Theorem } from '../../content/schema';
-import { conclusionState, hypothesisColor, stepsUsing } from './model';
+import { conclusionState, hypothesisColor, stepsUsing, theoremHeading } from './model';
 import { ProofSteps } from './ProofSteps';
 import { Stage } from './Stage';
 import { Statement } from './Statement';
@@ -42,12 +42,9 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
   return (
     <div className="explorer" style={style}>
       {theorem.statement && theorem.conclusion && (
-        <div className="explorer__statement card">
-          <p className="eyebrow">
-            Statement
-            {theorem.source && <span className="explorer__source">{theorem.source}</span>}
-          </p>
+        <div className="explorer__statement">
           <Statement
+            heading={theoremHeading(theorem.source)}
             statement={theorem.statement}
             conclusion={theorem.conclusion}
             hypotheses={theorem.hypotheses}
@@ -60,8 +57,8 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
             {!hasHypotheses
               ? 'This result has no hypotheses to drop: it holds with no conditions attached.'
               : droppedHyp
-                ? 'One hypothesis is off. Click it again (or press Esc) to restore it.'
-                : 'Each coloured phrase is a hypothesis. Click one to drop it.'}
+                ? 'One hypothesis is off. Click it again, or press Esc, to put it back.'
+                : 'Each coloured phrase is a hypothesis. Click one to take it away.'}
           </p>
         </div>
       )}

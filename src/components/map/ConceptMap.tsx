@@ -11,6 +11,7 @@
  * only scales it to fit and handles interaction.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { unitNumeral } from '../../data/units';
 import type { MapData } from '../../lib/map';
 import { ConceptPanel } from './ConceptPanel';
 import { computeFocus, matches, nodeState } from './focus';
@@ -118,7 +119,7 @@ export default function ConceptMap({ data }: { data: MapData }) {
           </ul>
         </div>
 
-        <div className="map-frame" ref={frameRef}>
+        <div className="map-frame graph-paper" ref={frameRef}>
           <div className="map-scaler" style={{ width: data.width * scale, height: data.height * scale }}>
             <div
               className="map"
@@ -129,7 +130,7 @@ export default function ConceptMap({ data }: { data: MapData }) {
               {data.bands.map((b) => (
                 <div key={b.unit} className="map-band" data-odd={b.index % 2 || undefined} style={{ top: b.top, height: b.height }}>
                   <span className="map-band__label">
-                    <span className="map-band__num">{String(b.index + 1).padStart(2, '0')}</span>
+                    <span className="map-band__num">{unitNumeral(b.index)}.</span>
                     {b.title}
                     <span className="map-band__lectures">{b.lectures}</span>
                   </span>

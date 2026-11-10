@@ -1,0 +1,97 @@
+---
+/**
+ * One line of the course contents: the theorem's name, a dotted leader, and the
+ * reference in the lecture notes, with its one-line summary underneath.
+ * The coloured dots are its hypotheses, in the colours they have on its page.
+ */
+import { hasPage, sourceRef, type TheoremEntry } from '../../lib/theorems';
+import { href } from '../../lib/url';
+
+interface Props {
+  entry: TheoremEntry;
+}
+
+const { entry } = Astro.props;
+const t = entry.data;
+const linked = hasPage(entry);
+const Tag = linked ? 'a' : 'div';
+---
+
+<li class="toc-entry">
+  <Tag class="toc-entry__line" href={linked ? href(`theorems/${entry.id}`) : undefined}>
+    <span class="toc-entry__title">{t.title}</span>
+    {
+      t.hypotheses.length > 0 && (
+        <span class="toc-entry__dots" aria-label={`${t.hypotheses.length} hypotheses`}>
+          {t.hypotheses.map((_, i) => (
+            <span style={`background: var(--h${(i % 6) + 1})`} />
+          ))}
+        </span>
+      )
+    }
+    <span class="toc-entry__leader" aria-hidden="true"></span>
+    <span class="toc-entry__ref">{sourceRef(t.source)}</span>
+  </Tag>
+  <p class="toc-entry__short">{t.short}</p>
+</li>
+
+<style>
+  .toc-entry {
+    padding: 0.35rem 0 0.45rem;
+  }
+  .toc-entry__line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    text-decoration: none;
+  }
+  .toc-entry__title {
+    font-size: var(--text-lg);
+    line-height: 1.3;
+  }
+  a.toc-entry__line:hover .toc-entry__title {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-3);
+    text-decoration-thickness: 1px;
+  }
+  .toc-entry__dots {
+    display: inline-flex;
+    gap: 3px;
+    flex: none;
+    transform: translateY(-0.15em);
+  }
+  .toc-entry__dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .toc-entry__leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1.5px dotted var(--rule);
+    transform: translateY(-0.3em);
+  }
+  .toc-entry__ref {
+    flex: none;
+    max-width: 45%;
+    text-align: right;
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+  }
+  .toc-entry__short {
+    margin: 0.1rem 0 0;
+    max-width: 44rem;
+    font-size: var(--text-sm);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  @media (max-width: 520px) {
+    .toc-entry__ref,
+    .toc-entry__leader {
+      display: none;
+    }
+  }
+</style>

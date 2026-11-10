@@ -7,6 +7,8 @@ import { hypothesisColor, parseStatement, type ConclusionState } from './model';
 import { Rich } from './Rich';
 
 interface Props {
+  /** "Theorem 34.4", set in bold at the start like a textbook. */
+  heading: string;
   statement: string;
   conclusion: string;
   hypotheses: Hypothesis[];
@@ -22,11 +24,12 @@ const CONCLUSION_BADGE: Record<ConclusionState, string> = {
   fails: '✗',
 };
 
-export function Statement({ statement, conclusion, hypotheses, dropped, conclusionState, onToggle, onHover }: Props) {
+export function Statement({ heading, statement, conclusion, hypotheses, dropped, conclusionState, onToggle, onHover }: Props) {
   const index = new Map(hypotheses.map((h, i) => [h.id, i]));
 
   return (
     <p className="statement">
+      <strong className="statement__head">{heading}.</strong>{' '}
       {parseStatement(statement).map((part, i) => {
         if (part.kind === 'text') return <Rich key={i} text={part.text} />;
 

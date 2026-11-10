@@ -32,3 +32,10 @@ export async function theoremsByUnit() {
     theorems: all.filter((t) => t.data.unit === unit.id),
   }));
 }
+
+/** "Lecture 8 · Thm 34.4" → "Thm 34.4": the reference a student would look up in the notes. */
+export function sourceRef(source: string | undefined): string {
+  if (!source) return '';
+  const i = source.indexOf(' · ');
+  return i >= 0 ? source.slice(i + 3) : source;
+}

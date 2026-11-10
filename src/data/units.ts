@@ -18,3 +18,8 @@ export const UNITS = [
 export type UnitId = (typeof UNITS)[number]['id'];
 
 export const UNIT_IDS = UNITS.map((u) => u.id) as [UnitId, ...UnitId[]];
+
+/** The unit's number as a roman numeral, as the notes number their parts (I, II, … VI). */
+export function unitNumeral(index: number): string {
+  return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][index] ?? String(index + 1);
+}
