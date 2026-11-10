@@ -54,7 +54,7 @@ src/
 │   └── units.ts               ← course units in syllabus order
 │
 ├── pages/                     ← one file per URL
-│   ├── index.astro            ← home: hero, two entry points, course outline
+│   ├── index.astro            ← home: title page, two ways in, contents
 │   ├── map.astro              ← the Map of Analysis
 │   ├── 404.astro              ← shown for any address that does not exist
 │   ├── theorems/[slug].astro  ← a theorem page, with previous/next links in course order
@@ -62,7 +62,7 @@ src/
 │
 ├── components/
 │   ├── layout/                ← Header, Footer
-│   ├── home/                  ← CourseOutline, TheoremCard
+│   ├── home/                  ← CourseOutline (table of contents), TocEntry
 │   ├── map/                   ← the Map of Analysis (React)
 │   │   ├── ConceptMap.tsx        owns the state: selected / hovered / search
 │   │   ├── MapNodeCard.tsx       one concept card
@@ -116,4 +116,6 @@ correction of an error in the notes — it says so in a note above the proof.
 ## Stack
 
 [Astro](https://astro.build) (static site) · React (interactive islands) · KaTeX (math) ·
-hand-written SVG figures · Newsreader and Inter (Google Fonts).
+hand-written SVG figures · Newsreader and Caveat (Google Fonts).
+
+The look of the site and the reasons behind it are in [DESIGN.md](DESIGN.md).

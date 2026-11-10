@@ -1,11 +1,13 @@
 ---
 /**
- * The home-page course outline: every theorem, grouped by course unit in syllabus order.
+ * The home page's table of contents: every theorem, grouped by course unit in
+ * lecture order, numbered I–VI like the parts of the lecture notes.
  */
 import { theoremsByUnit } from '../../lib/theorems';
 import { loadMap } from '../../lib/map';
 import { href } from '../../lib/url';
-import TheoremCard from './TheoremCard.astro';
+import { unitNumeral } from '../../data/units';
+import TocEntry from './TocEntry.astro';
 
 const groups = await theoremsByUnit();
 
@@ -15,31 +17,37 @@ const { data: map } = await loadMap();
 const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId).length;
 ---
 
-<section id="course" class="course">
-  <p class="eyebrow">The course, theorem by theorem</p>
-  <h2 class="course__title">Math 171, in the order you learn it</h2>
-  <ol class="course__units">
+<section id="course" class="contents">
+  <header class="contents__head">
+    <h2 class="contents__title">Contents</h2>
+    <p class="contents__lede">
+      Every theorem in the course, in the order of the lectures, with its number in the notes.
+      The coloured dots are its hypotheses.
+    </p>
+  </header>
+  <ol class="contents__units">
     {
       groups.map(({ unit, index, theorems }) => (
-        <li class="course__unit">
-          <div class="course__unit-head">
-            <span class="course__unit-num">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{unit.title}</h3>
-              <p>{unit.lectures}</p>
-            </div>
-          </div>
-          <div class="course__cards">
-            {theorems.map((entry) => (
-              <TheoremCard entry={entry} />
-            ))}
-            {theorems.length === 0 && (
-              <a class="course__empty" href={href(`map#${map.nodes.find((n) => n.unit === unit.id)?.id ?? ''}`)}>
-                <strong>{conceptsIn(unit.id)} concepts on the Map of Analysis.</strong>
-                No interactive pages for this unit yet — see it on the map →
+        <li class="contents__unit" id={`unit-${unit.id}`}>
+          <h3 class="contents__unit-title unit-label">
+            <span class="unit-label__num">{unitNumeral(index)}.</span>
+            {unit.title}
+            <span class="contents__lectures">{unit.lectures}</span>
+          </h3>
+          {theorems.length > 0 ? (
+            <ol class="contents__entries">
+              {theorems.map((entry) => (
+                <TocEntry entry={entry} />
+              ))}
+            </ol>
+          ) : (
+            <p class="contents__empty">
+              No interactive pages for this unit yet.{' '}
+              <a class="more" href={href(`map#${map.nodes.find((n) => n.unit === unit.id)?.id ?? ''}`)}>
+                See its {conceptsIn(unit.id)} concepts on the map →
               </a>
-            )}
-          </div>
+            </p>
+          )}
         </li>
       ))
     }
@@ -47,78 +55,54 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
 </section>
 
 <style>
-  .course {
-    padding-top: 3rem;
+  .contents {
+    padding-top: 4rem;
+    max-width: 52rem;
   }
-  .course__title {
+  .contents__head {
+    margin-bottom: 1.5rem;
+  }
+  .contents__title {
     font-size: var(--text-xl);
-    margin-bottom: 2rem;
+    margin-bottom: 0.3rem;
   }
-  .course__units {
+  .contents__lede {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .contents__units {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 2.2rem;
+    gap: 2.6rem;
   }
-  .course__unit {
-    display: grid;
-    gap: 1rem;
-    padding-top: 1.6rem;
-    border-top: 1px solid var(--rule);
+  .contents__unit {
+    scroll-margin-top: 80px;
   }
-  @media (min-width: 860px) {
-    .course__unit {
-      grid-template-columns: 230px 1fr;
-      gap: 2rem;
-    }
+  .contents__unit-title {
+    font-size: var(--text-xl);
+    margin: 0 0 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--section) 35%, transparent);
   }
-  .course__unit-head {
-    display: flex;
-    gap: 0.9rem;
-    align-items: baseline;
-  }
-  .course__unit-num {
-    font-family: var(--font-sans);
+  .contents__lectures {
+    margin-left: 0.6rem;
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-style: normal;
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.06em;
     color: var(--ink-3);
+    white-space: nowrap;
   }
-  .course__unit-head h3 {
-    font-size: var(--text-lg);
+  .contents__entries {
+    list-style: none;
+    padding: 0;
     margin: 0;
   }
-  .course__unit-head p {
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
+  .contents__empty {
+    font-style: italic;
     color: var(--ink-3);
-    margin: 0.2rem 0 0;
-  }
-  .course__empty {
-    grid-column: 1 / -1;
-    display: block;
-    padding: 1rem 1.15rem;
-    border: 1px dashed var(--rule);
-    border-radius: var(--radius);
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    color: var(--ink-3);
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .course__empty:hover {
-    border-color: var(--ink-3);
-    color: var(--ink-2);
-  }
-  .course__empty strong {
-    display: block;
-    color: var(--ink-2);
-    font-weight: 600;
-    margin-bottom: 0.15rem;
-  }
-  .course__cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1rem;
   }
 </style>

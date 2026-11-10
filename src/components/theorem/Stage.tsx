@@ -33,7 +33,7 @@ export function Stage({ theorem, dropped, revealed, brokenSteps, onReveal, onRes
   const hasFigures = Boolean(theorem.example) || theorem.hypotheses.some((h) => h.counterexample?.figure);
 
   return (
-    <div className="stage" data-figureless={!hasFigures || undefined}>
+    <div className="stage graph-paper" data-figureless={!hasFigures || undefined}>
       {hasFigures && (
         <div className="stage__figure" data-dimmed={predicting || undefined}>
           {figure ? (
@@ -52,7 +52,7 @@ export function Stage({ theorem, dropped, revealed, brokenSteps, onReveal, onRes
         {dropped && revealed && !cx && !dropped.stillHolds && <NotWrittenYet hypothesis={dropped} />}
         {dropped && (
           <button type="button" className="btn btn--ghost" onClick={onRestore}>
-            ↺ Restore every hypothesis
+            ↺ Put every hypothesis back
           </button>
         )}
       </div>
@@ -65,8 +65,8 @@ function AllHold({ theorem }: { theorem: Theorem }) {
     <div className="note">
       <p className="note__kicker note__kicker--ok">Every hypothesis holds</p>
       <p>
-        So the theorem guarantees the conclusion. Now <strong>switch one off</strong> in the statement above and see
-        whether it survives.
+        So the theorem guarantees the conclusion. Now <strong>take one away</strong> in the statement above, and see
+        whether the theorem survives without it.
       </p>
       <dl className="note__legend">
         {theorem.hypotheses.map((h, i) => (
@@ -92,9 +92,9 @@ function Predict({ hypothesis, onReveal }: { hypothesis: Hypothesis; onReveal: (
   return (
     <div className="note">
       <p className="note__kicker">Predict before you look</p>
-      <p>
-        You dropped <Rich className="note__hyp" text={hypothesis.label} />. Every other hypothesis still holds. Can you
-        build an example where the conclusion fails?
+      <p className="note__question">
+        Without <Rich className="note__hyp" text={hypothesis.label} />, and with every other hypothesis still in
+        place, can you build an example where the conclusion fails?
       </p>
       {hint && cx?.hint && (
         <p className="note__hint">
@@ -119,7 +119,7 @@ function Counterexample({ hypothesis, brokenSteps }: { hypothesis: Hypothesis; b
   const cx = hypothesis.counterexample!;
   return (
     <div className="note note--reveal">
-      <p className="note__kicker note__kicker--fail">The theorem breaks</p>
+      <p className="note__kicker note__kicker--fail pen">The theorem breaks</p>
       <h3 className="note__title">
         <Rich text={cx.title} />
       </h3>

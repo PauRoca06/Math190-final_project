@@ -19,7 +19,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
     return (
       <section className="proof" aria-labelledby="proof-heading">
         <h2 id="proof-heading" className="section-title">
-          Proof, step by step
+          Proof
         </h2>
         <p className="todo-box">
           <strong>Proof — to be written.</strong> Not yet transcribed for this page.
@@ -33,7 +33,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
   return (
     <section className="proof" aria-labelledby="proof-heading">
       <h2 id="proof-heading" className="section-title">
-        Proof, step by step
+        Proof
       </h2>
       {proof.idea ? (
         <div className="proof__idea">
@@ -56,6 +56,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
         {proof.steps.map((step, i) => {
           const broken = dropped !== null && step.uses.includes(dropped);
           const lit = hovered !== null && step.uses.includes(hovered);
+          const last = i === proof.steps.length - 1;
           return (
             <li
               key={i}
@@ -65,31 +66,45 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
               data-lit={lit || undefined}
               style={lit ? ({ '--hc': hypothesisColor(index.get(hovered!)!) } as CSSProperties) : undefined}
             >
-              <span className="proof__num">{i + 1}</span>
+              <span className="proof__num">{i + 1}.</span>
               <div className="proof__body">
                 <Rich block text={step.text} />
-                {step.uses.length > 0 && (
-                  <div className="proof__uses">
-                    <span>uses</span>
-                    {step.uses.map((id) => (
-                      <span
-                        key={id}
-                        className="tag"
-                        data-off={id === dropped || undefined}
-                        style={{ '--hc': hypothesisColor(index.get(id)!) } as CSSProperties}
-                      >
-                        <Rich text={label(id)} />
-                      </span>
-                    ))}
-                  </div>
+                {last && (
+                  <span className="proof__qed" aria-label="End of proof">
+                    ∎
+                  </span>
                 )}
-                {broken && <p className="proof__broken">✗ This step fails without this hypothesis.</p>}
               </div>
+              {(step.uses.length > 0 || broken) && (
+                <aside className="proof__margin">
+                  {broken && (
+                    <p className="proof__broken pen">
+                      fails without <Rich text={label(dropped!)} />
+                    </p>
+                  )}
+                  {step.uses.length > 0 && (
+                    <p className="proof__uses">
+                      <span className="proof__uses-label">uses</span>{' '}
+                      {step.uses.map((id, k) => (
+                        <span key={id}>
+                          {k > 0 && ', '}
+                          <span
+                            className="tag"
+                            data-off={id === dropped || undefined}
+                            style={{ '--hc': hypothesisColor(index.get(id)!) } as CSSProperties}
+                          >
+                            <Rich text={label(id)} />
+                          </span>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </aside>
+              )}
             </li>
           );
         })}
       </ol>
-      <p className="proof__qed">∎</p>
     </section>
   );
 }

@@ -2,17 +2,30 @@
  * Design tokens: every colour, font and spacing value lives here.
  * Components only ever use these variables, so the whole look can be
  * changed from this one file. Dark mode redefines the colours below.
+ *
+ * The palette follows the handwritten Math 171 notes (see DESIGN.md):
+ * black ink on grid paper, green for the course's structure, red pen for
+ * what breaks. Dark mode is a blackboard.
  */
 
 :root {
   /* paper & ink */
-  --paper: #faf8f3;
-  --paper-2: #f3efe5;
+  --paper: #fbfaf6;
+  --paper-2: #f2efe7;
   --card: #ffffff;
-  --ink: #1d1b17;
-  --ink-2: #4f4a42;
-  --ink-3: #8b8478;
-  --rule: #e4ddcf;
+  --ink: #1b1a17;
+  --ink-2: #4a4740;
+  --ink-3: #87827a;
+  --rule: #e0dbd0;
+
+  /* grid paper: the surface of everything you can draw on or play with */
+  --graph: #eef1f4;
+  --graph-major: #e1e6eb;
+  --graph-size: 24px;
+
+  /* the notebook's own colours */
+  --section: #4b8a22; /* green: unit titles, as in the notes */
+  --pen: #c8362d; /* red pen: what breaks */
 
   /* one colour per hypothesis, in the order they appear in a theorem file */
   --h1: #2c6bd6; /* blue    */
@@ -20,83 +33,91 @@
   --h3: #0e8a9c; /* teal    */
   --h4: #b4408f; /* magenta */
   --h5: #6e56e8; /* violet  */
-  --h6: #5d8a1f; /* olive   */
+  --h6: #9a6a2e; /* sienna  */
 
   /* meaning */
   --ok: #2b8a57;
-  --fail: #d23f35;
+  --fail: var(--pen);
 
   /* figure */
-  --grid: #ece6da;
-  --axis: #b9b1a3;
+  --grid: #e9edf1;
+  --axis: #aab1b8;
 
   /* type */
   --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+  /* Only for tiny labels (figure ticks), where an 11px serif blurs. No web font. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --text-xs: 0.78rem;
-  --text-sm: 0.9rem;
-  --text-md: 1.08rem;
+  --text-xs: 0.8rem;
+  --text-sm: 0.92rem;
+  --text-md: 1.1rem;
   --text-lg: 1.3rem;
-  --text-xl: clamp(1.7rem, 3vw, 2.3rem);
-  --text-hero: clamp(2.6rem, 7vw, 4.6rem);
+  --text-xl: clamp(1.6rem, 3vw, 2.1rem);
+  --text-hero: clamp(2.5rem, 7vw, 4.4rem);
 
   /* space & shape */
   --gutter: clamp(16px, 4vw, 40px);
-  --measure: 68ch;
-  --page: 1180px;
-  --radius: 14px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgb(40 30 10 / 0.05), 0 8px 24px -12px rgb(40 30 10 / 0.18);
+  --measure: 66ch;
+  --page: 1120px;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: 0 1px 0 rgb(40 30 10 / 0.04);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
 }
 
-/* ---------- dark mode ---------- */
+/* ---------- dark mode: a blackboard ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #13120f;
-    --paper-2: #1b1a16;
-    --card: #1f1d19;
-    --ink: #ede8de;
-    --ink-2: #bdb5a7;
-    --ink-3: #857e72;
-    --rule: #302d27;
-    --h1: #6f9fff;
+    --paper: #1a201d;
+    --paper-2: #212825;
+    --card: #1e2421;
+    --ink: #eef0e9;
+    --ink-2: #b8bfb5;
+    --ink-3: #7f8a82;
+    --rule: #323b36;
+    --graph: #212925;
+    --graph-major: #28312c;
+    --section: #a3d672;
+    --pen: #ff7b6b;
+    --h1: #79a7ff;
     --h2: #f2a356;
-    --h3: #3cc4d3;
-    --h4: #e57bc5;
-    --h5: #a493ff;
-    --h6: #9fcc5a;
-    --ok: #5cc88d;
-    --fail: #ff6d61;
-    --grid: #26241f;
-    --axis: #5a554c;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    --h3: #45c9d6;
+    --h4: #e884cb;
+    --h5: #ab9bff;
+    --h6: #d6a565;
+    --ok: #66cf95;
+    --grid: #262e2a;
+    --axis: #5d6862;
+    --shadow: none;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --paper: #13120f;
-  --paper-2: #1b1a16;
-  --card: #1f1d19;
-  --ink: #ede8de;
-  --ink-2: #bdb5a7;
-  --ink-3: #857e72;
-  --rule: #302d27;
-  --h1: #6f9fff;
+  --paper: #1a201d;
+  --paper-2: #212825;
+  --card: #1e2421;
+  --ink: #eef0e9;
+  --ink-2: #b8bfb5;
+  --ink-3: #7f8a82;
+  --rule: #323b36;
+  --graph: #212925;
+  --graph-major: #28312c;
+  --section: #a3d672;
+  --pen: #ff7b6b;
+  --h1: #79a7ff;
   --h2: #f2a356;
-  --h3: #3cc4d3;
-  --h4: #e57bc5;
-  --h5: #a493ff;
-  --h6: #9fcc5a;
-  --ok: #5cc88d;
-  --fail: #ff6d61;
-  --grid: #26241f;
-  --axis: #5a554c;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --h3: #45c9d6;
+  --h4: #e884cb;
+  --h5: #ab9bff;
+  --h6: #d6a565;
+  --ok: #66cf95;
+  --grid: #262e2a;
+  --axis: #5d6862;
+  --shadow: none;
   color-scheme: dark;
 }

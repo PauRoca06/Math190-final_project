@@ -6,8 +6,8 @@ import { href } from '../../lib/url';
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="site-header__brand" href={href()}>
-      <span class="site-header__mark" aria-hidden="true">∄</span>
-      {SITE.name}
+      <span class="site-header__name">{SITE.name}</span>
+      <span class="site-header__course">Math 171</span>
     </a>
     <nav class="site-header__nav" aria-label="Main">
       <a href={href('map')}>Map</a>
@@ -46,51 +46,42 @@ import { href } from '../../lib/url';
     position: sticky;
     top: 0;
     z-index: 10;
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
   }
   .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    height: 56px;
   }
   .site-header__brand {
     display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 1.2rem;
-    font-weight: 600;
+    align-items: baseline;
+    gap: 0.6rem;
     text-decoration: none;
     white-space: nowrap;
   }
-  @media (max-width: 420px) {
-    .site-header__brand {
-      font-size: 1.05rem;
-    }
-    .site-header__nav {
-      gap: 0.75rem;
-    }
+  .site-header__name {
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: -0.01em;
   }
-  .site-header__mark {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 1.05rem;
+  .site-header__course {
+    font-size: var(--text-sm);
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.08em;
+    color: var(--section);
   }
   .site-header__nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.8rem, 3vw, 1.6rem);
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    font-weight: 500;
+    gap: clamp(0.9rem, 3vw, 1.8rem);
+    font-size: var(--text-md);
   }
   .site-header__nav a {
     text-decoration: none;
@@ -98,20 +89,30 @@ import { href } from '../../lib/url';
   }
   .site-header__nav a:hover {
     color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+  }
+  @media (max-width: 460px) {
+    .site-header__course {
+      display: none;
+    }
+    .site-header__nav {
+      gap: 0.8rem;
+    }
   }
   .theme-toggle {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    border: 1px solid var(--rule);
+    border: 0;
     background: transparent;
-    color: var(--ink-2);
+    color: var(--ink-3);
     cursor: pointer;
   }
   .theme-toggle:hover {
     color: var(--ink);
-    border-color: var(--ink-3);
+    background: var(--paper-2);
   }
 </style>

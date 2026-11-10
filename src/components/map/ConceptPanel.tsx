@@ -98,7 +98,7 @@ function Links({ title, tone, ids, byId, onSelect, empty }: LinksProps) {
 const STARTERS = [
   { id: 'completeness', text: 'the axiom almost everything rests on' },
   { id: 'extreme-value-theorem', text: 'where compactness first pays off' },
-  { id: 'fundamental-theorem-calculus', text: 'see the whole course it rests on' },
+  { id: 'heine-borel-rn', text: 'see how much of the course it rests on' },
 ];
 
 function Intro({ byId, onSelect }: { byId: Map<string, MapNode>; onSelect: (id: string) => void }) {

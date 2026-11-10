@@ -42,3 +42,16 @@ export function conclusionState(dropped: Hypothesis | null, revealed: boolean): 
 export function stepsUsing(theorem: Theorem, id: string): number[] {
   return (theorem.proof?.steps ?? []).flatMap((s, i) => (s.uses.includes(id) ? [i + 1] : []));
 }
+
+/**
+ * The run-in heading of the statement, as a textbook sets it: "Theorem 34.4".
+ * Read from the source line ("Lecture 8 · Thm 34.4"); the full source is shown
+ * in the page header, so only the first label and number are kept here.
+ */
+export function theoremHeading(source: string | undefined): string {
+  const ref = (source ?? '').replace(/^Lectures? [\d–]+( and [^·]*)? · /, '');
+  const names: Record<string, string> = { Thm: 'Theorem', Lemma: 'Lemma', Cor: 'Corollary', Corollary: 'Corollary' };
+  const m = ref.match(/^(Thm|Lemma|Cor|Corollary)\b\s*([\d.–]+)?/);
+  if (!m) return 'Theorem';
+  return m[2] ? `${names[m[1]]} ${m[2]}` : names[m[1]];
+}
