@@ -1,6 +1,6 @@
 ---
 /**
- * The home page's table of contents: every theorem, grouped by course unit in
+ * The home page's table of contents: the selected theorems (src/data/core.ts), grouped by course unit in
  * lecture order, numbered I–VI like the parts of the lecture notes.
  */
 import { theoremsByUnit } from '../../lib/theorems';
@@ -10,6 +10,7 @@ import { unitNumeral } from '../../data/units';
 import TocEntry from './TocEntry.astro';
 
 const groups = await theoremsByUnit();
+const count = groups.reduce((n, g) => n + g.theorems.length, 0);
 
 // A unit can have concepts on the map but no interactive page yet; say so rather
 // than leaving a gap in the numbering.
@@ -21,8 +22,9 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
   <header class="contents__head">
     <h2 class="contents__title">Contents</h2>
     <p class="contents__lede">
-      Every theorem in the course, in the order of the lectures, with its number in the notes.
-      The coloured dots are its hypotheses.
+      The {count} theorems the course is built on, at least one from every lecture, in the
+      order they were taught and with their numbers in the notes. The coloured dots are each
+      theorem’s hypotheses.
     </p>
   </header>
   <ol class="contents__units">

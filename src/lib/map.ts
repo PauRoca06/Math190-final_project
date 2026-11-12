@@ -5,7 +5,8 @@
  */
 import { getCollection } from 'astro:content';
 import type { Concept } from '../content/schema';
-import { buildGraph, layoutGraph, type Band, type Graph } from './graph';
+import { CORE, isCore } from '../data/core';
+import { buildGraph, layoutGraph, selectConcepts, type Band, type Graph } from './graph';
 import { renderRich } from './rich';
 import { hasPage } from './theorems';
 import { href } from './url';
@@ -45,14 +46,25 @@ export function loadMap() {
 
 async function build() {
   const [concepts, theorems] = await Promise.all([getCollection('concepts'), getCollection('theorems')]);
-  const nodes = concepts.map((c) => c.data);
+  // The whole map is validated, then narrowed to the selection (src/data/core.ts):
+  // the axioms, the selected theorems, and every definition they are built on.
+  const full = buildGraph(concepts.map((c) => c.data));
+  const nodes = pruneUnusedDefinitions(selectConcepts(full, (c) => c.kind !== 'theorem' || isCore(c.id)));
   const graph = buildGraph(nodes);
 
-  const missing = theorems.filter((t) => !graph.byId.has(t.id)).map((t) => t.id);
+  const missing = theorems.filter((t) => !full.byId.has(t.id)).map((t) => t.id);
   if (missing.length) {
     throw new Error(
       `These theorem files have no node in src/content/map/concepts.yaml: ${missing.join(', ')}. ` +
         'Add a concept with the same id so the page appears on the map.',
+    );
+  }
+
+  const unknown = CORE.map((c) => c.id).filter((id) => !theorems.some((t) => t.id === id));
+  if (unknown.length) {
+    throw new Error(
+      `src/data/core.ts lists ${unknown.join(', ')}, but there is no theorem file with that id ` +
+        'in src/content/theorems/.',
     );
   }
 
@@ -85,6 +97,21 @@ async function build() {
     })),
   };
   return { graph, data };
+}
+
+/**
+ * Hide a definition that nothing on the map builds on any more (e.g. power
+ * series, once no selected theorem is about them): on a review map, a
+ * definition that leads nowhere is noise. Axioms always stay.
+ */
+function pruneUnusedDefinitions(nodes: Concept[]): Concept[] {
+  let current = nodes;
+  for (;;) {
+    const used = new Set(current.flatMap((n) => n.requires));
+    const next = current.filter((n) => n.kind !== 'definition' || used.has(n.id));
+    if (next.length === current.length) return current;
+    current = next;
+  }
 }
 
 /** Link to a concept on the map page. */

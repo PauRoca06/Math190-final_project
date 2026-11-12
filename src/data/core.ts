@@ -1,0 +1,63 @@
+/**
+ * THE SELECTION: the theorems the site is built around.
+ *
+ * Only these get a theorem page, a line in the contents and a card on the map.
+ * Every axiom and definition stays on the map regardless, since they need no
+ * counterexamples, and they are the skeleton the selected results hang on.
+ *
+ * The other theorem files in src/content/theorems/ are kept, untouched: add an
+ * id here and that theorem comes back everywhere, with its arrows.
+ *
+ * How the list was chosen, lecture by lecture:
+ *   1. A result is in if later lectures lean on it, or if it is a named
+ *      theorem a student must be able to state and use.
+ *   2. Prefer results whose hypotheses fail in instructive ways: dropping one
+ *      should teach something (that is what the site is for).
+ *   3. Every lecture keeps at least one result, so the site is a complete review.
+ *   4. When a result is only a step towards another (Boundedness Theorem for
+ *      the EVT, Local Boundedness for the Boundedness Theorem), the bigger
+ *      result is chosen, and the step appears inside its proof.
+ *
+ * `why` is one line saying why each one made the cut.
+ */
+export const CORE: { id: string; why: string }[] = [
+  // Lectures 1–2 · Sets and the real numbers
+  { id: 'triangle-inequality', why: 'The tool in every ε-argument of the course.' },
+  { id: 'archimedean', why: 'Why 1/n → 0; the first consequence of completeness.' },
+  { id: 'q-not-complete', why: 'Why the Completeness Axiom is the sine qua non of analysis.' },
+
+  // Lectures 2–5 · Sequences
+  { id: 'algebra-of-limits', why: 'Limits of sums, products and quotients: every limit computation uses it.' },
+  { id: 'squeeze', why: 'The standard way to compute a limit you cannot compute directly.' },
+  { id: 'monotone-convergence', why: 'Completeness turned into a convergence test; behind e, aⁿ → 0 and series.' },
+  { id: 'bolzano-weierstrass', why: 'Bounded sequences have convergent subsequences; the seed of compactness.' },
+  { id: 'cauchy-criterion', why: 'Convergence without knowing the limit: what completeness means for sequences.' },
+
+  // Lectures 5–6 · Infinite series
+  { id: 'term-test', why: 'The first check on any series, and the most misused one.' },
+  { id: 'comparison-test', why: 'The test the others are built on.' },
+  { id: 'ratio-test', why: 'The test used most in practice.' },
+  { id: 'alternating-series-test', why: 'Convergence that is not absolute.' },
+
+  // Lectures 7–8 · Limits and continuity on ℝ
+  { id: 'function-limit-sequential', why: 'The bridge from sequences to functions.' },
+  { id: 'heine-borel-interval', why: 'Compactness of [a, b], before compactness has a name.' },
+  { id: 'extreme-value-theorem', why: 'The payoff of the unit: a maximum must exist.' },
+
+  // Lectures 8–12 · Metric spaces
+  { id: 'cauchy-schwarz', why: 'Makes ℝⁿ a metric space; the key inequality of Lecture 9.' },
+  { id: 'closed-operations', why: 'Infinite unions of closed sets need not be closed.' },
+  { id: 'topological-continuity', why: 'Continuity in terms of open sets alone.' },
+
+  // Lectures 12–13 · Compactness and connectedness
+  { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces.' },
+  { id: 'heine-borel-rn', why: 'In ℝⁿ, compact means closed and bounded; the classic case.' },
+  { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
+  { id: 'heine-cantor', why: 'Continuous on a compact set means uniformly continuous.' },
+  { id: 'connected-subsets-r', why: 'The connected subsets of ℝ are the intervals; the root of the IVT.' },
+];
+
+const CORE_IDS = new Set(CORE.map((c) => c.id));
+
+/** Is this theorem part of the selection? */
+export const isCore = (id: string) => CORE_IDS.has(id);

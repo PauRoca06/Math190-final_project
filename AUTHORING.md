@@ -26,10 +26,22 @@ lecture gets wrong. Every such note is a place to check against your own underst
 
 ---
 
+## Which theorems are on the site
+
+**`src/data/core.ts`** lists the theorems the site is built around: at least one from every
+lecture, each with a line saying why it made the cut. Only those get a page, a line in the
+contents and a card on the map. The map keeps every axiom, plus every definition a selected
+theorem is built on. Where a theorem left out sat between two that stay, the arrow is drawn
+straight through it.
+
+The other theorem files are kept, unchanged. To bring one back, add its id to `CORE`;
+to drop one, delete its line. Nothing else needs editing, and the build fails with a clear
+message if an id is misspelt.
+
 ## What is left to do
 
 The statements, the proofs, and the dependency arrows are in place. What is missing, on
-every page, is the part the site exists for:
+every page in the selection, is the part the site exists for:
 
 | What | Where | Who |
 |---|---|---|

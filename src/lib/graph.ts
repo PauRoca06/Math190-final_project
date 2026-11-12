@@ -55,6 +55,47 @@ export function buildGraph(nodes: Concept[]): Graph {
   return { nodes, byId, preds, succs };
 }
 
+/**
+ * Keep only some concepts, without breaking the chains between them.
+ *
+ * When a concept is left out, whatever required it now requires what *it*
+ * required, so "EVT → Boundedness Theorem → Completeness" becomes
+ * "EVT → Completeness" if the Boundedness Theorem is not shown. Arrows that
+ * appear this way are dropped again when they are already implied by another
+ * path through kept concepts, so the map does not fill up with shortcuts.
+ * Arrows written in concepts.yaml between two kept concepts are always kept.
+ */
+export function selectConcepts(g: Graph, keep: (c: Concept) => boolean): Concept[] {
+  const kept = g.nodes.filter(keep);
+  const keptIds = new Set(kept.map((n) => n.id));
+
+  // The nearest kept ancestors of a concept, looking through removed ones.
+  const memo = new Map<string, Set<string>>();
+  const nearestKept = (id: string): Set<string> => {
+    if (memo.has(id)) return memo.get(id)!;
+    const out = new Set<string>();
+    for (const p of g.preds.get(id)!) {
+      if (keptIds.has(p)) out.add(p);
+      else for (const q of nearestKept(p)) out.add(q);
+    }
+    memo.set(id, out);
+    return out;
+  };
+
+  // Everything a kept concept rests on, through kept concepts only (for pruning shortcuts).
+  const direct = new Map(kept.map((n) => [n.id, nearestKept(n.id)]));
+  const edges = new Map([...direct].map(([k, v]) => [k, [...v]]));
+  const ancestors = (id: string) => reachable(id, edges);
+
+  return kept.map((n) => {
+    const authored = new Set(n.requires.filter((r) => keptIds.has(r)));
+    const requires = [...direct.get(n.id)!].filter(
+      (r) => authored.has(r) || ![...direct.get(n.id)!].some((o) => o !== r && ancestors(o).has(r)),
+    );
+    return { ...n, requires, alsoFrom: n.alsoFrom.filter((a) => keptIds.has(a)) };
+  });
+}
+
 function findCycle(nodes: Concept[], preds: Map<string, string[]>): string[] | null {
   const state = new Map<string, 'visiting' | 'done'>();
   const stack: string[] = [];
