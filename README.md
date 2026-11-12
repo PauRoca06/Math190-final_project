@@ -50,6 +50,7 @@ src/
 ├── content.config.ts          ← registers the theorems collection with Astro
 │
 ├── data/
+│   ├── core.ts                ← THE SELECTION: which theorems the site is built around
 │   ├── site.ts                ← site name, tagline, audience
 │   └── units.ts               ← course units in syllabus order
 │

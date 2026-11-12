@@ -2,18 +2,22 @@
  * Loading and organising theorems for pages (server side only).
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { isCore } from '../data/core';
 import { UNITS } from '../data/units';
 
 export type TheoremEntry = CollectionEntry<'theorems'>;
 
-/** A theorem gets its own page once it is a draft or ready. */
-export const hasPage = (t: TheoremEntry) => t.data.status !== 'planned';
+/**
+ * A theorem gets its own page when it is in the selection (src/data/core.ts)
+ * and is a draft or ready. The other theorem files are kept but not published.
+ */
+export const hasPage = (t: TheoremEntry) => isCore(t.id) && t.data.status !== 'planned';
 
 const unitIndex = (id: string) => UNITS.findIndex((u) => u.id === id);
 
-/** All theorems in course order (unit, then `order`). */
+/** The selected theorems, in course order (unit, then `order`). */
 export async function allTheorems(): Promise<TheoremEntry[]> {
-  const entries = await getCollection('theorems');
+  const entries = (await getCollection('theorems')).filter((t) => isCore(t.id));
   return entries.sort(
     (a, b) => unitIndex(a.data.unit) - unitIndex(b.data.unit) || a.data.order - b.data.order,
   );
