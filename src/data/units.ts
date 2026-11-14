@@ -12,7 +12,8 @@ export const UNITS = [
   { id: 'series', title: 'Infinite Series', lectures: 'Lectures 5–6' },
   { id: 'continuity', title: 'Limits & Continuity on ℝ', lectures: 'Lectures 7–8' },
   { id: 'metric', title: 'Metric Spaces', lectures: 'Lectures 8–12' },
-  { id: 'compactness', title: 'Compactness & Connectedness', lectures: 'Lectures 12–13' },
+  { id: 'compactness', title: 'Compactness, Connectedness & Completeness', lectures: 'Lectures 12–14' },
+  { id: 'differentiation', title: 'Differential Calculus on ℝ', lectures: 'Lecture 15' },
 ] as const;
 
 export type UnitId = (typeof UNITS)[number]['id'];

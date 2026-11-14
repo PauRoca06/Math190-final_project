@@ -49,12 +49,19 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'closed-operations', why: 'Infinite unions of closed sets need not be closed.' },
   { id: 'topological-continuity', why: 'Continuity in terms of open sets alone.' },
 
-  // Lectures 12–13 · Compactness and connectedness
+  // Lectures 12–14 · Compactness, connectedness and completeness
   { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces.' },
   { id: 'heine-borel-rn', why: 'In ℝⁿ, compact means closed and bounded; the classic case.' },
   { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
   { id: 'heine-cantor', why: 'Continuous on a compact set means uniformly continuous.' },
   { id: 'connected-subsets-r', why: 'The connected subsets of ℝ are the intervals; the root of the IVT.' },
+  { id: 'intermediate-value-theorem', why: 'Continuous functions on intervals skip no values; the payoff of connectedness.' },
+  { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ (starred in lecture).' },
+
+  // Lecture 15 · Differential calculus on ℝ
+  { id: 'chain-rule', why: 'The rule every derivative computation uses, with a subtle second case.' },
+  { id: 'interior-extremum', why: 'Why we set f′ = 0 to find a maximum, and why endpoints are exceptions.' },
+  { id: 'rolle', why: 'The EVT and the interior extremum theorem combined; the step to the Mean Value Theorem.' },
 ];
 
 const CORE_IDS = new Set(CORE.map((c) => c.id));

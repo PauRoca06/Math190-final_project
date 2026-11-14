@@ -1171,3 +1171,140 @@
     A gap in $X$ at a point $c$ splits it into the two relatively clopen pieces
     $X \cap (-\infty, c)$ and $X \cap (c, \infty)$.
   requires: [connected-criteria, sup-inf, completeness, relative-open-closed]
+
+- id: connected-image
+  title: Continuous Image of a Connected Space
+  kind: theorem
+  unit: compactness
+  source: Lecture 14 · Thm 45.5
+  statement: >-
+    If $f : M_1 \to M_2$ is continuous and $M_1$ is connected, then $f(M_1)$ is connected.
+  why: >-
+    A split of $f(M_1)$ into two open pieces pulls back under $f$ to a split of $M_1$.
+  requires: [connectedness, topological-continuity, relative-open-closed]
+
+- id: intermediate-value-theorem
+  title: Intermediate Value Theorem
+  kind: theorem
+  unit: compactness
+  source: Lecture 14 · Thm 45.6
+  statement: >-
+    If $f : [a,b] \to \mathbb{R}$ is continuous and $f(a) < y < f(b)$, then $f(x) = y$ for
+    some $x \in [a,b]$.
+  why: >-
+    $[a,b]$ is connected, so its image is connected, so its image is an interval.
+  requires: [connected-image, connected-subsets-r]
+
+- id: complete-metric-space
+  title: Complete Metric Space
+  kind: definition
+  unit: compactness
+  source: Lecture 14 · Ch 46
+  statement: >-
+    A sequence in $(M,d)$ is **Cauchy** if for every $\varepsilon > 0$ there is $N$ with
+    $d(x_n, x_m) < \varepsilon$ for all $n, m > N$. The space is **complete** if every Cauchy
+    sequence in it converges. $\mathbb{R}$, $\mathbb{R}^n$ and $\ell^1, \dots, \ell^\infty$ are
+    complete; $\mathbb{Q}$ is not.
+  why: >-
+    Every convergent sequence is Cauchy (Thm 46.2); completeness is the converse, and it is
+    exactly what $\mathbb{Q}$ lacks.
+  requires: [metric-sequence, cauchy-sequence]
+
+- id: completion
+  title: Every Metric Space has a Completion
+  kind: theorem
+  unit: compactness
+  source: Lecture 14 · Thm 46.7
+  statement: >-
+    Every metric space $(M_1, d_1)$ has a completion: a complete metric space $(M_2, d_2)$
+    with an isometric embedding $f : M_1 \to M_2$, which can be chosen with
+    $\overline{f(M_1)} = M_2$.
+  why: >-
+    The missing limits are built out of the Cauchy sequences that should have converged to
+    them — the same construction that turns $\mathbb{Q}$ into $\mathbb{R}$.
+  requires: [complete-metric-space, cauchy-criterion, limit-point-closure]
+
+- id: derivative
+  title: The Derivative
+  kind: definition
+  unit: differentiation
+  source: Lecture 15 · Ch 48
+  statement: >-
+    For $f : (a,b) \to \mathbb{R}$ and $x \in (a,b)$,
+    $f'(x) = \lim_{y \to x} \dfrac{f(y) - f(x)}{y - x}$ when the limit exists; then $f$ is
+    **differentiable at $x$**. It is differentiable on $(a,b)$ if it is differentiable at
+    every point.
+  why: >-
+    A limit of a function, so every tool from Lecture 7 applies — in particular the
+    sequential criterion.
+  requires: [function-limit]
+
+- id: differentiable-continuous
+  title: Differentiable Functions are Continuous
+  kind: theorem
+  unit: differentiation
+  source: Lecture 15 · Thm 48.4
+  statement: >-
+    If $f$ is differentiable at $c$, then $f$ is continuous at $c$. The converse fails:
+    $|x|$ is continuous but not differentiable at $0$.
+  requires: [derivative, continuity, function-limit-algebra]
+
+- id: derivative-algebra
+  title: Algebra of Derivatives
+  kind: theorem
+  unit: differentiation
+  source: Lecture 15 · Thm 48.5
+  statement: >-
+    If $f, g$ are differentiable at $c$, so are $cf$, $f + g$, $fg$ and (when $g(c) \ne 0$)
+    $f/g$, with $(fg)'(c) = f(c)g'(c) + f'(c)g(c)$ and
+    $(f/g)'(c) = \dfrac{g(c)f'(c) - g'(c)f(c)}{g(c)^2}$.
+  requires: [derivative, function-limit-algebra, differentiable-continuous]
+
+- id: chain-rule
+  title: Chain Rule
+  kind: theorem
+  unit: differentiation
+  source: Lecture 15 · Thm 48.6
+  statement: >-
+    If $f$ is differentiable at $x$ and $g$ is differentiable at $f(x)$, then $g \circ f$ is
+    differentiable at $x$ and $(g \circ f)'(x) = g'(f(x))\,f'(x)$.
+  why: >-
+    The obvious proof divides by $f(y) - f(x)$, which may be zero near $x$; the second case
+    of the proof deals with exactly that.
+  requires: [derivative, differentiable-continuous, function-limit-sequential]
+
+- id: local-extremum
+  title: Local Maximum and Minimum
+  kind: definition
+  unit: differentiation
+  source: Lecture 15 · Ch 49
+  statement: >-
+    $f : (M,d) \to \mathbb{R}$ has a **local maximum** at $x \in M$ if there is $\delta > 0$
+    with $f(y) \le f(x)$ for all $y \in B_\delta(x)$; a local minimum likewise.
+  requires: [metric-space]
+
+- id: interior-extremum
+  title: Interior Extremum Theorem
+  kind: theorem
+  unit: differentiation
+  source: Lecture 15 · Thm 49.3
+  statement: >-
+    If $f : [a,b] \to \mathbb{R}$ has a local maximum or minimum at $c \in (a,b)$ and is
+    differentiable at $c$, then $f'(c) = 0$. The converse fails: $x^3$ at $0$.
+  why: >-
+    Difference quotients from the right have one sign and from the left the other, so their
+    common limit is $0$.
+  requires: [local-extremum, derivative, limits-preserve-order, function-limit-sequential]
+
+- id: rolle
+  title: Rolle’s Theorem
+  kind: theorem
+  unit: differentiation
+  source: Lecture 15 · Thm 49.7
+  statement: >-
+    If $f : [a,b] \to \mathbb{R}$ is continuous, differentiable on $(a,b)$, and
+    $f(a) = f(b)$, then $f'(c) = 0$ for some $c \in (a,b)$.
+  why: >-
+    The Extreme Value Theorem gives a maximum and a minimum; unless $f$ is constant, one of
+    them is inside the interval, where the derivative must vanish.
+  requires: [interior-extremum, extreme-value-theorem]
