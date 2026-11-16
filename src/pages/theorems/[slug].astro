@@ -46,7 +46,6 @@ const hasBody = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
         {t.status === 'draft' && <span class="badge badge--draft">draft</span>}
       </p>
       <h1 class="theorem-page__title">{t.title}</h1>
-      <p class="theorem-page__short">{t.short}</p>
     </header>
 
     <TheoremExplorer client:load theorem={t} />
@@ -117,13 +116,7 @@ const hasBody = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
   .theorem-page__title {
     font-size: var(--text-hero);
     letter-spacing: -0.02em;
-    margin-bottom: 0.3em;
-  }
-  .theorem-page__short {
-    font-size: var(--text-lg);
-    color: var(--ink-2);
-    font-style: italic;
-    margin: 0;
+    margin-bottom: 0;
   }
   .theorem-page__body {
     margin-top: 1rem;
