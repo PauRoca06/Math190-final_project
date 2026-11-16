@@ -15,8 +15,23 @@ hypotheses:
   - id: rational
     label: $\mathbb{Q}$
     meaning: The candidate least upper bounds are required to be rational.
+    counterexample:
+      title: $\sqrt2$ itself, once any real number may be a candidate
+      fails: |
+        Now $S$ does have a least upper bound, so the conclusion is false. $\sqrt2$ is an
+        upper bound, since every element of $S$ is smaller than $\sqrt2$. It is the *least*
+        one, because for every $\varepsilon > 0$ the density of $\mathbb{Q}$ (Thm 7.8 —
+        between any two different reals lies a rational) gives a rational $r$ with
+        $\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$. So no number below
+        $\sqrt2$ is an upper bound.
 
 proof:
+  idea: |
+    Since $\sqrt2$ is irrational, a rational candidate $a$ lies strictly on one side of it,
+    and the density of $\mathbb{Q}$ in $\mathbb{R}$ puts another rational between $a$ and
+    $\sqrt2$. Below $\sqrt2$ that rational is an element of $S$ bigger than $a$, so $a$ is
+    not even an upper bound; above $\sqrt2$ it is an upper bound smaller than $a$. Either way
+    $a$ is not the least upper bound.
   steps:
     - text: |
         Here $\sqrt2$ exists by Thm 7.5 (every non-negative real has a non-negative $n$th root),
@@ -40,3 +55,7 @@ proof:
         $\mathbb{Q}$.
       uses: [rational]
 ---
+
+Most of real analysis rests on completeness and on the idea of a least upper bound. This
+result is why $\mathbb{R}$ has to be built as a complete ordered field in the first place:
+the rationals have the holes, and $\sqrt2$ sits in one of them.
