@@ -26,17 +26,16 @@ nothing here can break the build.
 | Slot | What |
 |---|---|
 | `\idea{}` | The paragraph before the proof: the strategy, in the words you would say out loud. Not the steps. |
-| `\object{}` | The counterexample itself, in one line. It becomes the heading on the page, so it is a name and not a sentence. |
-| `\fails{}` | Which part of the conclusion is now false, and why — mentioning in passing that the other hypotheses still hold, which is what makes it a counterexample and not just a bad example. |
+| `\counterexample{}` | The whole thing, as one piece of prose: the object, and which part of the conclusion is now false — mentioning in passing that the other hypotheses still hold, which is what makes it a counterexample and not just a bad example. It is printed on the page with no heading above it. |
 | `\sketch{}` | Optional. What the picture should show, in words. The figure is drawn from this. |
 | `\matters{}` | The essay at the foot of the page: where the result sits in the course. |
 
-If a hypothesis can be dropped and the theorem still holds, replace `\object` and `\fails`
-with a single `\holds{...}` saying why it survives.
+If a hypothesis can be dropped and the theorem still holds, replace `\counterexample`
+with `\holds{...}`, saying why it survives.
 
 Two more macros exist but are not laid out in the skeleton, for the cases that earn them:
 `\others{...}`, a paragraph of its own on why the other hypotheses still hold, printed
-between the name and what fails; and `\hint{...}`, one line shown before the answer, for
-the student who wants to try first.
+before the counterexample; and `\hint{...}`, one line shown before the answer, for the
+student who wants to try first.
 
 Full notes on how each field is rendered on the site are in `../AUTHORING.md`.

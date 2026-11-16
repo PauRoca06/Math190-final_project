@@ -19,24 +19,25 @@
 %                    sits in the course, why it is worth caring about.
 %
 %  Per hypothesis (one \drop block each, already laid out for you):
-%    \object{...}    the counterexample itself, in one line. It becomes
-%                    the heading on the page, so it is a name, not a
-%                    sentence: "f(x) = 1/x on (0,1]".
-%    \fails{...}     which part of the conclusion is now false, and why.
-%                    Say in passing that the other hypotheses still hold
-%                    -- that is what makes it a counterexample and not
-%                    just a bad example.
+%    \counterexample{...}
+%                    the whole thing, as one piece of prose: the object,
+%                    and exactly which part of the conclusion is false
+%                    once it is on the table. Say in passing that the
+%                    other hypotheses still hold -- that is what makes it
+%                    a counterexample and not just a bad example. It is
+%                    printed on the page with no heading above it, so
+%                    write it as the answer to "what breaks?".
 %    \sketch{...}    optional. What the picture should show, in words --
 %                    "1/x on (0,1], hollow dot at the left end". The
 %                    figure gets drawn from this; you don't draw it.
 %
 %  If a hypothesis can be dropped and the theorem still holds, use
 %    \holds{...}     why it survives
-%  instead of \object and \fails, and delete those two.
+%  instead of \counterexample, and delete it.
 %
 %  Two more are available, not laid out, for where they earn their place:
 %    \others{...}    a paragraph of its own on why the other hypotheses
-%                    still hold, printed between the name and what fails.
+%                    still hold, printed before the counterexample.
 %    \hint{...}      one line shown before the answer, for the student
 %                    who wants to try first.
 %
@@ -102,8 +103,10 @@
   \par\addvspace{1.2em}\penalty-100
   \noindent\textcolor{sqnred}{$\times$}\ {\bfseries Drop #1.}\ {\small\textcolor{sqngrey}{#2}}\par}
 
-\newcommand{\object}[1]{\sqnfield{The counterexample}{sqnink}{#1}}
+\newcommand{\counterexample}[1]{\sqnfield{The counterexample}{sqnink}{#1}}
 \newcommand{\others}[1]{\sqnfield{Why the other hypotheses still hold}{sqnink}{#1}}
+% the old pair, kept so earlier drafts still compile
+\newcommand{\object}[1]{\sqnfield{The counterexample}{sqnink}{#1}}
 \newcommand{\fails}[1]{\sqnfield{What fails}{sqnink}{#1}}
 \newcommand{\holds}[1]{\sqnfield{The theorem survives this}{sqngreen}{#1}}
 \newcommand{\hint}[1]{\sqnopt{Hint}{sqngrey}{#1}}
@@ -123,8 +126,8 @@
 \vspace{1em}
 \noindent\textcolor{sqngrey}{\rule{\linewidth}{0.4pt}}
 
-\noindent{\small Each hypothesis below needs a counterexample: the object in one line,
-then exactly what fails and why. Anything left empty prints as
+\noindent{\small Each hypothesis below needs a counterexample: the object, and exactly
+what fails once it is on the table. Anything left empty prints as
 \textcolor{sqnred}{\itshape to write}. The instructions are in the comments at the top of
 the source file.}
 
@@ -161,11 +164,10 @@ the source file.}
 }
 
 \drop{positive}{$\varepsilon > 0$.}
-\object{$\varepsilon = 0$.}
-\fails{%
-  Since $\tfrac1n > 0$ for all $n \in \mathbb{N}$, and $\varepsilon = 0$, we have
-  $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$ with
-  $\tfrac1n < \varepsilon$.
+\counterexample{%
+  Take $\varepsilon = 0$. Since $\tfrac1n > 0$ for all $n \in \mathbb{N}$, and
+  $\varepsilon = 0$, we have $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$
+  with $\tfrac1n < \varepsilon$.
 }
 \sketch{}
 
@@ -187,11 +189,11 @@ the source file.}
 }
 
 \drop{$\mathbb{Q}$}{The candidate least upper bounds are required to be rational.}
-\object{$\sqrt2$ itself, once any real number may be a candidate.}
-\fails{%
-  Now $S$ does have a least upper bound, so the conclusion is false. $\sqrt2$ is an upper
-  bound, since every element of $S$ is smaller than $\sqrt2$. It is the least one, because
-  for every $\varepsilon > 0$ the density of $\mathbb{Q}$ gives a rational $r$ with
+\counterexample{%
+  Suppose any real number may be a candidate. Then we can take $\sqrt2$, which is the
+  least upper bound, so the conclusion is false. It is an upper bound, since every element
+  of $S$ is smaller than $\sqrt2$. It is the least one, because for every
+  $\varepsilon > 0$ the density of $\mathbb{Q}$ gives a rational $r$ with
   $\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$ -- so no number below
   $\sqrt2$ is an upper bound.
 }
@@ -217,8 +219,7 @@ the source file.}
 }
 
 \drop{$L \ne 0$}{The limit of the denominator is not zero. (Then $a_n \ne 0$ from some point on, as step 5 shows, so $\tfrac1{a_n}$ makes sense eventually.)}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -233,14 +234,12 @@ the source file.}
 }
 
 \drop{$a_n \le b_n \le c_n$ for every $n$}{The middle sequence is trapped between the outer two.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{$\lim a_n = L = \lim c_n$}{Both outer sequences converge, and to the same number.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -255,14 +254,12 @@ the source file.}
 }
 
 \drop{monotone}{Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing). The sequence never changes direction.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{bounded}{There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$, so the whole sequence fits inside one finite range.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -277,14 +274,12 @@ the source file.}
 }
 
 \drop{bounded}{There is a number $M$ with $|a_n| \le M$ for every $n$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{real}{The terms lie in $\mathbb{R}$, so the Completeness Axiom --- and with it the Monotone Convergence Theorem --- is available.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -299,14 +294,12 @@ the source file.}
 }
 
 \drop{real}{The terms lie in $\mathbb{R}$, so Bolzano--Weierstrass applies.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{Cauchy}{For every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$. Notice that no limit is named.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -327,8 +320,7 @@ the source file.}
 }
 
 \drop{converges}{The partial sums $S_n = a_1 + \cdots + a_n$ tend to a real number $L$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -343,14 +335,12 @@ the source file.}
 }
 
 \drop{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}{The domination holds at every index, not merely from some point onwards.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{converges absolutely}{$\sum |b_n|$ converges.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -365,14 +355,12 @@ the source file.}
 }
 
 \drop{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}{The ratios of consecutive terms actually converge, rather than oscillating forever.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{$L < 1$}{The limiting ratio is strictly below $1$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -387,14 +375,12 @@ the source file.}
 }
 
 \drop{decreasing}{$a_n \ge a_{n+1}$ for every $n$. Together with $a_n \to 0$ this forces every $a_n$ to be non-negative.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{$\lim_{n \to \infty} a_n = 0$}{The terms shrink all the way down to zero.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -415,8 +401,7 @@ the source file.}
 }
 
 \drop{$a_n \ne a$ for every $n$}{The sequences being tested never land on the point $a$ itself --- matching the $0 < |x - a|$ in the definition of a limit.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -431,20 +416,17 @@ the source file.}
 }
 
 \drop{open}{Every member of $\mathcal{I}$ is an open interval $(s,t)$, so a point inside one always has room to spare on both sides.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -459,20 +441,17 @@ the source file.}
 }
 
 \drop{continuous}{$f$ is continuous at every point $c$ of $[a,b]$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -493,8 +472,7 @@ the source file.}
 }
 
 \drop{positive definite}{(P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -509,8 +487,7 @@ the source file.}
 }
 
 \drop{finite}{There are only finitely many sets in the union.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -542,8 +519,7 @@ the source file.}
 }
 
 \drop{metric}{The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work with and sequences detect everything about closure.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -558,20 +534,17 @@ the source file.}
 }
 
 \drop{$\mathbb{R}^n$}{The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where Bolzano--Weierstrass can be applied one coordinate at a time.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{closed}{$X$ contains the limit of every convergent sequence built from its own points.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{bounded}{$X$ sits inside some ball $B_R(0)$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -586,14 +559,12 @@ the source file.}
 }
 
 \drop{continuous}{$f$ is continuous at every point of $M_1$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{compact}{Every open cover of $M_1$ has a finite subcover.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -608,14 +579,12 @@ the source file.}
 }
 
 \drop{continuous}{$f$ is continuous at every point of $M_1$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{compact}{Every open cover of $M_1$ has a finite subcover.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -630,8 +599,7 @@ the source file.}
 }
 
 \drop{$\mathbb{R}$}{$X$ carries the relative metric from $\mathbb{R}$, where completeness makes suprema and infima available.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -646,14 +614,12 @@ the source file.}
 }
 
 \drop{continuous}{$f$ is continuous at every point of $[a,b]$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{interval}{The domain is a whole interval, with no gaps --- so, by Thm 45.4, it is connected.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -685,14 +651,12 @@ the source file.}
 }
 
 \drop{differentiable at $x$}{$f$ has a derivative $f'(x)$ at the point $x$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{differentiable at $f(x)$}{$g$ has a derivative at the point $f(x)$ --- not merely somewhere near it.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -707,20 +671,17 @@ the source file.}
 }
 
 \drop{local maximum or minimum}{There is $\delta > 0$ with $f(y) \le f(c)$ for all $y \in [a,b]$ within $\delta$ of $c$ (a maximum), or $f(y) \ge f(c)$ for all of them (a minimum).}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{open interval $(a,b)$}{$c$ is not an endpoint, so $f$ is defined on both sides of $c$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{differentiable}{The difference quotient of $f$ at $c$ has a limit $f'(c)$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
@@ -735,20 +696,17 @@ the source file.}
 }
 
 \drop{continuous}{$f$ is continuous at every point of $[a,b]$, including the endpoints.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
 \drop{$f(a) = f(b)$}{The function takes the same value at both endpoints.}
-\object{}
-\fails{%
+\counterexample{%
 }
 \sketch{}
 
