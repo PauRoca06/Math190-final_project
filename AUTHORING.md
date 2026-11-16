@@ -100,11 +100,12 @@ hypotheses:
     # ── YOUR PART ──────────────────────────────────────────────────────────
     counterexample:
       title: $f(x) = 1/x$ on $(0,1]$
-      hint: Remove one endpoint and put an asymptote there.   # optional
-      construction: |
-        Why this satisfies every OTHER hypothesis.
       fails: |
-        Exactly which part of the conclusion fails, and why.
+        Exactly which part of the conclusion fails, and why — saying in
+        passing that the other hypotheses still hold.
+      construction: |            # optional: a paragraph of its own on why
+        the other hypotheses still hold, printed above `fails`.
+      hint: Remove one endpoint and put an asymptote there.   # optional
       figure: { … see below … }
 
   - id: some-hypothesis
@@ -317,7 +318,7 @@ is a cycle, something requires a concept from a later unit, or a theorem file ha
 - [ ] Statement and proof match the lecture, and `source` names the lecture and theorem
 - [ ] Every hypothesis has a `meaning`
 - [ ] Every hypothesis has a `counterexample` **or** a `stillHolds`
-- [ ] Each counterexample says why the *other* hypotheses still hold
+- [ ] Each counterexample says, somewhere, why the *other* hypotheses still hold
 - [ ] Each proof step lists the hypotheses it invokes, in `uses`
 - [ ] Every cited result says what it states, not just its number
 - [ ] Any departure from the lecture is explained in `proof.note`

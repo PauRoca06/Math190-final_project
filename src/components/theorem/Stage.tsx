@@ -123,7 +123,7 @@ function Counterexample({ hypothesis, brokenSteps }: { hypothesis: Hypothesis; b
       <h3 className="note__title">
         <Rich text={cx.title} />
       </h3>
-      <Rich block text={cx.construction} />
+      {cx.construction && <Rich block text={cx.construction} />}
       <p className="note__label">What fails</p>
       <Rich block text={cx.fails} />
       {brokenSteps.length > 0 && (
