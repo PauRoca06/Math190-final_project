@@ -56,6 +56,11 @@ The last two render as dashed "to be written" boxes until you fill them in: `pro
 is the **Idea** box above the numbered steps, and anything you write below the
 frontmatter becomes the **Why it matters** section at the foot of the page.
 
+**Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
+with the skeleton of all 28 theorems — statement printed for reference, one block per
+hypothesis, empty slots that print a red *to write* until they are filled. Fill it in week
+by week and the pages get typed up from it. See `writing/README.md`.
+
 Until you add them, dropping a hypothesis still works: the student is asked to predict,
 and the proof steps that used that hypothesis turn red. The conclusion stays marked
 "unknown" rather than "false", because the site will not claim a theorem breaks before it
