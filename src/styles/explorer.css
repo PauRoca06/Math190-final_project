@@ -170,10 +170,6 @@
   font-size: var(--text-lg);
   line-height: 1.5;
 }
-.note__title {
-  font-size: var(--text-lg);
-  color: var(--accent);
-}
 .note__label {
   font-weight: 600;
   font-variant-caps: all-small-caps;

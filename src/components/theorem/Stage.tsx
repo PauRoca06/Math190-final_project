@@ -3,7 +3,7 @@
  *
  *   nothing dropped        → the "everything works" example and the hypothesis list
  *   dropped, not revealed  → predict first: think before you look
- *   dropped, revealed      → the counterexample and what fails
+ *   dropped, revealed      → the counterexample
  *   dropped, not needed    → why the theorem survives anyway
  *
  * A theorem with no figures yet (statement and proof written, counterexamples
@@ -120,12 +120,7 @@ function Counterexample({ hypothesis, brokenSteps }: { hypothesis: Hypothesis; b
   return (
     <div className="note note--reveal">
       <p className="note__kicker note__kicker--fail pen">The theorem breaks</p>
-      <h3 className="note__title">
-        <Rich text={cx.title} />
-      </h3>
-      {cx.construction && <Rich block text={cx.construction} />}
-      <p className="note__label">What fails</p>
-      <Rich block text={cx.fails} />
+      <Rich block text={cx.text} />
       {brokenSteps.length > 0 && (
         <p className="note__steps">
           In the proof below, {brokenSteps.length === 1 ? 'step' : 'steps'}{' '}

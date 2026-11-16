@@ -134,12 +134,12 @@ export type Concept = z.infer<typeof conceptSchema>;
 /* ───────────────────────── Theorems ───────────────────────── */
 
 export const counterexampleSchema = z.object({
-  /** Short name, e.g. "f(x) = 1/x on (0, 1]". */
-  title: z.string(),
-  /** Optional: how the object is built, and why it satisfies every *other* hypothesis. */
-  construction: z.string().optional(),
-  /** Exactly which part of the conclusion fails, and why. */
-  fails: z.string(),
+  /**
+   * The counterexample, as one piece of prose: the object, and exactly which
+   * part of the conclusion is false once it is on the table. Shown without a
+   * heading, so it reads as the answer to "what breaks?".
+   */
+  text: z.string(),
   /** Optional: a nudge shown before the reveal. */
   hint: z.string().optional(),
   figure: figureSchema.optional(),

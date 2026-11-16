@@ -99,12 +99,11 @@ hypotheses:
 
     # ── YOUR PART ──────────────────────────────────────────────────────────
     counterexample:
-      title: $f(x) = 1/x$ on $(0,1]$
-      fails: |
-        Exactly which part of the conclusion fails, and why — saying in
-        passing that the other hypotheses still hold.
-      construction: |            # optional: a paragraph of its own on why
-        the other hypotheses still hold, printed above `fails`.
+      text: |
+        The whole counterexample, as one piece of prose: the object, and
+        exactly which part of the conclusion is false once it is on the
+        table — saying in passing that the other hypotheses still hold.
+        It is printed with no heading above it.
       hint: Remove one endpoint and put an asymptote there.   # optional
       figure: { … see below … }
 
