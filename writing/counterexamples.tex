@@ -19,20 +19,26 @@
 %                    sits in the course, why it is worth caring about.
 %
 %  Per hypothesis (one \drop block each, already laid out for you):
-%    \object{...}    the counterexample itself, in one line.
-%    \others{...}    why it still satisfies every OTHER hypothesis.
-%                    This is what makes it a counterexample and not just
-%                    a bad example. The prompt lists the others for you.
+%    \object{...}    the counterexample itself, in one line. It becomes
+%                    the heading on the page, so it is a name, not a
+%                    sentence: "f(x) = 1/x on (0,1]".
 %    \fails{...}     which part of the conclusion is now false, and why.
-%    \hint{...}      optional. One line shown before the answer, for the
-%                    student who wants to try first.
+%                    Say in passing that the other hypotheses still hold
+%                    -- that is what makes it a counterexample and not
+%                    just a bad example.
 %    \sketch{...}    optional. What the picture should show, in words --
 %                    "1/x on (0,1], hollow dot at the left end". The
 %                    figure gets drawn from this; you don't draw it.
 %
 %  If a hypothesis can be dropped and the theorem still holds, use
 %    \holds{...}     why it survives
-%  instead of \object / \others / \fails, and delete those three.
+%  instead of \object and \fails, and delete those two.
+%
+%  Two more are available, not laid out, for where they earn their place:
+%    \others{...}    a paragraph of its own on why the other hypotheses
+%                    still hold, printed between the name and what fails.
+%    \hint{...}      one line shown before the answer, for the student
+%                    who wants to try first.
 %
 %  Write normal LaTeX: $...$, \frac, \varepsilon, align, whatever you
 %  like. Blank lines for paragraphs are fine inside any field.
@@ -117,10 +123,10 @@
 \vspace{1em}
 \noindent\textcolor{sqngrey}{\rule{\linewidth}{0.4pt}}
 
-\noindent{\small Each hypothesis below needs a counterexample: the object, why it
-still satisfies the \emph{other} hypotheses, and exactly what fails. Anything left empty
-prints as \textcolor{sqnred}{\itshape to write}. The instructions are in the comments at the
-top of the source file.}
+\noindent{\small Each hypothesis below needs a counterexample: the object in one line,
+then exactly what fails and why. Anything left empty prints as
+\textcolor{sqnred}{\itshape to write}. The instructions are in the comments at the top of
+the source file.}
 
 \noindent\textcolor{sqngrey}{\rule{\linewidth}{0.4pt}}
 
@@ -152,10 +158,8 @@ top of the source file.}
 
 \drop{positive}{$\varepsilon > 0$.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -170,10 +174,8 @@ top of the source file.}
 
 \drop{$\mathbb{Q}$}{The candidate least upper bounds are required to be rational.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -194,10 +196,8 @@ top of the source file.}
 
 \drop{$L \ne 0$}{The limit of the denominator is not zero. (Then $a_n \ne 0$ from some point on, as step 5 shows, so $\tfrac1{a_n}$ makes sense eventually.)}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -212,20 +212,14 @@ top of the source file.}
 
 \drop{$a_n \le b_n \le c_n$ for every $n$}{The middle sequence is trapped between the outer two.}
 \object{}
-\others{%  still $\lim a_n = L = \lim c_n$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{$\lim a_n = L = \lim c_n$}{Both outer sequences converge, and to the same number.}
 \object{}
-\others{%  still $a_n \le b_n \le c_n$ for every $n$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -240,20 +234,14 @@ top of the source file.}
 
 \drop{monotone}{Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing). The sequence never changes direction.}
 \object{}
-\others{%  still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{bounded}{There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$, so the whole sequence fits inside one finite range.}
 \object{}
-\others{%  still monotone?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -268,20 +256,14 @@ top of the source file.}
 
 \drop{bounded}{There is a number $M$ with $|a_n| \le M$ for every $n$.}
 \object{}
-\others{%  still real?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{real}{The terms lie in $\mathbb{R}$, so the Completeness Axiom --- and with it the Monotone Convergence Theorem --- is available.}
 \object{}
-\others{%  still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -296,20 +278,14 @@ top of the source file.}
 
 \drop{real}{The terms lie in $\mathbb{R}$, so Bolzano--Weierstrass applies.}
 \object{}
-\others{%  still Cauchy?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{Cauchy}{For every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$. Notice that no limit is named.}
 \object{}
-\others{%  still real?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -330,10 +306,8 @@ top of the source file.}
 
 \drop{converges}{The partial sums $S_n = a_1 + \cdots + a_n$ tend to a real number $L$.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -348,20 +322,14 @@ top of the source file.}
 
 \drop{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}{The domination holds at every index, not merely from some point onwards.}
 \object{}
-\others{%  still converges absolutely?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{converges absolutely}{$\sum |b_n|$ converges.}
 \object{}
-\others{%  still $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -376,20 +344,14 @@ top of the source file.}
 
 \drop{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}{The ratios of consecutive terms actually converge, rather than oscillating forever.}
 \object{}
-\others{%  still $L < 1$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{$L < 1$}{The limiting ratio is strictly below $1$.}
 \object{}
-\others{%  still $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -404,20 +366,14 @@ top of the source file.}
 
 \drop{decreasing}{$a_n \ge a_{n+1}$ for every $n$. Together with $a_n \to 0$ this forces every $a_n$ to be non-negative.}
 \object{}
-\others{%  still $\lim_{n \to \infty} a_n = 0$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{$\lim_{n \to \infty} a_n = 0$}{The terms shrink all the way down to zero.}
 \object{}
-\others{%  still decreasing?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -438,10 +394,8 @@ top of the source file.}
 
 \drop{$a_n \ne a$ for every $n$}{The sequences being tested never land on the point $a$ itself --- matching the $0 < |x - a|$ in the definition of a limit.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -456,29 +410,20 @@ top of the source file.}
 
 \drop{open}{Every member of $\mathcal{I}$ is an open interval $(s,t)$, so a point inside one always has room to spare on both sides.}
 \object{}
-\others{%  still closed, still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
 \object{}
-\others{%  still open, still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
 \object{}
-\others{%  still open, still closed?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -493,29 +438,20 @@ top of the source file.}
 
 \drop{continuous}{$f$ is continuous at every point $c$ of $[a,b]$.}
 \object{}
-\others{%  still closed, still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
 \object{}
-\others{%  still continuous, still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
 \object{}
-\others{%  still continuous, still closed?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -536,10 +472,8 @@ top of the source file.}
 
 \drop{positive definite}{(P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -554,10 +488,8 @@ top of the source file.}
 
 \drop{finite}{There are only finitely many sets in the union.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -589,10 +521,8 @@ top of the source file.}
 
 \drop{metric}{The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work with and sequences detect everything about closure.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -607,29 +537,20 @@ top of the source file.}
 
 \drop{$\mathbb{R}^n$}{The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where Bolzano--Weierstrass can be applied one coordinate at a time.}
 \object{}
-\others{%  still closed, still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{closed}{$X$ contains the limit of every convergent sequence built from its own points.}
 \object{}
-\others{%  still $\mathbb{R}^n$, still bounded?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{bounded}{$X$ sits inside some ball $B_R(0)$.}
 \object{}
-\others{%  still $\mathbb{R}^n$, still closed?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -644,20 +565,14 @@ top of the source file.}
 
 \drop{continuous}{$f$ is continuous at every point of $M_1$.}
 \object{}
-\others{%  still compact?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{compact}{Every open cover of $M_1$ has a finite subcover.}
 \object{}
-\others{%  still continuous?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -672,20 +587,14 @@ top of the source file.}
 
 \drop{continuous}{$f$ is continuous at every point of $M_1$.}
 \object{}
-\others{%  still compact?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{compact}{Every open cover of $M_1$ has a finite subcover.}
 \object{}
-\others{%  still continuous?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -700,10 +609,8 @@ top of the source file.}
 
 \drop{$\mathbb{R}$}{$X$ carries the relative metric from $\mathbb{R}$, where completeness makes suprema and infima available.}
 \object{}
-\others{}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -718,20 +625,14 @@ top of the source file.}
 
 \drop{continuous}{$f$ is continuous at every point of $[a,b]$.}
 \object{}
-\others{%  still interval?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{interval}{The domain is a whole interval, with no gaps --- so, by Thm 45.4, it is connected.}
 \object{}
-\others{%  still continuous?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -763,20 +664,14 @@ top of the source file.}
 
 \drop{differentiable at $x$}{$f$ has a derivative $f'(x)$ at the point $x$.}
 \object{}
-\others{%  still differentiable at $f(x)$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{differentiable at $f(x)$}{$g$ has a derivative at the point $f(x)$ --- not merely somewhere near it.}
 \object{}
-\others{%  still differentiable at $x$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -791,29 +686,20 @@ top of the source file.}
 
 \drop{local maximum or minimum}{There is $\delta > 0$ with $f(y) \le f(c)$ for all $y \in [a,b]$ within $\delta$ of $c$ (a maximum), or $f(y) \ge f(c)$ for all of them (a minimum).}
 \object{}
-\others{%  still open interval $(a,b)$, still differentiable?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{open interval $(a,b)$}{$c$ is not an endpoint, so $f$ is defined on both sides of $c$.}
 \object{}
-\others{%  still local maximum or minimum, still differentiable?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{differentiable}{The difference quotient of $f$ at $c$ has a limit $f'(c)$.}
 \object{}
-\others{%  still local maximum or minimum, still open interval $(a,b)$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
@@ -828,29 +714,20 @@ top of the source file.}
 
 \drop{continuous}{$f$ is continuous at every point of $[a,b]$, including the endpoints.}
 \object{}
-\others{%  still differentiable, still $f(a) = f(b)$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
 \object{}
-\others{%  still continuous, still $f(a) = f(b)$?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \drop{$f(a) = f(b)$}{The function takes the same value at both endpoints.}
 \object{}
-\others{%  still continuous, still differentiable?
-}
 \fails{%
 }
-\hint{}
 \sketch{}
 
 \matters{%
