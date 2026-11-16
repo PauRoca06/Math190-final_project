@@ -4,7 +4,7 @@ short: A sequence converges exactly when its lim sup and lim inf agree and are f
 unit: sequences
 order: 15
 status: draft
-source: Lecture 5 · Ch 20–21
+source: Lecture 5
 
 statement: >-
   (i) If $\lim a_n = L$, then $\liminf a_n = \limsup a_n = L$. (ii) If

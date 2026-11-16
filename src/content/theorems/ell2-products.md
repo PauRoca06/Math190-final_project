@@ -4,7 +4,7 @@ short: If two sequences have convergent sums of squares, their product sequence 
 unit: metric
 order: 4
 status: draft
-source: Lecture 9 · Lemma, Ch 71
+source: Lecture 9 · Lemma
 
 statement: >-
   If the real sequences $\{a_n\}$ and $\{b_n\}$ both [[in-l2]], then [[conclusion]].

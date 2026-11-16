@@ -64,7 +64,7 @@
   title: Supremum and Infimum
   kind: definition
   unit: reals
-  source: Lecture 1 · Ch 5
+  source: Lecture 1
   statement: >-
     $a$ is an **upper bound** of $S$ if $x \le a$ for all $x \in S$. It is a **least
     upper bound** ($\sup S$) if additionally $a \le b$ for every upper bound $b$;
@@ -104,7 +104,7 @@
   title: The Natural Numbers
   kind: definition
   unit: reals
-  source: Lecture 2 · Ch 6
+  source: Lecture 2
   statement: >-
     $X \subset \mathbb{R}$ is a **successor set** if $1 \in X$ and $n \in X \implies n + 1 \in X$.
     $\mathbb{N}$ is the intersection of all successor sets, which is itself a successor set.
@@ -183,7 +183,7 @@
   title: Limit of a Sequence
   kind: definition
   unit: sequences
-  source: Lecture 3 · Ch 10
+  source: Lecture 3
   statement: >-
     $\lim_{n \to \infty} a_n = L$ if for every $\varepsilon > 0$ there is $N \in \mathbb{N}$
     such that $|a_n - L| < \varepsilon$ for all $n > N$.
@@ -207,7 +207,7 @@
   title: Subsequence
   kind: definition
   unit: sequences
-  source: Lecture 3 · Ch 11
+  source: Lecture 3
   statement: >-
     If $f : \mathbb{N} \to \mathbb{N}$ is strictly increasing, $\{a_{f(n)}\}$ is a
     **subsequence** of $\{a_n\}$, written $\{a_{n_k}\}$.
@@ -301,7 +301,7 @@
   title: a^(1/n) → 1
   kind: theorem
   unit: sequences
-  source: Lecture 4 · Ch 16
+  source: Lecture 4
   statement: If $a > 0$, then $\lim_{n \to \infty} a^{1/n} = 1$.
   requires: [monotone-convergence, algebra-of-limits, subsequence-limit, limit-unique, limits-preserve-order, nth-roots]
 
@@ -333,7 +333,7 @@
   title: Cauchy Sequence
   kind: definition
   unit: sequences
-  source: Lecture 4 · Ch 19
+  source: Lecture 4
   statement: >-
     $\{a_n\}$ is **Cauchy** if for every $\varepsilon > 0$ there is $N$ such that
     $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$.
@@ -358,7 +358,7 @@
   title: lim sup and lim inf
   kind: definition
   unit: sequences
-  source: Lecture 5 · Ch 20–21
+  source: Lecture 5
   statement: >-
     For $\{a_n\}$ bounded above, $A_n = \sup\{a_n, a_{n+1}, \dots\}$ is decreasing, and
     $\limsup a_n = \lim_{n \to \infty} A_n$. Symmetrically
@@ -373,7 +373,7 @@
   title: Convergence via lim sup and lim inf
   kind: theorem
   unit: sequences
-  source: Lecture 5 · Ch 20–21
+  source: Lecture 5
   statement: >-
     If $\lim a_n = L$ then $\liminf a_n = \limsup a_n = L$; conversely, if
     $\limsup a_n = \liminf a_n = L$ is finite then $\lim a_n = L$.
@@ -385,7 +385,7 @@
   title: Infinite Series
   kind: definition
   unit: series
-  source: Lecture 5 · Ch 22
+  source: Lecture 5
   statement: >-
     Given $\{a_n\}$, the **$n$th partial sum** is $s_n = \sum_{k=1}^n a_k$. The series
     $\sum_{n=1}^\infty a_n$ **converges to $L$** if $\{s_n\}$ converges to $L$, and
@@ -444,7 +444,7 @@
   title: The Harmonic Series Diverges
   kind: theorem
   unit: series
-  source: Lecture 5 · Ch 24
+  source: Lecture 5
   statement: $\sum_{n=1}^\infty \dfrac1n$ diverges.
   why: >-
     Its terms tend to $0$, so the Term Test cannot detect this. Grouping the terms in
@@ -455,7 +455,7 @@
   title: p-Series
   kind: theorem
   unit: series
-  source: Lecture 5 · Ch 24
+  source: Lecture 5
   statement: If $p > 1$, then $\sum_{n=1}^\infty \dfrac{1}{n^p}$ converges.
   requires: [nonneg-bounded]
 
@@ -475,7 +475,7 @@
   title: Absolute Convergence
   kind: theorem
   unit: series
-  source: Lecture 5 · Ch 26
+  source: Lecture 5
   statement: >-
     $\sum a_n$ **converges absolutely** if $\sum |a_n|$ converges. Absolute convergence
     implies convergence, and then $\left|\sum_{n=1}^\infty a_n\right| \le \sum_{n=1}^\infty |a_n|$.
@@ -537,7 +537,7 @@
   title: Power Series
   kind: definition
   unit: series
-  source: Lecture 6 · Ch 27
+  source: Lecture 6
   statement: >-
     A **power series about $t$** is a series of the form $\sum_{n=1}^\infty a_n (x - t)^n$,
     regarded as a function of $x \in \mathbb{R}$.
@@ -561,7 +561,7 @@
   title: Accumulation Point
   kind: definition
   unit: continuity
-  source: Lecture 7 · Ch 30
+  source: Lecture 7
   statement: >-
     $a \in \mathbb{R}$ is an **accumulation point** of $X \subset \mathbb{R}$ if for every
     $\delta > 0$ there is $x \in X$ with $0 < |x - a| < \delta$.
@@ -574,7 +574,7 @@
   title: Limit of a Function
   kind: definition
   unit: continuity
-  source: Lecture 7 · Ch 30
+  source: Lecture 7
   statement: >-
     For $f : X \to \mathbb{R}$ and $a$ an accumulation point of $X$,
     $\lim_{x \to a} f(x) = L$ if for every $\varepsilon > 0$ there is $\delta > 0$ such
@@ -621,7 +621,7 @@
   title: Continuity
   kind: definition
   unit: continuity
-  source: Lecture 7 · Ch 33
+  source: Lecture 7
   statement: >-
     $f : X \to \mathbb{R}$ is **continuous at $a \in X$** if either $a$ is an accumulation
     point of $X$ and $\lim_{x \to a} f(x) = f(a)$, or $a$ is not an accumulation point of $X$.
@@ -721,7 +721,7 @@
   title: Metric Space
   kind: definition
   unit: metric
-  source: Lecture 8 · Ch 35
+  source: Lecture 8
   statement: >-
     A **metric** on a set $M$ is $d : M \times M \to [0, \infty)$ with
     (M1) $d(x,y) = 0 \iff x = y$, (M2) $d(x,y) = d(y,x)$, and
@@ -735,7 +735,7 @@
   title: Normed Vector Space
   kind: definition
   unit: metric
-  source: Lecture 8 · Ch 69
+  source: Lecture 8
   statement: >-
     A **norm** on a real vector space $V$ satisfies (N1) $\|v\| \ge 0$ with equality iff
     $v = 0$, (N2) $\|\lambda v\| = |\lambda|\,\|v\|$, and (N3) $\|v + w\| \le \|v\| + \|w\|$.
@@ -748,7 +748,7 @@
   title: A Norm Defines a Metric
   kind: theorem
   unit: metric
-  source: Lecture 8 · Lemma, Ch 69
+  source: Lecture 8 · Lemma
   statement: If $\|\cdot\|$ is a norm on $V$, then $d(v,w) = \|v - w\|$ is a metric on $V$.
   requires: [normed-space, metric-space]
 
@@ -756,7 +756,7 @@
   title: Inner Product Space
   kind: definition
   unit: metric
-  source: Lecture 9 · Ch 71
+  source: Lecture 9
   statement: >-
     An **inner product** on a real vector space $V$ satisfies (P1) $\langle v,v\rangle \ge 0$
     with equality iff $v = 0$, (P2) $\langle v,w\rangle = \langle w,v\rangle$, and
@@ -794,7 +794,7 @@
   title: Products of ℓ² Sequences are Summable
   kind: theorem
   unit: metric
-  source: Lecture 9 · Lemma, Ch 71
+  source: Lecture 9 · Lemma
   statement: >-
     Let $\ell^2$ be the set of real sequences with $\sum |a_n|^2 < \infty$. If $\{a_n\}$ and
     $\{b_n\}$ are in $\ell^2$, then $\sum_{n=1}^\infty a_n b_n$ converges absolutely.
@@ -805,7 +805,7 @@
   title: Sequences in a Metric Space
   kind: definition
   unit: metric
-  source: Lecture 9 · Ch 37
+  source: Lecture 9
   statement: >-
     $\{a_n\} \subset M$ converges to $L \in M$ if for every $\varepsilon > 0$ there is $N$
     with $d(a_n, L) < \varepsilon$ for all $n > N$.
@@ -830,7 +830,7 @@
   title: Limit Points and Closure
   kind: definition
   unit: metric
-  source: Lecture 10 · Ch 38
+  source: Lecture 10
   statement: >-
     $x \in M$ is a **limit point** of $X \subset M$ if some sequence in $X$ converges to
     $x$. The set $\overline{X}$ of limit points is the **closure** of $X$; always
@@ -844,7 +844,7 @@
   title: Closed Set
   kind: definition
   unit: metric
-  source: Lecture 10 · Ch 38
+  source: Lecture 10
   statement: >-
     $X \subset M$ is **closed** if every limit point of $X$ belongs to $X$; equivalently
     $X = \overline{X}$.
@@ -867,7 +867,7 @@
   title: Open Set
   kind: definition
   unit: metric
-  source: Lecture 10 · Ch 39
+  source: Lecture 10
   statement: >-
     $B_\varepsilon(x) = \{y : d(x,y) < \varepsilon\}$ is the **open ball** of radius
     $\varepsilon$. A set $X \subset M$ is **open** if every $x \in X$ has some
@@ -912,7 +912,7 @@
   title: Continuity between Metric Spaces
   kind: definition
   unit: metric
-  source: Lecture 11 · Ch 40
+  source: Lecture 11
   statement: >-
     $f : M_1 \to M_2$ is continuous at $a$ if for every $\varepsilon > 0$ there is
     $\delta > 0$ such that $d_1(x,a) < \delta$ implies $d_2(f(x), f(a)) < \varepsilon$.
@@ -932,7 +932,7 @@
   title: Distance is Continuous
   kind: theorem
   unit: metric
-  source: Lecture 11 · Ch 40
+  source: Lecture 11
   statement: >-
     For any point $a$ of a metric space $(M,d)$, the function $f : M \to \mathbb{R}$,
     $f(x) = d(a,x)$, is continuous.
@@ -978,7 +978,7 @@
   title: Relative Metric
   kind: definition
   unit: metric
-  source: Lecture 12 · Ch 41
+  source: Lecture 12
   statement: >-
     For $X \subset M$, the **relative metric** on $X$ is $d'(x,y) = d(x,y)$. Subsets of
     $X$ are **relatively open** or **relatively closed** when they are open or closed
@@ -1004,7 +1004,7 @@
   title: Compactness
   kind: definition
   unit: compactness
-  source: Lecture 12 · Ch 42
+  source: Lecture 12
   statement: >-
     An **open cover** of $M$ is a collection $\mathcal{U}$ of open sets with
     $M = \bigcup_{U \in \mathcal{U}} U$. A metric space $(M,d)$ is **compact** if every
@@ -1043,7 +1043,7 @@
   title: Sequential Compactness
   kind: definition
   unit: compactness
-  source: Lecture 12 · Ch 43
+  source: Lecture 12
   statement: >-
     $(M,d)$ is **sequentially compact** if every sequence in $M$ has a convergent
     subsequence (with limit in $M$).
@@ -1118,7 +1118,7 @@
   title: Uniform Continuity
   kind: definition
   unit: compactness
-  source: Lecture 13 · Ch 44
+  source: Lecture 13
   statement: >-
     $f : M_1 \to M_2$ is **uniformly continuous** if for every $\varepsilon > 0$ there is
     one $\delta > 0$ such that $d_1(x,y) < \delta$ implies $d_2(f(x), f(y)) < \varepsilon$
@@ -1143,7 +1143,7 @@
   title: Connectedness
   kind: definition
   unit: compactness
-  source: Lecture 13 · Ch 45
+  source: Lecture 13
   statement: >-
     A metric space $M$ is **connected** if $M$ and $\varnothing$ are the only subsets of
     $M$ that are both open and closed.
@@ -1199,7 +1199,7 @@
   title: Complete Metric Space
   kind: definition
   unit: compactness
-  source: Lecture 14 · Ch 46
+  source: Lecture 14
   statement: >-
     A sequence in $(M,d)$ is **Cauchy** if for every $\varepsilon > 0$ there is $N$ with
     $d(x_n, x_m) < \varepsilon$ for all $n, m > N$. The space is **complete** if every Cauchy
@@ -1228,7 +1228,7 @@
   title: The Derivative
   kind: definition
   unit: differentiation
-  source: Lecture 15 · Ch 48
+  source: Lecture 15
   statement: >-
     For $f : (a,b) \to \mathbb{R}$ and $x \in (a,b)$,
     $f'(x) = \lim_{y \to x} \dfrac{f(y) - f(x)}{y - x}$ when the limit exists; then $f$ is
@@ -1277,7 +1277,7 @@
   title: Local Maximum and Minimum
   kind: definition
   unit: differentiation
-  source: Lecture 15 · Ch 49
+  source: Lecture 15
   statement: >-
     $f : (M,d) \to \mathbb{R}$ has a **local maximum** at $x \in M$ if there is $\delta > 0$
     with $f(y) \le f(x)$ for all $y \in B_\delta(x)$; a local minimum likewise.

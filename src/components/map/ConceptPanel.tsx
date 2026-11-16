@@ -20,7 +20,7 @@ export function ConceptPanel({ node, byId, focus, onSelect, onClose }: Props) {
       {node ? (
         <Details key={node.id} node={node} byId={byId} focus={focus} onSelect={onSelect} onClose={onClose} />
       ) : (
-        <Intro byId={byId} onSelect={onSelect} />
+        <Intro />
       )}
     </aside>
   );
@@ -95,13 +95,7 @@ function Links({ title, tone, ids, byId, onSelect, empty }: LinksProps) {
   );
 }
 
-const STARTERS = [
-  { id: 'completeness', text: 'the axiom almost everything rests on' },
-  { id: 'extreme-value-theorem', text: 'where compactness first pays off' },
-  { id: 'heine-borel-rn', text: 'see how much of the course it rests on' },
-];
-
-function Intro({ byId, onSelect }: { byId: Map<string, MapNode>; onSelect: (id: string) => void }) {
+function Intro() {
   return (
     <div className="map-panel__body map-panel__intro">
       <p className="eyebrow">How to read the map</p>
@@ -126,17 +120,6 @@ function Intro({ byId, onSelect }: { byId: Map<string, MapNode>; onSelect: (id: 
         <li>
           <span className="map-node__live" /> Has an interactive page
         </li>
-      </ul>
-      <p className="eyebrow map-panel__start">Try</p>
-      <ul className="map-panel__starters">
-        {STARTERS.filter((s) => byId.has(s.id)).map((s) => (
-          <li key={s.id}>
-            <button type="button" className="map-link" onClick={() => onSelect(s.id)}>
-              {byId.get(s.id)!.title}
-            </button>
-            <span>{s.text}</span>
-          </li>
-        ))}
       </ul>
     </div>
   );
