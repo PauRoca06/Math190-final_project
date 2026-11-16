@@ -154,15 +154,24 @@ the source file.}
 \statement{For every real number $\varepsilon$ that is \hyp{positive}, \concl{there is $n \in \mathbb{N}$ with $\tfrac1n < \varepsilon$}.}
 
 \idea{%
+  Once a positive $\varepsilon$ is fixed, take a natural number larger than the
+  reciprocal of $\varepsilon$ -- one exists because $\mathbb{N}$ is not bounded above
+  (Thm 6.11) -- and take its reciprocal. The proof below runs this backwards: it assumes
+  no such $n$ exists and contradicts Thm 6.11.
 }
 
 \drop{positive}{$\varepsilon > 0$.}
-\object{}
+\object{$\varepsilon = 0$.}
 \fails{%
+  Since $\tfrac1n > 0$ for all $n \in \mathbb{N}$, and $\varepsilon = 0$, we have
+  $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$ with
+  $\tfrac1n < \varepsilon$.
 }
 \sketch{}
 
 \matters{%
+  To prove convergence we often want to pick a number $n$ strategically to show that an
+  expression is bounded by $\tfrac1n$ and thus by $\varepsilon$.
 }
 
 %% ------------------------------------------------------------------------
@@ -170,15 +179,28 @@ the source file.}
 \statement{Let $S = \{r \in \mathbb{Q} : r < \sqrt2\}$, which is non-empty and bounded above. Among the numbers of \hyp{$\mathbb{Q}$}, \concl{none is a least upper bound for $S$}.}
 
 \idea{%
+  Since $\sqrt2$ is irrational, a rational candidate $a$ lies strictly on one side of it,
+  and the density of $\mathbb{Q}$ in $\mathbb{R}$ puts another rational between $a$ and
+  $\sqrt2$. Below $\sqrt2$ that rational is an element of $S$ bigger than $a$, so $a$ is
+  not even an upper bound; above $\sqrt2$ it is an upper bound smaller than $a$. Either
+  way $a$ is not the least upper bound.
 }
 
 \drop{$\mathbb{Q}$}{The candidate least upper bounds are required to be rational.}
-\object{}
+\object{$\sqrt2$ itself, once any real number may be a candidate.}
 \fails{%
+  Now $S$ does have a least upper bound, so the conclusion is false. $\sqrt2$ is an upper
+  bound, since every element of $S$ is smaller than $\sqrt2$. It is the least one, because
+  for every $\varepsilon > 0$ the density of $\mathbb{Q}$ gives a rational $r$ with
+  $\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$ -- so no number below
+  $\sqrt2$ is an upper bound.
 }
 \sketch{}
 
 \matters{%
+  Most real analysis results rely on completeness and on the idea of a least upper bound.
+  This result justifies the importance of the construction of $\mathbb{R}$ as a complete
+  ordered field.
 }
 
 

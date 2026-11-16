@@ -14,8 +14,19 @@ hypotheses:
   - id: positive
     label: positive
     meaning: $\varepsilon > 0$.
+    counterexample:
+      title: $\varepsilon = 0$
+      fails: |
+        Since $\tfrac1n > 0$ for every $n \in \mathbb{N}$, and $\varepsilon = 0$, we have
+        $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$ with
+        $\tfrac1n < \varepsilon$.
 
 proof:
+  idea: |
+    Once a positive $\varepsilon$ is fixed, take a natural number larger than the reciprocal
+    of $\varepsilon$ — one exists because $\mathbb{N}$ is not bounded above (Thm 6.11) — and
+    take its reciprocal. The proof below runs this backwards: it assumes no such $n$ exists
+    and contradicts Thm 6.11.
   note: >-
     The lecture negates "$\tfrac1n < \varepsilon$" as "$\tfrac1n > \varepsilon$"; the correct
     negation is "$\tfrac1n \ge \varepsilon$", which is used here. The lecture also works
@@ -37,3 +48,6 @@ proof:
         $\mathbb{N}$. That contradicts Thm 6.11, which says $\mathbb{N}$ is not bounded above
         in $\mathbb{R}$.
 ---
+
+To prove convergence we often want to pick a number $n$ strategically, to show that an
+expression is bounded by $\tfrac1n$ and so by $\varepsilon$.
