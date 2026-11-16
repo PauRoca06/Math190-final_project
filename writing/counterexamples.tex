@@ -1,0 +1,859 @@
+% =====================================================================
+%  Sine Qua Non -- drafting file
+%
+%  Write the counterexamples, the proof ideas and the essays here, in
+%  LaTeX, and hand the file over to be put on the site. Nothing here is
+%  read by the website: this is your paper, the site is typed up from it.
+%
+%  HOW TO USE IT
+%  -------------
+%  Every theorem in the selection already has its skeleton below, in
+%  lecture order, with its statement printed for reference. Fill in the
+%  braces. A field left empty prints a red "to write", so compiling the
+%  file shows you what is still missing.
+%
+%  Per theorem:
+%    \idea{...}      the one paragraph before the proof: the strategy,
+%                    in the words you would use out loud. Not the steps.
+%    \matters{...}   the essay at the foot of the page: where the result
+%                    sits in the course, why it is worth caring about.
+%
+%  Per hypothesis (one \drop block each, already laid out for you):
+%    \object{...}    the counterexample itself, in one line.
+%    \others{...}    why it still satisfies every OTHER hypothesis.
+%                    This is what makes it a counterexample and not just
+%                    a bad example. The prompt lists the others for you.
+%    \fails{...}     which part of the conclusion is now false, and why.
+%    \hint{...}      optional. One line shown before the answer, for the
+%                    student who wants to try first.
+%    \sketch{...}    optional. What the picture should show, in words --
+%                    "1/x on (0,1], hollow dot at the left end". The
+%                    figure gets drawn from this; you don't draw it.
+%
+%  If a hypothesis can be dropped and the theorem still holds, use
+%    \holds{...}     why it survives
+%  instead of \object / \others / \fails, and delete those three.
+%
+%  Write normal LaTeX: $...$, \frac, \varepsilon, align, whatever you
+%  like. Blank lines for paragraphs are fine inside any field.
+% =====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage[hidelinks, bookmarks=false]{hyperref}
+
+\definecolor{sqnink}{HTML}{1B1A17}
+\definecolor{sqngrey}{HTML}{77736B}
+\definecolor{sqngreen}{HTML}{3F7A1C}
+\definecolor{sqnred}{HTML}{C0392B}
+\definecolor{sqnblue}{HTML}{2C6BD6}
+
+% ---- the site's address for a theorem page -------------------------
+\newcommand{\sqnsite}{https://pauroca06.github.io/Math190-final_project/theorems/}
+
+% ---- one field: label, colour, content -----------------------------
+\newcommand{\sqnfield}[3]{%
+  \par\addvspace{0.7ex}%
+  \noindent{\sffamily\bfseries\scriptsize\textcolor{#2}{\MakeUppercase{#1}}}\par\nobreak
+  \noindent\ifblank{#3}{\textcolor{sqnred}{\itshape to write}}{#3}\par}
+% optional field: prints nothing while it is empty
+\newcommand{\sqnopt}[3]{\ifblank{#3}{}{\sqnfield{#1}{#2}{#3}}}
+
+% ---- structure -----------------------------------------------------
+% \unit{numeral}{title}{lectures}
+\newcommand{\unit}[3]{%
+  \clearpage
+  \section*{\textcolor{sqngreen}{#1.\ #2}\hfill{\normalfont\small\textcolor{sqngrey}{#3}}}
+  \addcontentsline{toc}{section}{#1.\ #2}
+  \vspace{-0.6em}\textcolor{sqngreen}{\rule{\linewidth}{0.8pt}}}
+
+% \result{title}{source}{id}
+\newcommand{\result}[3]{%
+  \par\addvspace{2.2em}\penalty-200
+  \noindent{\large\bfseries #1}\hfill{\small\textcolor{sqngrey}{#2}}\par
+  \noindent{\footnotesize\textcolor{sqngrey}{\href{\sqnsite#3}{#3}}}\par
+  \addcontentsline{toc}{subsection}{#1}
+  \vspace{0.2em}\textcolor{sqngrey}{\rule{\linewidth}{0.4pt}}}
+
+% the lecture's statement, for reference while you write
+\newcommand{\hyp}[1]{\textcolor{sqnblue}{\textbf{#1}}}
+\newcommand{\concl}[1]{\textcolor{sqngreen}{#1}}
+\newcommand{\statement}[1]{%
+  \par\addvspace{0.5ex}%
+  \noindent\begin{minipage}{\linewidth}\itshape\small #1\end{minipage}\par}
+
+% ---- the parts you write -------------------------------------------
+\newcommand{\idea}[1]{\sqnfield{Idea of the proof}{sqnink}{#1}}
+\newcommand{\matters}[1]{\sqnfield{Why it matters}{sqnink}{#1}\par\addvspace{1em}}
+
+% \drop{label}{meaning}
+\newcommand{\drop}[2]{%
+  \par\addvspace{1.2em}\penalty-100
+  \noindent\textcolor{sqnred}{$\times$}\ {\bfseries Drop #1.}\ {\small\textcolor{sqngrey}{#2}}\par}
+
+\newcommand{\object}[1]{\sqnfield{The counterexample}{sqnink}{#1}}
+\newcommand{\others}[1]{\sqnfield{Why the other hypotheses still hold}{sqnink}{#1}}
+\newcommand{\fails}[1]{\sqnfield{What fails}{sqnink}{#1}}
+\newcommand{\holds}[1]{\sqnfield{The theorem survives this}{sqngreen}{#1}}
+\newcommand{\hint}[1]{\sqnopt{Hint}{sqngrey}{#1}}
+\newcommand{\sketch}[1]{\sqnopt{The picture}{sqngrey}{#1}}
+\newcommand{\nohypotheses}{%
+  \par\addvspace{0.8ex}\noindent{\small\textcolor{sqngrey}{%
+  No hypotheses to drop: this page needs only the idea and the essay.}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Sine Qua Non}\par\smallskip
+  {\large The counterexamples}\par\medskip
+  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 28 theorems, 46 hypotheses}}
+\end{center}
+
+\vspace{1em}
+\noindent\textcolor{sqngrey}{\rule{\linewidth}{0.4pt}}
+
+\noindent{\small Each hypothesis below needs a counterexample: the object, why it
+still satisfies the \emph{other} hypotheses, and exactly what fails. Anything left empty
+prints as \textcolor{sqnred}{\itshape to write}. The instructions are in the comments at the
+top of the source file.}
+
+\noindent\textcolor{sqngrey}{\rule{\linewidth}{0.4pt}}
+
+\tableofcontents
+
+
+%% ========================================================================
+
+\unit{I}{Sets and the Real Numbers}{Lectures 1--2}
+
+
+%% ------------------------------------------------------------------------
+\result{Triangle Inequality}{Lecture 1, Thm 4.5}{triangle-inequality}
+\statement{For all $x, y \in \mathbb{R}$, \concl{$|x + y| \le |x| + |y|$}.}
+
+\idea{%
+}
+
+\nohypotheses
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Archimedean Property}{Lecture 2, Corollary to Thm 6.11}{archimedean}
+\statement{For every real number $\varepsilon$ that is \hyp{positive}, \concl{there is $n \in \mathbb{N}$ with $\tfrac1n < \varepsilon$}.}
+
+\idea{%
+}
+
+\drop{positive}{$\varepsilon > 0$.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{$\mathbb{Q}$ is Not Complete}{Lecture 2, Remark after Thm 7.8}{q-not-complete}
+\statement{Let $S = \{r \in \mathbb{Q} : r < \sqrt2\}$, which is non-empty and bounded above. Among the numbers of \hyp{$\mathbb{Q}$}, \concl{none is a least upper bound for $S$}.}
+
+\idea{%
+}
+
+\drop{$\mathbb{Q}$}{The candidate least upper bounds are required to be rational.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{II}{Sequences}{Lectures 2--5}
+
+
+%% ------------------------------------------------------------------------
+\result{Algebra of Limits}{Lecture 3, Thm 12.2--12.9}{algebra-of-limits}
+\statement{Let $\lim a_n = L$ and $\lim b_n = M$. Then (i) $\lim (a_n + b_n) = L + M$; (ii) $\lim c\,a_n = cL$ for every $c \in \mathbb{R}$; (iii) $\lim a_n b_n = LM$. If moreover \hyp{$L \ne 0$}, then \concl{(iv) $\lim \tfrac{1}{a_n} = \tfrac1L$, and so, by (iii), (v) $\lim \tfrac{b_n}{a_n} = \tfrac{M}{L}$}.}
+
+\idea{%
+}
+
+\drop{$L \ne 0$}{The limit of the denominator is not zero. (Then $a_n \ne 0$ from some point on, as step 5 shows, so $\tfrac1{a_n}$ makes sense eventually.)}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Squeeze Theorem}{Lecture 2, Thm 14.3}{squeeze}
+\statement{Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with \hyp{$a_n \le b_n \le c_n$ for every $n$}, and suppose \hyp{$\lim a_n = L = \lim c_n$}. Then \concl{$\lim_{n \to \infty} b_n = L$}.}
+
+\idea{%
+}
+
+\drop{$a_n \le b_n \le c_n$ for every $n$}{The middle sequence is trapped between the outer two.}
+\object{}
+\others{%  still $\lim a_n = L = \lim c_n$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{$\lim a_n = L = \lim c_n$}{Both outer sequences converge, and to the same number.}
+\object{}
+\others{%  still $a_n \le b_n \le c_n$ for every $n$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
+\statement{A \hyp{monotone} sequence $\{a_n\}$ of real numbers is convergent if and only if it is \hyp{bounded}. If $\{a_n\}$ is increasing and bounded, then \concl{$\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$}.}
+
+\idea{%
+}
+
+\drop{monotone}{Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing). The sequence never changes direction.}
+\object{}
+\others{%  still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{bounded}{There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$, so the whole sequence fits inside one finite range.}
+\object{}
+\others{%  still monotone?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Bolzano--Weierstrass Theorem}{Lecture 4, Thm 18.1}{bolzano-weierstrass}
+\statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of \hyp{real} numbers. Then \concl{$\{a_n\}$ has a convergent subsequence --- there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges}.}
+
+\idea{%
+}
+
+\drop{bounded}{There is a number $M$ with $|a_n| \le M$ for every $n$.}
+\object{}
+\others{%  still real?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{real}{The terms lie in $\mathbb{R}$, so the Completeness Axiom --- and with it the Monotone Convergence Theorem --- is available.}
+\object{}
+\others{%  still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Cauchy Criterion}{Lecture 4, Thm 19.1 and Thm 19.3}{cauchy-criterion}
+\statement{A sequence $\{a_n\}$ of \hyp{real} numbers is convergent if and only if it is \hyp{Cauchy}. In particular, if $\{a_n\}$ is Cauchy then \concl{there is a real number $L$ with $\lim_{n \to \infty} a_n = L$}.}
+
+\idea{%
+}
+
+\drop{real}{The terms lie in $\mathbb{R}$, so Bolzano--Weierstrass applies.}
+\object{}
+\others{%  still Cauchy?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{Cauchy}{For every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$. Notice that no limit is named.}
+\object{}
+\others{%  still real?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{III}{Infinite Series}{Lectures 5--6}
+
+
+%% ------------------------------------------------------------------------
+\result{Term Test}{Lecture 5, Thm 22.3}{term-test}
+\statement{If $\sum_{n=1}^\infty a_n$ \hyp{converges} to $L$, then \concl{$\lim_{n \to \infty} a_n = 0$}.}
+
+\idea{%
+}
+
+\drop{converges}{The partial sums $S_n = a_1 + \cdots + a_n$ tend to a real number $L$.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Comparison Test}{Lecture 6, Thm 26.3}{comparison-test}
+\statement{Let $\sum a_n$ and $\sum b_n$ be infinite series with \hyp{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}. If $\sum b_n$ \hyp{converges absolutely}, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}. Read the other way: if $\sum a_n$ does not converge absolutely, then neither does $\sum b_n$.}
+
+\idea{%
+}
+
+\drop{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}{The domination holds at every index, not merely from some point onwards.}
+\object{}
+\others{%  still converges absolutely?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{converges absolutely}{$\sum |b_n|$ converges.}
+\object{}
+\others{%  still $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Ratio Test}{Lecture 6, Thm 26.6}{ratio-test}
+\statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit \hyp{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}. If \hyp{$L < 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead $L > 1$, the series diverges.}
+
+\idea{%
+}
+
+\drop{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}{The ratios of consecutive terms actually converge, rather than oscillating forever.}
+\object{}
+\others{%  still $L < 1$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{$L < 1$}{The limiting ratio is strictly below $1$.}
+\object{}
+\others{%  still $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Alternating Series Test}{Lecture 5, Thm 25.1}{alternating-series-test}
+\statement{Let $\{a_n\}$ be a \hyp{decreasing} sequence with \hyp{$\lim_{n \to \infty} a_n = 0$}. Then \concl{$\sum_{n=1}^\infty (-1)^n a_n$ converges}.}
+
+\idea{%
+}
+
+\drop{decreasing}{$a_n \ge a_{n+1}$ for every $n$. Together with $a_n \to 0$ this forces every $a_n$ to be non-negative.}
+\object{}
+\others{%  still $\lim_{n \to \infty} a_n = 0$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{$\lim_{n \to \infty} a_n = 0$}{The terms shrink all the way down to zero.}
+\object{}
+\others{%  still decreasing?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{IV}{Limits \& Continuity on $\mathbb{R}$}{Lectures 7--8}
+
+
+%% ------------------------------------------------------------------------
+\result{Sequential Criterion for Limits}{Lecture 7, Thm 31.2}{function-limit-sequential}
+\statement{Let $f : X \to \mathbb{R}$ with $X \subset \mathbb{R}$, and let $a$ be an accumulation point of $X$. Then $\lim_{x \to a} f(x) = L$ if and only if \concl{$\lim_{n \to \infty} f(a_n) = L$} for every sequence $\{a_n\} \subset X$ with $a_n \to a$ and \hyp{$a_n \ne a$ for every $n$}.}
+
+\idea{%
+}
+
+\drop{$a_n \ne a$ for every $n$}{The sequences being tested never land on the point $a$ itself --- matching the $0 < |x - a|$ in the definition of a limit.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Heine--Borel Theorem}{Lecture 8, Thm 34.2}{heine-borel-interval}
+\statement{Let $\mathcal{I}$ be a collection of \hyp{open} intervals covering the \hyp{closed}, \hyp{bounded} interval $[a,b]$, so that $[a,b] \subset \bigcup_{I \in \mathcal{I}} I$. Then \concl{there are finitely many $I_1, \dots, I_n \in \mathcal{I}$ with $[a,b] \subset \bigcup_{i=1}^{n} I_i$}.}
+
+\idea{%
+}
+
+\drop{open}{Every member of $\mathcal{I}$ is an open interval $(s,t)$, so a point inside one always has room to spare on both sides.}
+\object{}
+\others{%  still closed, still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
+\object{}
+\others{%  still open, still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
+\object{}
+\others{%  still open, still closed?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Extreme Value Theorem}{Lecture 8, Thm 34.4}{extreme-value-theorem}
+\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{closed}, \hyp{bounded} interval $[a,b]$. Then \concl{there exist $c, d \in [a,b]$ with $f(c) \le f(x) \le f(d)$ for every $x \in [a,b]$ --- that is, $f$ attains a minimum at $c$ and a maximum at $d$}.}
+
+\idea{%
+}
+
+\drop{continuous}{$f$ is continuous at every point $c$ of $[a,b]$.}
+\object{}
+\others{%  still closed, still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
+\object{}
+\others{%  still continuous, still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
+\object{}
+\others{%  still continuous, still closed?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{V}{Metric Spaces}{Lectures 8--12}
+
+
+%% ------------------------------------------------------------------------
+\result{Cauchy--Schwarz Inequality}{Lecture 9, Thm 71.4}{cauchy-schwarz}
+\statement{Let $V$ be a real vector space with an inner product $\langle \cdot, \cdot \rangle$ --- symmetric, bilinear and \hyp{positive definite} --- and write $\|v\| = \langle v, v \rangle^{1/2}$. Then \concl{$\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when one of $v, w$ is a non-negative multiple of the other}.}
+
+\idea{%
+}
+
+\drop{positive definite}{(P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Operations on Closed Sets}{Lecture 10, Thm 38.4, Cor 38.7, Thm 38.8}{closed-operations}
+\statement{In a metric space $M$, the sets $M$, $\varnothing$ and every one-point set $\{x\}$ are closed, and the intersection of any collection of closed sets is closed. If $X_1, \dots, X_N$ is a \hyp{finite} collection of closed sets, then \concl{$X_1 \cup \cdots \cup X_N$ is closed}; in particular every finite set is closed.}
+
+\idea{%
+}
+
+\drop{finite}{There are only finitely many sets in the union.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Topological Characterisation of Continuity}{Lecture 11, Thm 40.5}{topological-continuity}
+\statement{For a map $f : M_1 \to M_2$ between metric spaces, the following are equivalent: (i) $f$ is continuous on $M_1$; (ii) $f^{-1}(C)$ is closed for every closed $C \subset M_2$; and (iii) \concl{$f^{-1}(U)$ is open for every open $U \subset M_2$}.}
+
+\idea{%
+}
+
+\nohypotheses
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{VI}{Compactness, Connectedness \& Completeness}{Lectures 12--14}
+
+
+%% ------------------------------------------------------------------------
+\result{Compact if and only if Sequentially Compact}{Lecture 12, Thm 43.5}{compact-iff-seq-compact}
+\statement{For a \hyp{metric} space $(M,d)$, \concl{$M$ is compact --- every open cover has a finite subcover --- if and only if $M$ is sequentially compact, meaning every sequence in $M$ has a subsequence converging to a point of $M$}.}
+
+\idea{%
+}
+
+\drop{metric}{The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work with and sequences detect everything about closure.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Heine--Borel in $\mathbb{R}$$^{n}$}{Lecture 13, Thm 43.9, with Thm 43.7}{heine-borel-rn}
+\statement{Let $X$ be a subset of \hyp{$\mathbb{R}^n$}. If $X$ is \hyp{closed} in $\mathbb{R}^n$ and \hyp{bounded}, then \concl{$X$ is compact}. Conversely, every compact subset of a metric space is closed and bounded (Thm 43.7), so in $\mathbb{R}^n$ the two conditions are equivalent.}
+
+\idea{%
+}
+
+\drop{$\mathbb{R}^n$}{The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where Bolzano--Weierstrass can be applied one coordinate at a time.}
+\object{}
+\others{%  still closed, still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{closed}{$X$ contains the limit of every convergent sequence built from its own points.}
+\object{}
+\others{%  still $\mathbb{R}^n$, still bounded?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{bounded}{$X$ sits inside some ball $B_R(0)$.}
+\object{}
+\others{%  still $\mathbb{R}^n$, still closed?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Continuous Image of a Compact Space}{Lecture 13, Thm 44.1}{continuous-image-compact}
+\statement{Let $(M_1, d_1)$ and $(M_2, d_2)$ be metric spaces, let $f : M_1 \to M_2$ be \hyp{continuous}, and let $M_1$ be \hyp{compact}. Then \concl{$f(M_1)$ is a compact subset of $M_2$}.}
+
+\idea{%
+}
+
+\drop{continuous}{$f$ is continuous at every point of $M_1$.}
+\object{}
+\others{%  still compact?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{compact}{Every open cover of $M_1$ has a finite subcover.}
+\object{}
+\others{%  still continuous?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Heine--Cantor Theorem}{Lecture 13, Thm 44.5}{heine-cantor}
+\statement{Let $f : M_1 \to M_2$ be \hyp{continuous} between metric spaces, with $M_1$ \hyp{compact}. Then \concl{$f$ is uniformly continuous --- for every $\varepsilon > 0$ there is a single $\delta > 0$ with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all $x, y \in M_1$}.}
+
+\idea{%
+}
+
+\drop{continuous}{$f$ is continuous at every point of $M_1$.}
+\object{}
+\others{%  still compact?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{compact}{Every open cover of $M_1$ has a finite subcover.}
+\object{}
+\others{%  still continuous?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Connected Subsets of $\mathbb{R}$}{Lecture 13, Thm 45.4}{connected-subsets-r}
+\statement{A non-empty set $X \subset$ \hyp{$\mathbb{R}$} is connected if and only if \concl{$X$ is a single point or an interval}. In particular $\mathbb{R}$ itself is connected.}
+
+\idea{%
+}
+
+\drop{$\mathbb{R}$}{$X$ carries the relative metric from $\mathbb{R}$, where completeness makes suprema and infima available.}
+\object{}
+\others{}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Intermediate Value Theorem}{Lecture 14, Thm 45.6}{intermediate-value-theorem}
+\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{interval} $[a,b]$, with $f(a) < f(b)$. Then for every $y$ with $f(a) < y < f(b)$, \concl{there is $x \in [a,b]$ with $f(x) = y$}.}
+
+\idea{%
+}
+
+\drop{continuous}{$f$ is continuous at every point of $[a,b]$.}
+\object{}
+\others{%  still interval?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{interval}{The domain is a whole interval, with no gaps --- so, by Thm 45.4, it is connected.}
+\object{}
+\others{%  still continuous?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Every Metric Space has a Completion}{Lecture 14, Thm 46.7}{completion}
+\statement{Every metric space $(M_1, d_1)$ has a completion: \concl{a complete metric space $(M_2, d_2)$ and an isometric embedding $f : M_1 \to M_2$, that is $d_2(f(x), f(y)) = d_1(x, y)$ for all $x, y$, which can be chosen so that the closure of $f(M_1)$ is all of $M_2$}.}
+
+\idea{%
+}
+
+\nohypotheses
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{VII}{Differential Calculus on $\mathbb{R}$}{Lecture 15}
+
+
+%% ------------------------------------------------------------------------
+\result{Chain Rule}{Lecture 15, Thm 48.6}{chain-rule}
+\statement{Let $f : (a,b) \to \mathbb{R}$ and $g : (c,d) \to \mathbb{R}$ with $f(x) \in (c,d)$. If $f$ is \hyp{differentiable at $x$} and $g$ is \hyp{differentiable at $f(x)$}, then \concl{$g \circ f$ is differentiable at $x$ and $(g \circ f)'(x) = g'(f(x))\,f'(x)$}.}
+
+\idea{%
+}
+
+\drop{differentiable at $x$}{$f$ has a derivative $f'(x)$ at the point $x$.}
+\object{}
+\others{%  still differentiable at $f(x)$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{differentiable at $f(x)$}{$g$ has a derivative at the point $f(x)$ --- not merely somewhere near it.}
+\object{}
+\others{%  still differentiable at $x$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Interior Extremum Theorem}{Lecture 15, Thm 49.3}{interior-extremum}
+\statement{Let $f : [a,b] \to \mathbb{R}$ have a \hyp{local maximum or minimum} at a point $c$ in the \hyp{open interval $(a,b)$}, and suppose $f$ is \hyp{differentiable} at $c$. Then \concl{$f'(c) = 0$}.}
+
+\idea{%
+}
+
+\drop{local maximum or minimum}{There is $\delta > 0$ with $f(y) \le f(c)$ for all $y \in [a,b]$ within $\delta$ of $c$ (a maximum), or $f(y) \ge f(c)$ for all of them (a minimum).}
+\object{}
+\others{%  still open interval $(a,b)$, still differentiable?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{open interval $(a,b)$}{$c$ is not an endpoint, so $f$ is defined on both sides of $c$.}
+\object{}
+\others{%  still local maximum or minimum, still differentiable?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{differentiable}{The difference quotient of $f$ at $c$ has a limit $f'(c)$.}
+\object{}
+\others{%  still local maximum or minimum, still open interval $(a,b)$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Rolle's Theorem}{Lecture 15, Thm 49.7}{rolle}
+\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and \hyp{differentiable} on $(a,b)$, with \hyp{$f(a) = f(b)$}. Then \concl{there is $c \in (a,b)$ with $f'(c) = 0$}.}
+
+\idea{%
+}
+
+\drop{continuous}{$f$ is continuous at every point of $[a,b]$, including the endpoints.}
+\object{}
+\others{%  still differentiable, still $f(a) = f(b)$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
+\object{}
+\others{%  still continuous, still $f(a) = f(b)$?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\drop{$f(a) = f(b)$}{The function takes the same value at both endpoints.}
+\object{}
+\others{%  still continuous, still differentiable?
+}
+\fails{%
+}
+\hint{}
+\sketch{}
+
+\matters{%
+}
+
+\end{document}
