@@ -16,9 +16,6 @@ const edgeCount = map.nodes.reduce((n, c) => n + c.requires.length, 0);
     <section class="title-page">
       <p class="title-page__course">An interactive companion to Math 171</p>
       <h1 class="title-page__title">{SITE.name}</h1>
-      <p class="title-page__gloss">
-        <i>sine quā nōn</i> &nbsp;(Latin, “without which, not”): a condition that cannot be left out.
-      </p>
       <p class="title-page__lede">
         Every hypothesis in a theorem of real analysis is there for a reason. Take one away, and watch the
         theorem break.
@@ -93,16 +90,6 @@ const edgeCount = map.nodes.reduce((n, c) => n + c.requires.length, 0);
     font-weight: 500;
     letter-spacing: -0.03em;
     margin-bottom: 0.35em;
-  }
-  .title-page__gloss {
-    color: var(--ink-3);
-    font-size: var(--text-md);
-    padding-left: 1rem;
-    border-left: 1px solid var(--rule);
-    margin-bottom: 1.6rem;
-  }
-  .title-page__gloss i {
-    color: var(--ink-2);
   }
   .title-page__lede {
     font-size: clamp(1.25rem, 2.6vw, 1.6rem);

@@ -4,7 +4,7 @@ short: Measuring the length of v − w gives a distance between v and w.
 unit: metric
 order: 1
 status: draft
-source: Lecture 8 · Lemma, Ch 69
+source: Lecture 8 · Lemma
 
 statement: >-
   If $\|\cdot\|$ is a [[norm]] on a real vector space $V$, then [[conclusion]].

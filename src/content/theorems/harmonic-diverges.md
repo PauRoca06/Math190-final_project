@@ -4,7 +4,7 @@ short: 1 + 1/2 + 1/3 + ⋯ grows without bound, even though its terms tend to ze
 unit: series
 order: 5
 status: draft
-source: Lecture 5 · Ch 24
+source: Lecture 5
 
 statement: >-
   The harmonic series $\sum_{n=1}^\infty \dfrac1n$ [[conclusion]].

@@ -4,7 +4,7 @@ short: The distance from a fixed point changes by no more than the point moves.
 unit: metric
 order: 11
 status: draft
-source: Lecture 11 · Ch 40
+source: Lecture 11
 
 statement: >-
   Let $a$ be a point of a metric space $(M,d)$. Then [[conclusion]].

@@ -4,7 +4,7 @@ short: Taking ever higher roots of a positive number drives it to 1.
 unit: sequences
 order: 11
 status: draft
-source: Lecture 4 · Ch 16
+source: Lecture 4
 
 statement: >-
   If [[positive]], then [[conclusion]].

@@ -4,7 +4,7 @@ short: If a series converges with its signs removed, it converges with them.
 unit: series
 order: 8
 status: draft
-source: Lecture 5 · Ch 26
+source: Lecture 5
 
 statement: >-
   If [[absolute]], then [[conclusion]].

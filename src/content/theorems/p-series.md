@@ -4,7 +4,7 @@ short: The series of 1/nᵖ converges when p > 1.
 unit: series
 order: 6
 status: draft
-source: Lecture 5 · Ch 24
+source: Lecture 5
 
 statement: >-
   If [[p-gt-one]], then [[conclusion]].
