@@ -56,6 +56,10 @@ proof:
       uses: [rational]
 ---
 
+<!-- Kept from the old "Why it matters" section, which the site no longer
+shows. Nothing below renders.
+
 Most of real analysis rests on completeness and on the idea of a least upper bound. This
 result is why $\mathbb{R}$ has to be built as a complete ordered field in the first place:
 the rationals have the holes, and $\sqrt2$ sits in one of them.
+-->

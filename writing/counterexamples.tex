@@ -15,8 +15,6 @@
 %  Per theorem:
 %    \idea{...}      the one paragraph before the proof: the strategy,
 %                    in the words you would use out loud. Not the steps.
-%    \matters{...}   the essay at the foot of the page: where the result
-%                    sits in the course, why it is worth caring about.
 %
 %  Per hypothesis (one \drop block each, already laid out for you):
 %    \counterexample{...}
@@ -96,7 +94,6 @@
 
 % ---- the parts you write -------------------------------------------
 \newcommand{\idea}[1]{\sqnfield{Idea of the proof}{sqnink}{#1}}
-\newcommand{\matters}[1]{\sqnfield{Why it matters}{sqnink}{#1}\par\addvspace{1em}}
 
 % \drop{label}{meaning}
 \newcommand{\drop}[2]{%
@@ -149,8 +146,7 @@ the source file.}
 }
 
 \nohypotheses
-\matters{%
-}
+
 
 %% ------------------------------------------------------------------------
 \result{Archimedean Property}{Lecture 2, Corollary to Thm 6.11}{archimedean}
@@ -171,10 +167,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-  To prove convergence we often want to pick a number $n$ strategically to show that an
-  expression is bounded by $\tfrac1n$ and thus by $\varepsilon$.
-}
 
 %% ------------------------------------------------------------------------
 \result{$\mathbb{Q}$ is Not Complete}{Lecture 2, Remark after Thm 7.8}{q-not-complete}
@@ -199,12 +191,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-  Most real analysis results rely on completeness and on the idea of a least upper bound.
-  This result justifies the importance of the construction of $\mathbb{R}$ as a complete
-  ordered field.
-}
-
 
 %% ========================================================================
 
@@ -223,8 +209,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Squeeze Theorem}{Lecture 2, Thm 14.3}{squeeze}
@@ -243,8 +227,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
@@ -263,8 +245,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Bolzano--Weierstrass Theorem}{Lecture 4, Thm 18.1}{bolzano-weierstrass}
@@ -283,8 +263,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Cauchy Criterion}{Lecture 4, Thm 19.1 and Thm 19.3}{cauchy-criterion}
@@ -302,9 +280,6 @@ the source file.}
 \counterexample{%
 }
 \sketch{}
-
-\matters{%
-}
 
 
 %% ========================================================================
@@ -324,8 +299,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Comparison Test}{Lecture 6, Thm 26.3}{comparison-test}
@@ -344,8 +317,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Ratio Test}{Lecture 6, Thm 26.6}{ratio-test}
@@ -364,8 +335,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Alternating Series Test}{Lecture 5, Thm 25.1}{alternating-series-test}
@@ -383,9 +352,6 @@ the source file.}
 \counterexample{%
 }
 \sketch{}
-
-\matters{%
-}
 
 
 %% ========================================================================
@@ -405,8 +371,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Heine--Borel Theorem}{Lecture 8, Thm 34.2}{heine-borel-interval}
@@ -430,8 +394,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Extreme Value Theorem}{Lecture 8, Thm 34.4}{extreme-value-theorem}
@@ -455,9 +417,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
-
 
 %% ========================================================================
 
@@ -476,8 +435,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Operations on Closed Sets}{Lecture 10, Thm 38.4, Cor 38.7, Thm 38.8}{closed-operations}
@@ -491,8 +448,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Topological Characterisation of Continuity}{Lecture 11, Thm 40.5}{topological-continuity}
@@ -502,8 +457,6 @@ the source file.}
 }
 
 \nohypotheses
-\matters{%
-}
 
 
 %% ========================================================================
@@ -523,8 +476,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Heine--Borel in $\mathbb{R}$$^{n}$}{Lecture 13, Thm 43.9, with Thm 43.7}{heine-borel-rn}
@@ -548,8 +499,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Continuous Image of a Compact Space}{Lecture 13, Thm 44.1}{continuous-image-compact}
@@ -568,8 +517,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Heine--Cantor Theorem}{Lecture 13, Thm 44.5}{heine-cantor}
@@ -588,8 +535,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Connected Subsets of $\mathbb{R}$}{Lecture 13, Thm 45.4}{connected-subsets-r}
@@ -603,8 +548,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Intermediate Value Theorem}{Lecture 14, Thm 45.6}{intermediate-value-theorem}
@@ -623,8 +566,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Every Metric Space has a Completion}{Lecture 14, Thm 46.7}{completion}
@@ -634,8 +575,6 @@ the source file.}
 }
 
 \nohypotheses
-\matters{%
-}
 
 
 %% ========================================================================
@@ -660,8 +599,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Interior Extremum Theorem}{Lecture 15, Thm 49.3}{interior-extremum}
@@ -685,8 +622,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Rolle's Theorem}{Lecture 15, Thm 49.7}{rolle}
@@ -710,8 +645,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Mean Value Theorem}{Lecture 16, Thm 49.6}{mean-value-theorem}
@@ -730,8 +663,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
 
 %% ------------------------------------------------------------------------
 \result{Taylor's Theorem}{Lecture 17, Thm 50.3}{taylor}
@@ -750,9 +681,6 @@ the source file.}
 }
 \sketch{}
 
-\matters{%
-}
-
 
 %% ========================================================================
 
@@ -767,7 +695,4 @@ the source file.}
 }
 
 \nohypotheses
-\matters{%
-}
-
 \end{document}

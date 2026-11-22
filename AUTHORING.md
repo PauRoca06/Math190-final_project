@@ -50,11 +50,10 @@ every page in the selection, is the part the site exists for:
 | A picture of the counterexample | `counterexample.figure` | **you** |
 | A picture of the theorem working | `example` | **you** |
 | The one-paragraph idea before the proof steps | `proof.idea` | **you** |
-| The "Why it matters" section | the body, below the frontmatter | **you** |
 
-The last two render as dashed "to be written" boxes until you fill them in: `proof.idea`
-is the **Idea** box above the numbered steps, and anything you write below the
-frontmatter becomes the **Why it matters** section at the foot of the page.
+`proof.idea` renders as a dashed "to be written" box until you fill it in: it is the
+**Idea** box above the numbered steps. The Markdown body below the frontmatter is not
+shown on the site.
 
 **Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
 with the skeleton of all 31 theorems — statement printed for reference, one block per
@@ -126,8 +125,6 @@ proof:
   note: >-              # optional: say how the proof departs from the lecture
     Stated in lecture without proof; the argument below is the standard one.
 ---
-
-Anything below the frontmatter is the essay at the bottom of the page. `$…$` works here too.
 ```
 
 ### Phrase the statement so every hypothesis is visible
