@@ -57,7 +57,7 @@ is the **Idea** box above the numbered steps, and anything you write below the
 frontmatter becomes the **Why it matters** section at the foot of the page.
 
 **Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
-with the skeleton of all 28 theorems — statement printed for reference, one block per
+with the skeleton of all 31 theorems — statement printed for reference, one block per
 hypothesis, empty slots that print a red *to write* until they are filled. Fill it in week
 by week and the pages get typed up from it. See `writing/README.md`.
 
@@ -79,7 +79,7 @@ switches you can drop. There is no second, informal statement.
 ---
 title: Extreme Value Theorem
 short: One sentence for the card on the home page.
-unit: continuity        # reals | sequences | series | continuity | metric | compactness
+unit: continuity        # an id from src/data/units.ts: reals, sequences, … integration
 order: 3                # position within the unit
 status: draft           # planned | draft | ready
 

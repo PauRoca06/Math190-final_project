@@ -120,7 +120,7 @@
 \begin{center}
   {\LARGE\bfseries Sine Qua Non}\par\smallskip
   {\large The counterexamples}\par\medskip
-  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 28 theorems, 46 hypotheses}}
+  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 31 theorems, 50 hypotheses}}
 \end{center}
 
 \vspace{1em}
@@ -640,7 +640,7 @@ the source file.}
 
 %% ========================================================================
 
-\unit{VII}{Differential Calculus on $\mathbb{R}$}{Lecture 15}
+\unit{VII}{Differential Calculus on $\mathbb{R}$}{Lectures 15--17}
 
 
 %% ------------------------------------------------------------------------
@@ -710,6 +710,63 @@ the source file.}
 }
 \sketch{}
 
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Mean Value Theorem}{Lecture 16, Thm 49.6}{mean-value-theorem}
+\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and \hyp{differentiable} on $(a,b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = \dfrac{f(b) - f(a)}{b - a}$}.}
+
+\idea{%
+}
+
+\drop{continuous}{$f$ is continuous at every point of $[a,b]$, including the endpoints.}
+\counterexample{%
+}
+\sketch{}
+
+\drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
+\counterexample{%
+}
+\sketch{}
+
+\matters{%
+}
+
+%% ------------------------------------------------------------------------
+\result{Taylor's Theorem}{Lecture 17, Thm 50.3}{taylor}
+\statement{Let $f : (a,b) \to \mathbb{R}$ be \hyp{$k+1$ times differentiable} on $(a,b)$, \hyp{with $f^{(k+1)}$ continuous}, let $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its $k$-th Taylor polynomial at $c$. Then \concl{for every $d \in (a,b)$ there is $\xi$ between $c$ and $d$ with $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$}.}
+
+\idea{%
+}
+
+\drop{$k+1$ times differentiable}{The derivatives $f', f'', \dots, f^{(k+1)}$ all exist at every point of $(a,b)$.}
+\counterexample{%
+}
+\sketch{}
+
+\drop{with $f^{(k+1)}$ continuous}{The last derivative is itself continuous. With the first hypothesis this says $f$ is of class $C^{k+1}$, as the lecture states it. (Look at which proof steps use it.)}
+\counterexample{%
+}
+\sketch{}
+
+\matters{%
+}
+
+
+%% ========================================================================
+
+\unit{VIII}{The Riemann Integral}{Lecture 17}
+
+
+%% ------------------------------------------------------------------------
+\result{Riemann's Condition for Integrability}{Lecture 17, Thm 51.8}{riemann-condition}
+\statement{Let $f : [a,b] \to \mathbb{R}$ be bounded. Then $f$ is Riemann integrable on $[a,b]$ if and only if \concl{for every $\varepsilon > 0$ there is a partition $P$ of $[a,b]$ with $U(f,P) - L(f,P) < \varepsilon$}.}
+
+\idea{%
+}
+
+\nohypotheses
 \matters{%
 }
 

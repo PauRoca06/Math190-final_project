@@ -13,14 +13,15 @@ export const UNITS = [
   { id: 'continuity', title: 'Limits & Continuity on ℝ', lectures: 'Lectures 7–8' },
   { id: 'metric', title: 'Metric Spaces', lectures: 'Lectures 8–12' },
   { id: 'compactness', title: 'Compactness, Connectedness & Completeness', lectures: 'Lectures 12–14' },
-  { id: 'differentiation', title: 'Differential Calculus on ℝ', lectures: 'Lecture 15' },
+  { id: 'differentiation', title: 'Differential Calculus on ℝ', lectures: 'Lectures 15–17' },
+  { id: 'integration', title: 'The Riemann Integral', lectures: 'Lecture 17' },
 ] as const;
 
 export type UnitId = (typeof UNITS)[number]['id'];
 
 export const UNIT_IDS = UNITS.map((u) => u.id) as [UnitId, ...UnitId[]];
 
-/** The unit's number as a roman numeral, as the notes number their parts (I, II, … VI). */
+/** The unit's number as a roman numeral, as the notes number their parts (I, II, … VIII). */
 export function unitNumeral(index: number): string {
   return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][index] ?? String(index + 1);
 }

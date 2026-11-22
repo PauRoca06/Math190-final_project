@@ -58,10 +58,15 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'intermediate-value-theorem', why: 'Continuous functions on intervals skip no values; the payoff of connectedness.' },
   { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ (starred in lecture).' },
 
-  // Lecture 15 · Differential calculus on ℝ
+  // Lectures 15–17 · Differential calculus on ℝ
   { id: 'chain-rule', why: 'The rule every derivative computation uses, with a subtle second case.' },
   { id: 'interior-extremum', why: 'Why we set f′ = 0 to find a maximum, and why endpoints are exceptions.' },
   { id: 'rolle', why: 'The EVT and the interior extremum theorem combined; the step to the Mean Value Theorem.' },
+  { id: 'mean-value-theorem', why: 'How a derivative controls a function: behind monotonicity, L’Hôpital and Taylor (starred in lecture).' },
+  { id: 'taylor', why: 'Polynomial approximation with an explicit error term; the MVT is the case k = 0 (starred in lecture).' },
+
+  // Lecture 17 · The Riemann integral
+  { id: 'riemann-condition', why: 'The working test for integrability: squeeze the upper and lower sums together.' },
 ];
 
 const CORE_IDS = new Set(CORE.map((c) => c.id));

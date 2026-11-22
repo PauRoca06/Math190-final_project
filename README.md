@@ -107,9 +107,9 @@ src/
 in `tokens.css`. Each hypothesis keeps one colour everywhere: chip, figure, proof tags.
 
 **Source of the mathematics:** every statement, proof and dependency comes from the Math 171
-lecture notes (Lectures 1–15), and carries the lecture and theorem number. The course units in
-`src/data/units.ts` follow the lectures, which at Lecture 15 reach Rolle's Theorem; the Mean
-Value Theorem and integration are not covered yet.
+lecture notes (Lectures 1–17, the whole course), and carries the lecture and theorem number.
+The course units in `src/data/units.ts` follow the lectures, from the axioms for ℝ to the
+Riemann integral.
 
 Where a page departs from the lecture — a proof the lecture omits, a sketch filled in, or a
 correction of an error in the notes — it says so in a note above the proof.

@@ -210,3 +210,10 @@ code {
     scroll-behavior: auto !important;
   }
 }
+
+/* Display maths scrolls sideways on a narrow screen instead of spilling out of its column. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.1em 0;
+}

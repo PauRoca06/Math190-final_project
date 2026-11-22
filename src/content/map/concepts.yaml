@@ -1308,3 +1308,88 @@
     The Extreme Value Theorem gives a maximum and a minimum; unless $f$ is constant, one of
     them is inside the interval, where the derivative must vanish.
   requires: [interior-extremum, extreme-value-theorem]
+
+- id: mean-value-theorem
+  title: Mean Value Theorem
+  kind: theorem
+  unit: differentiation
+  source: Lecture 16 · Thm 49.6
+  statement: >-
+    If $f : [a,b] \to \mathbb{R}$ is continuous and differentiable on $(a,b)$, then
+    $f'(c) = \dfrac{f(b) - f(a)}{b - a}$ for some $c \in (a,b)$.
+  why: >-
+    Rolle's Theorem with the graph tilted: subtract the chord, and the endpoints become
+    level.
+  requires: [rolle, derivative-algebra, continuity-algebra]
+
+- id: class-ck
+  title: Higher Derivatives and the Class Cᵏ
+  kind: definition
+  unit: differentiation
+  source: Lecture 16
+  statement: >-
+    $f^{(1)} = f'$, and $f^{(j+1)}$ is the derivative of $f^{(j)}$ wherever it exists. $f$
+    is of **class $C^k$** on an interval if $f^{(k)}$ exists and is continuous on the whole
+    interval. The **$k$-th Taylor polynomial** of $f$ at $c$ is
+    $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$, and it has
+    $P_k^{(j)}(c) = f^{(j)}(c)$ for $j = 0, \dots, k$.
+  requires: [derivative, continuity]
+
+- id: taylor
+  title: Taylor’s Theorem
+  kind: theorem
+  unit: differentiation
+  source: Lecture 17 · Thm 50.3
+  statement: >-
+    If $f$ is of class $C^{k+1}$ on $(a,b)$ and $c, d \in (a,b)$, then
+    $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$ for some $\xi$ between $c$
+    and $d$.
+  why: >-
+    The Mean Value Theorem is the case $k = 0$. In general the error of the Taylor
+    polynomial looks like the next term, evaluated at some unknown point.
+  requires: [class-ck, mean-value-theorem]
+
+- id: riemann-sums
+  title: Upper and Lower Sums
+  kind: definition
+  unit: integration
+  source: Lecture 17
+  statement: >-
+    A **partition** of $[a,b]$ is a finite set $P = \{x_0, \dots, x_n\}$ with
+    $a = x_0 < x_1 < \dots < x_n = b$. For a bounded $f : [a,b] \to \mathbb{R}$, let
+    $M_i$ and $m_i$ be the supremum and infimum of $f$ on $[x_{i-1}, x_i]$. Then
+    $U(f,P) = \sum_i M_i\,\Delta x_i$ and $L(f,P) = \sum_i m_i\,\Delta x_i$, where
+    $\Delta x_i = x_i - x_{i-1}$.
+  why: >-
+    Rectangles above and below the graph. Adding points to a partition can only lower the
+    upper sum and raise the lower sum (Lemma 51.5).
+  requires: [sup-inf]
+
+- id: riemann-integral
+  title: The Riemann Integral
+  kind: definition
+  unit: integration
+  source: Lecture 17
+  statement: >-
+    The **upper integral** of a bounded $f$ on $[a,b]$ is the infimum of $U(f,P)$ over all
+    partitions $P$, and the **lower integral** is the supremum of $L(f,P)$. If they are
+    equal, $f$ is **Riemann integrable**, $f \in \mathcal{R}[a,b]$, and the common value is
+    $\int_a^b f(x)\,dx$.
+  why: >-
+    The function that is $0$ on $\mathbb{Q}$ and $1$ elsewhere is not integrable on
+    $[0,1]$: every interval contains both kinds of number, so every upper sum is $1$ and
+    every lower sum is $0$.
+  requires: [riemann-sums]
+
+- id: riemann-condition
+  title: Riemann’s Condition for Integrability
+  kind: theorem
+  unit: integration
+  source: Lecture 17 · Thm 51.8
+  statement: >-
+    A bounded $f : [a,b] \to \mathbb{R}$ is Riemann integrable if and only if for every
+    $\varepsilon > 0$ there is a partition $P$ with $U(f,P) - L(f,P) < \varepsilon$.
+  why: >-
+    Integrability without computing the integral: one partition fine enough to squeeze the
+    upper and lower sums together is enough.
+  requires: [riemann-integral]
