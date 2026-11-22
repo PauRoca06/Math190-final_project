@@ -205,21 +205,18 @@
   color: var(--accent);
 }
 .note__legend {
-  margin: 1.1rem 0 0;
-  display: grid;
-  gap: 0.6rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
 }
-.note__legend > div {
+.note__legend li {
   border-left: 2px solid var(--hc, var(--rule));
-  padding-left: 0.75rem;
-}
-.note__legend dt {
+  padding-left: 0.6rem;
   font-weight: 600;
   color: var(--hc, inherit);
-}
-.note__legend dd {
-  margin: 0.05rem 0 0;
-  color: var(--ink-2);
 }
 .note--todo {
   color: var(--ink-2);

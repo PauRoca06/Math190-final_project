@@ -150,7 +150,10 @@ export const hypothesisSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/, 'ids are lowercase-kebab-case'),
   /** The words that appear inside the statement, e.g. "continuous". */
   label: z.string(),
-  /** One line: what the hypothesis says precisely. Shown on hover/when dropped. */
+  /**
+   * One line saying what the hypothesis means precisely. Kept as a note for
+   * the author; the site does not show it, to keep the statement uncluttered.
+   */
   meaning: z.string().optional(),
   counterexample: counterexampleSchema.optional(),
   /**

@@ -68,20 +68,13 @@ function AllHold({ theorem }: { theorem: Theorem }) {
         So the theorem guarantees the conclusion. Now <strong>take one away</strong> in the statement above, and see
         whether the theorem survives without it.
       </p>
-      <dl className="note__legend">
+      <ul className="note__legend">
         {theorem.hypotheses.map((h, i) => (
-          <div key={h.id} style={{ '--hc': `var(--h${(i % 6) + 1})` } as CSSProperties}>
-            <dt>
-              <Rich text={h.label} />
-            </dt>
-            {h.meaning && (
-              <dd>
-                <Rich text={h.meaning} />
-              </dd>
-            )}
-          </div>
+          <li key={h.id} style={{ '--hc': `var(--h${(i % 6) + 1})` } as CSSProperties}>
+            <Rich text={h.label} />
+          </li>
         ))}
-      </dl>
+      </ul>
     </div>
   );
 }
