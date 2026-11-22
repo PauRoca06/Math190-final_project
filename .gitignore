@@ -33,3 +33,4 @@ writing/*.out
 writing/*.toc
 writing/*.pdf
 writing/*.synctex.gz
+writing/~$*
