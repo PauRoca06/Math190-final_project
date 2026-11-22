@@ -48,5 +48,9 @@ proof:
         in $\mathbb{R}$.
 ---
 
+<!-- Kept from the old "Why it matters" section, which the site no longer
+shows. Nothing below renders.
+
 To prove convergence we often want to pick a number $n$ strategically, to show that an
 expression is bounded by $\tfrac1n$ and so by $\varepsilon$.
+-->

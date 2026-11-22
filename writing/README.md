@@ -9,7 +9,7 @@ cd writing && pdflatex counterexamples.tex
 ```
 
 Every empty slot prints a red **to write**, so the PDF is also the to-do list: compile it
-and see what is left. 31 ideas, 50 counterexamples, 31 essays.
+and see what is left. 31 ideas and 50 counterexamples.
 
 ## The loop
 
@@ -28,7 +28,6 @@ nothing here can break the build.
 | `\idea{}` | The paragraph before the proof: the strategy, in the words you would say out loud. Not the steps. |
 | `\counterexample{}` | The whole thing, as one piece of prose: the object, and which part of the conclusion is now false — mentioning in passing that the other hypotheses still hold, which is what makes it a counterexample and not just a bad example. It is printed on the page with no heading above it. |
 | `\sketch{}` | Optional. What the picture should show, in words. The figure is drawn from this. |
-| `\matters{}` | The essay at the foot of the page: where the result sits in the course. |
 
 If a hypothesis can be dropped and the theorem still holds, replace `\counterexample`
 with `\holds{...}`, saying why it survives.
