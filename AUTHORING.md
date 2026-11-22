@@ -49,11 +49,9 @@ every page in the selection, is the part the site exists for:
 | Or an explanation of why the theorem survives | `stillHolds` | **you** |
 | A picture of the counterexample | `counterexample.figure` | **you** |
 | A picture of the theorem working | `example` | **you** |
-| The one-paragraph idea before the proof steps | `proof.idea` | **you** |
 
-`proof.idea` renders as a dashed "to be written" box until you fill it in: it is the
-**Idea** box above the numbered steps. The Markdown body below the frontmatter is not
-shown on the site.
+Neither `proof.idea` nor the Markdown body below the frontmatter is shown on the site;
+both are kept as author notes, so the page stays on the counterexamples.
 
 **Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
 with the skeleton of all 31 theorems — statement printed for reference, one block per
@@ -116,8 +114,6 @@ example:                 # the figure shown when every hypothesis holds
   caption: …
 
 proof:
-  idea: |
-    The one-paragraph intuition.
   steps:
     - text: |
         Step text with $math$.

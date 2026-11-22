@@ -35,17 +35,6 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
       <h2 id="proof-heading" className="section-title">
         Proof
       </h2>
-      {proof.idea ? (
-        <div className="proof__idea">
-          <span className="proof__idea-label">Idea</span>
-          <Rich block text={proof.idea} />
-        </div>
-      ) : (
-        <p className="todo-box proof__idea-todo">
-          <strong>Idea — to be written.</strong> A short paragraph saying what makes the proof work,
-          before the steps below.
-        </p>
-      )}
       {proof.note && (
         <div className="proof__note">
           <span className="proof__note-label">Source of this proof</span>

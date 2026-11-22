@@ -202,6 +202,10 @@ export const theoremSchema = z
 
     proof: z
       .object({
+        /**
+         * A paragraph on what makes the proof work. Kept as an author note;
+         * the site does not show it, so the page stays on the counterexamples.
+         */
         idea: z.string().optional(),
         /**
          * Where the proof comes from when it is not simply the lecture's, e.g.

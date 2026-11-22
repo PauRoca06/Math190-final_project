@@ -229,26 +229,13 @@
 /* ---------- proof ----------
    One column of numbered steps, like a proof on paper. What each step uses
    sits in the margin beside it (as a sidenote), out of the way until wanted. */
-.proof__idea,
-.proof__note,
-.proof__idea-todo {
-  max-width: var(--measure);
-  margin-bottom: 1.4rem;
-}
-.proof__idea {
-  font-style: italic;
-}
-.proof__idea-label {
-  font-style: normal;
-  font-weight: 600;
-  margin-right: 0.4em;
-}
-.proof__idea > :last-child p:last-child,
 .proof__note p:last-child {
   margin-bottom: 0;
 }
 
 .proof__note {
+  max-width: var(--measure);
+  margin-bottom: 1.4rem;
   padding: 0.1rem 0 0.1rem 1rem;
   border-left: 2px solid var(--h2);
   font-size: var(--text-sm);
