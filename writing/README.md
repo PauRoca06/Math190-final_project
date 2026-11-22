@@ -1,7 +1,7 @@
 # Writing
 
 `counterexamples.tex` is where the writing happens. It is a plain LaTeX file with the
-skeleton of all 28 theorems already laid out — statement printed for reference, one block
+skeleton of all 31 theorems already laid out — statement printed for reference, one block
 per hypothesis — and empty slots to fill in.
 
 ```bash
@@ -9,7 +9,7 @@ cd writing && pdflatex counterexamples.tex
 ```
 
 Every empty slot prints a red **to write**, so the PDF is also the to-do list: compile it
-and see what is left. 28 ideas, 46 counterexamples, 28 essays.
+and see what is left. 31 ideas, 50 counterexamples, 31 essays.
 
 ## The loop
 

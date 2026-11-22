@@ -33,7 +33,7 @@ corrections in **red pen**.
   where you drop a hypothesis and look for a counterexample, and the map canvas. Everything else
   you read sits on plain paper. The grid is kept faint so text on it stays easy to read.
 - **Green** marks the course's structure: the roman-numeral unit titles (I. Sets and the Real
-  Numbers … VI. Compactness & Connectedness), as in the notes.
+  Numbers … VIII. The Riemann Integral), as in the notes.
 - **Red pen** marks what breaks: a broken proof step gets a handwritten note in the margin.
   It is the only handwriting on the site. Used for one meaning only, it reads as the teacher's
   pen rather than as decoration.
