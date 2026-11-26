@@ -3,7 +3,7 @@
  */
 import type { CSSProperties } from 'react';
 import type { Hypothesis } from '../../content/schema';
-import { hypothesisColor, parseStatement, type ConclusionState } from './model';
+import { colorOf, parseStatement, type ConclusionState } from './model';
 import { Rich } from './Rich';
 
 interface Props {
@@ -45,6 +45,8 @@ export function Statement({ heading, statement, conclusion, hypotheses, dropped,
         }
 
         const h = hypotheses[index.get(part.id)!];
+        // A fixed hypothesis is part of the sentence, not a switch.
+        if (h.fixed) return <Rich key={i} text={h.label} />;
         const off = dropped === h.id;
         return (
           <button
@@ -52,7 +54,7 @@ export function Statement({ heading, statement, conclusion, hypotheses, dropped,
             type="button"
             className="chip"
             data-off={off || undefined}
-            style={{ '--hc': hypothesisColor(index.get(h.id)!) } as CSSProperties}
+            style={{ '--hc': colorOf(hypotheses, h.id) } as CSSProperties}
             aria-pressed={!off}
             title={off ? `Restore “${h.label}”` : `Drop “${h.label}”`}
             onClick={() => onToggle(h.id)}

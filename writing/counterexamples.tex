@@ -103,6 +103,9 @@
 \newcommand{\holds}[1]{\sqnfield{The theorem survives this}{sqngreen}{#1}}
 \newcommand{\hint}[1]{\sqnopt{Hint}{sqngrey}{#1}}
 \newcommand{\sketch}[1]{\sqnopt{The picture}{sqngrey}{#1}}
+\newcommand{\nothingtodrop}{%
+  \par\addvspace{0.8ex}\noindent{\small\textcolor{sqngrey}{%
+  Nothing to write: each of these conditions is dropped on a theorem of its own.}}\par}
 \newcommand{\nohypotheses}{%
   \par\addvspace{0.8ex}\noindent{\small\textcolor{sqngrey}{%
   No hypotheses to drop: nothing to write for this one.}}\par}
@@ -193,13 +196,6 @@ the source file.}
 }
 \sketch{}
 
-\drop{$\lim a_n = L = \lim c_n$}{Both outer sequences converge, and to the same number.}
-\counterexample{%
-}
-\sketch{}
-
-
-%% ------------------------------------------------------------------------
 \result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
 \statement{A \hyp{monotone} sequence $\{a_n\}$ of real numbers is convergent if and only if it is \hyp{bounded}. If $\{a_n\}$ is increasing and bounded, then \concl{$\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$}.}
 
@@ -233,11 +229,6 @@ the source file.}
 \result{Cauchy Criterion}{Lecture 4, Thm 19.1 and Thm 19.3}{cauchy-criterion}
 \statement{A sequence $\{a_n\}$ of \hyp{real} numbers is convergent if and only if it is \hyp{Cauchy}. In particular, if $\{a_n\}$ is Cauchy then \concl{there is a real number $L$ with $\lim_{n \to \infty} a_n = L$}.}
 
-\drop{real}{The terms lie in $\mathbb{R}$, so Bolzano--Weierstrass applies.}
-\counterexample{%
-}
-\sketch{}
-
 \drop{Cauchy}{For every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$. Notice that no limit is named.}
 \counterexample{%
 }
@@ -263,11 +254,6 @@ the source file.}
 \result{Comparison Test}{Lecture 6, Thm 26.3}{comparison-test}
 \statement{Let $\sum a_n$ and $\sum b_n$ be infinite series with \hyp{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}. If $\sum b_n$ \hyp{converges absolutely}, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}. Read the other way: if $\sum a_n$ does not converge absolutely, then neither does $\sum b_n$.}
 
-\drop{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}{The domination holds at every index, not merely from some point onwards.}
-\counterexample{%
-}
-\sketch{}
-
 \drop{converges absolutely}{$\sum |b_n|$ converges.}
 \counterexample{%
 }
@@ -277,11 +263,6 @@ the source file.}
 %% ------------------------------------------------------------------------
 \result{Ratio Test}{Lecture 6, Thm 26.6}{ratio-test}
 \statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit \hyp{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}. If \hyp{$L < 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead $L > 1$, the series diverges.}
-
-\drop{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}{The ratios of consecutive terms actually converge, rather than oscillating forever.}
-\counterexample{%
-}
-\sketch{}
 
 \drop{$L < 1$}{The limiting ratio is strictly below $1$.}
 \counterexample{%
@@ -328,18 +309,6 @@ the source file.}
 }
 \sketch{}
 
-\drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
-\counterexample{%
-}
-\sketch{}
-
-\drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
-\counterexample{%
-}
-\sketch{}
-
-
-%% ------------------------------------------------------------------------
 \result{Extreme Value Theorem}{Lecture 8, Thm 34.4}{extreme-value-theorem}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{closed}, \hyp{bounded} interval $[a,b]$. Then \concl{there exist $c, d \in [a,b]$ with $f(c) \le f(x) \le f(d)$ for every $x \in [a,b]$ --- that is, $f$ attains a minimum at $c$ and a maximum at $d$}.}
 
@@ -353,18 +322,6 @@ the source file.}
 }
 \sketch{}
 
-\drop{bounded}{$a$ and $b$ are real numbers, so the interval has finite length.}
-\counterexample{%
-}
-\sketch{}
-
-
-%% ========================================================================
-
-\unit{V}{Metric Spaces}{Lectures 8--12}
-
-
-%% ------------------------------------------------------------------------
 \result{Cauchy--Schwarz Inequality}{Lecture 9, Thm 71.4}{cauchy-schwarz}
 \statement{Let $V$ be a real vector space with an inner product $\langle \cdot, \cdot \rangle$ --- symmetric, bilinear and \hyp{positive definite} --- and write $\|v\| = \langle v, v \rangle^{1/2}$. Then \concl{$\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when one of $v, w$ is a non-negative multiple of the other}.}
 
@@ -410,30 +367,11 @@ the source file.}
 \result{Heine--Borel in $\mathbb{R}$$^{n}$}{Lecture 13, Thm 43.9, with Thm 43.7}{heine-borel-rn}
 \statement{Let $X$ be a subset of \hyp{$\mathbb{R}^n$}. If $X$ is \hyp{closed} in $\mathbb{R}^n$ and \hyp{bounded}, then \concl{$X$ is compact}. Conversely, every compact subset of a metric space is closed and bounded (Thm 43.7), so in $\mathbb{R}^n$ the two conditions are equivalent.}
 
-\drop{$\mathbb{R}^n$}{The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where Bolzano--Weierstrass can be applied one coordinate at a time.}
-\counterexample{%
-}
-\sketch{}
-
-\drop{closed}{$X$ contains the limit of every convergent sequence built from its own points.}
-\counterexample{%
-}
-\sketch{}
-
-\drop{bounded}{$X$ sits inside some ball $B_R(0)$.}
-\counterexample{%
-}
-\sketch{}
+\nothingtodrop
 
 
-%% ------------------------------------------------------------------------
 \result{Continuous Image of a Compact Space}{Lecture 13, Thm 44.1}{continuous-image-compact}
 \statement{Let $(M_1, d_1)$ and $(M_2, d_2)$ be metric spaces, let $f : M_1 \to M_2$ be \hyp{continuous}, and let $M_1$ be \hyp{compact}. Then \concl{$f(M_1)$ is a compact subset of $M_2$}.}
-
-\drop{continuous}{$f$ is continuous at every point of $M_1$.}
-\counterexample{%
-}
-\sketch{}
 
 \drop{compact}{Every open cover of $M_1$ has a finite subcover.}
 \counterexample{%
@@ -444,11 +382,6 @@ the source file.}
 %% ------------------------------------------------------------------------
 \result{Heine--Cantor Theorem}{Lecture 13, Thm 44.5}{heine-cantor}
 \statement{Let $f : M_1 \to M_2$ be \hyp{continuous} between metric spaces, with $M_1$ \hyp{compact}. Then \concl{$f$ is uniformly continuous --- for every $\varepsilon > 0$ there is a single $\delta > 0$ with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all $x, y \in M_1$}.}
-
-\drop{continuous}{$f$ is continuous at every point of $M_1$.}
-\counterexample{%
-}
-\sketch{}
 
 \drop{compact}{Every open cover of $M_1$ has a finite subcover.}
 \counterexample{%
@@ -475,13 +408,6 @@ the source file.}
 }
 \sketch{}
 
-\drop{interval}{The domain is a whole interval, with no gaps --- so, by Thm 45.4, it is connected.}
-\counterexample{%
-}
-\sketch{}
-
-
-%% ------------------------------------------------------------------------
 \result{Every Metric Space has a Completion}{Lecture 14, Thm 46.7}{completion}
 \statement{Every metric space $(M_1, d_1)$ has a completion: \concl{a complete metric space $(M_2, d_2)$ and an isometric embedding $f : M_1 \to M_2$, that is $d_2(f(x), f(y)) = d_1(x, y)$ for all $x, y$, which can be chosen so that the closure of $f(M_1)$ is all of $M_2$}.}
 
@@ -497,11 +423,6 @@ the source file.}
 \result{Chain Rule}{Lecture 15, Thm 48.6}{chain-rule}
 \statement{Let $f : (a,b) \to \mathbb{R}$ and $g : (c,d) \to \mathbb{R}$ with $f(x) \in (c,d)$. If $f$ is \hyp{differentiable at $x$} and $g$ is \hyp{differentiable at $f(x)$}, then \concl{$g \circ f$ is differentiable at $x$ and $(g \circ f)'(x) = g'(f(x))\,f'(x)$}.}
 
-\drop{differentiable at $x$}{$f$ has a derivative $f'(x)$ at the point $x$.}
-\counterexample{%
-}
-\sketch{}
-
 \drop{differentiable at $f(x)$}{$g$ has a derivative at the point $f(x)$ --- not merely somewhere near it.}
 \counterexample{%
 }
@@ -512,35 +433,13 @@ the source file.}
 \result{Interior Extremum Theorem}{Lecture 15, Thm 49.3}{interior-extremum}
 \statement{Let $f : [a,b] \to \mathbb{R}$ have a \hyp{local maximum or minimum} at a point $c$ in the \hyp{open interval $(a,b)$}, and suppose $f$ is \hyp{differentiable} at $c$. Then \concl{$f'(c) = 0$}.}
 
-\drop{local maximum or minimum}{There is $\delta > 0$ with $f(y) \le f(c)$ for all $y \in [a,b]$ within $\delta$ of $c$ (a maximum), or $f(y) \ge f(c)$ for all of them (a minimum).}
-\counterexample{%
-}
-\sketch{}
-
 \drop{open interval $(a,b)$}{$c$ is not an endpoint, so $f$ is defined on both sides of $c$.}
 \counterexample{%
 }
 \sketch{}
 
-\drop{differentiable}{The difference quotient of $f$ at $c$ has a limit $f'(c)$.}
-\counterexample{%
-}
-\sketch{}
-
-
-%% ------------------------------------------------------------------------
 \result{Rolle's Theorem}{Lecture 15, Thm 49.7}{rolle}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and \hyp{differentiable} on $(a,b)$, with \hyp{$f(a) = f(b)$}. Then \concl{there is $c \in (a,b)$ with $f'(c) = 0$}.}
-
-\drop{continuous}{$f$ is continuous at every point of $[a,b]$, including the endpoints.}
-\counterexample{%
-}
-\sketch{}
-
-\drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
-\counterexample{%
-}
-\sketch{}
 
 \drop{$f(a) = f(b)$}{The function takes the same value at both endpoints.}
 \counterexample{%
@@ -552,11 +451,6 @@ the source file.}
 \result{Mean Value Theorem}{Lecture 16, Thm 49.6}{mean-value-theorem}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and \hyp{differentiable} on $(a,b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = \dfrac{f(b) - f(a)}{b - a}$}.}
 
-\drop{continuous}{$f$ is continuous at every point of $[a,b]$, including the endpoints.}
-\counterexample{%
-}
-\sketch{}
-
 \drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
 \counterexample{%
 }
@@ -566,11 +460,6 @@ the source file.}
 %% ------------------------------------------------------------------------
 \result{Taylor's Theorem}{Lecture 17, Thm 50.3}{taylor}
 \statement{Let $f : (a,b) \to \mathbb{R}$ be \hyp{$k+1$ times differentiable} on $(a,b)$, \hyp{with $f^{(k+1)}$ continuous}, let $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its $k$-th Taylor polynomial at $c$. Then \concl{for every $d \in (a,b)$ there is $\xi$ between $c$ and $d$ with $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$}.}
-
-\drop{$k+1$ times differentiable}{The derivatives $f', f'', \dots, f^{(k+1)}$ all exist at every point of $(a,b)$.}
-\counterexample{%
-}
-\sketch{}
 
 \drop{with $f^{(k+1)}$ continuous}{The last derivative is itself continuous. With the first hypothesis this says $f$ is of class $C^{k+1}$, as the lecture states it. (Look at which proof steps use it.)}
 \counterexample{%

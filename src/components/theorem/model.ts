@@ -9,6 +9,21 @@ export function hypothesisColor(index: number): string {
   return `var(--h${(index % 6) + 1})`;
 }
 
+/** The hypotheses the reader can switch off. `fixed` ones are left as prose. */
+export function droppable(hypotheses: Hypothesis[]): Hypothesis[] {
+  return hypotheses.filter((h) => !h.fixed);
+}
+
+/**
+ * Colour for one hypothesis by id. Only droppable hypotheses are counted, so
+ * the palette runs 1, 2, 3 down the page however many fixed ones sit between
+ * them; a fixed hypothesis gets the neutral ink instead.
+ */
+export function colorOf(hypotheses: Hypothesis[], id: string): string {
+  const i = droppable(hypotheses).findIndex((h) => h.id === id);
+  return i < 0 ? 'var(--ink-3)' : hypothesisColor(i);
+}
+
 export type StatementPart =
   | { kind: 'text'; text: string }
   | { kind: 'hypothesis'; id: string }

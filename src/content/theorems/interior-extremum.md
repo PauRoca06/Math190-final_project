@@ -13,6 +13,7 @@ conclusion: $f'(c) = 0$
 
 hypotheses:
   - id: extremum
+    fixed: true
     label: local maximum or minimum
     meaning: >-
       There is $\delta > 0$ with $f(y) \le f(c)$ for all $y \in [a,b]$ within $\delta$ of
@@ -21,6 +22,7 @@ hypotheses:
     label: open interval $(a,b)$
     meaning: $c$ is not an endpoint, so $f$ is defined on both sides of $c$.
   - id: differentiable
+    fixed: true
     label: differentiable
     meaning: The difference quotient of $f$ at $c$ has a limit $f'(c)$.
 

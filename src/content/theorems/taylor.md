@@ -16,6 +16,7 @@ conclusion: >-
 
 hypotheses:
   - id: differentiable
+    fixed: true
     label: $k+1$ times differentiable
     meaning: >-
       The derivatives $f', f'', \dots, f^{(k+1)}$ all exist at every point of $(a,b)$.

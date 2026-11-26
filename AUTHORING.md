@@ -45,7 +45,7 @@ every page in the selection, is the part the site exists for:
 
 | What | Where | Who |
 |---|---|---|
-| A counterexample for each hypothesis you drop | `counterexample` | **you** |
+| A counterexample for each droppable hypothesis | `counterexample` | **you** |
 | Or an explanation of why the theorem survives | `stillHolds` | **you** |
 | A picture of the counterexample | `counterexample.figure` | **you** |
 | A picture of the theorem working | `example` | **you** |
@@ -55,13 +55,25 @@ both are kept as author notes, so the page stays on the counterexamples.
 
 **Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
 with the skeleton of all 31 theorems — statement printed for reference, one block per
-hypothesis, empty slots that print a red *to write* until they are filled. Fill it in week
+hypothesis to drop, empty slots that print a red *to write* until they are filled. Fill it in week
 by week and the pages get typed up from it. See `writing/README.md`.
 
 Until you add them, dropping a hypothesis still works: the student is asked to predict,
 and the proof steps that used that hypothesis turn red. The conclusion stays marked
 "unknown" rather than "false", because the site will not claim a theorem breaks before it
 can show why.
+
+### The 30 droppable hypotheses
+
+The selection's 31 theorems have 50 hypotheses between them, but 20 of those drops
+repeat one made on another page — six theorems have a `continuous` to take away, three a
+`closed`, three a `bounded`. Those 20 carry `fixed: true`: they stay in the frontmatter
+with their `meaning` and their proof-step tags, but the statement prints them as ordinary
+words rather than a switch, so no reader clicks into a dead end. The remaining **30** are
+the ones to write.
+
+To bring one back, delete its `fixed: true`; to retire another, add it. The contents
+page, the colours and the counts all follow from the flag.
 
 Change `status: draft` to `status: ready` when a page is finished.
 
@@ -108,6 +120,10 @@ hypotheses:
     label: …
     stillHolds: |        # use INSTEAD of counterexample if the theorem survives
       Why the conclusion is still true without it.
+
+  - id: another-hypothesis
+    label: …
+    fixed: true          # not one of the 30: stays plain text, with no switch
 
 example:                 # the figure shown when every hypothesis holds
   scene: { … }

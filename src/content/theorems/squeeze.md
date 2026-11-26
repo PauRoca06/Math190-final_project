@@ -16,6 +16,7 @@ hypotheses:
     label: $a_n \le b_n \le c_n$ for every $n$
     meaning: The middle sequence is trapped between the outer two.
   - id: same-limit
+    fixed: true
     label: $\lim a_n = L = \lim c_n$
     meaning: Both outer sequences converge, and to the same number.
 

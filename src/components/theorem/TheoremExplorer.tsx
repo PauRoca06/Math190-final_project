@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import type { Theorem } from '../../content/schema';
-import { conclusionState, hypothesisColor, stepsUsing, theoremHeading } from './model';
+import { colorOf, conclusionState, droppable, stepsUsing, theoremHeading } from './model';
 import { ProofSteps } from './ProofSteps';
 import { Stage } from './Stage';
 import { Statement } from './Statement';
@@ -28,14 +28,14 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const hasHypotheses = theorem.hypotheses.length > 0;
-  const droppedIndex = theorem.hypotheses.findIndex((h) => h.id === dropped);
-  const droppedHyp = droppedIndex >= 0 ? theorem.hypotheses[droppedIndex] : null;
+  const toDrop = droppable(theorem.hypotheses);
+  const hasHypotheses = toDrop.length > 0;
+  const droppedHyp = theorem.hypotheses.find((h) => h.id === dropped) ?? null;
   const isRevealed = dropped ? Boolean(revealed[dropped]) : false;
 
   // --accent is the dropped hypothesis's colour (neutral when none); figures and notes pick it up.
   const style = {
-    '--accent': droppedHyp ? hypothesisColor(droppedIndex) : 'var(--ink-2)',
+    '--accent': droppedHyp ? colorOf(theorem.hypotheses, droppedHyp.id) : 'var(--ink-2)',
     '--curve': droppedHyp && isRevealed ? 'var(--accent)' : 'var(--ink)',
   } as CSSProperties;
 
@@ -55,10 +55,14 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
           />
           <p className="explorer__hint">
             {!hasHypotheses
-              ? 'This result has no hypotheses to drop: it holds with no conditions attached.'
+              ? theorem.hypotheses.length === 0
+                ? 'This result has no hypotheses to drop: it holds with no conditions attached.'
+                : 'Nothing to drop here: each of these conditions is explored on a theorem of its own.'
               : droppedHyp
                 ? 'One hypothesis is off. Click it again, or press Esc, to put it back.'
-                : 'Each coloured phrase is a hypothesis. Click one to take it away.'}
+                : toDrop.length === 1
+                  ? 'The coloured phrase is a hypothesis. Click it to take it away.'
+                  : 'Each coloured phrase is a hypothesis. Click one to take it away.'}
           </p>
         </div>
       )}

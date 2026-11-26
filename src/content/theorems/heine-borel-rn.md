@@ -14,14 +14,17 @@ conclusion: $X$ is compact
 
 hypotheses:
   - id: euclidean
+    fixed: true
     label: $\mathbb{R}^n$
     meaning: >-
       The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where
       Bolzano–Weierstrass can be applied one coordinate at a time.
   - id: closed
+    fixed: true
     label: closed
     meaning: $X$ contains the limit of every convergent sequence built from its own points.
   - id: bounded
+    fixed: true
     label: bounded
     meaning: $X$ sits inside some ball $B_R(0)$.
 
