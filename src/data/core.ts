@@ -87,6 +87,17 @@ export const MAP_ONLY: { id: string; why: string }[] = [
   { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
   { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ (starred in lecture).' },
   { id: 'riemann-condition', why: 'The working test for integrability: squeeze the upper and lower sums together.' },
+  { id: 'subsequence-limit', why: 'Required by five other proofs — the most-used result not yet on the map.' },
+  { id: 'geometric-series', why: 'The one series in the course with a sum you can write down; every comparison ends here.' },
+  { id: 'eulers-number', why: 'Marked examinable in lecture, and the standard use of monotone convergence.' },
+  { id: 'continuity-epsilon-delta', why: 'The definition of continuity a student must be able to write down.' },
+  { id: 'root-test', why: 'Stronger than the ratio test, since the limsup always exists; the radius of convergence rests on it.' },
+  { id: 'open-closed-duality', why: 'The open-to-closed dictionary the whole metric-space unit runs on.' },
+  { id: 'open-operations', why: 'The partner of the closed-set operations: arbitrary unions, finite intersections.' },
+  { id: 'metric-sequential-continuity', why: 'The sequential criterion for continuity, now in a metric space.' },
+  { id: 'relative-open-closed', why: 'Open and closed inside a subspace, which is what connectedness is stated with.' },
+  { id: 'compact-closed-bounded', why: 'The easy half of Heine–Borel, and the half that holds in any metric space.' },
+  { id: 'differentiable-continuous', why: 'Differentiable implies continuous; Taylor and the Mean Value Theorem both lean on it.' },
 ];
 
 const CORE_IDS = new Set(CORE.map((c) => c.id));
