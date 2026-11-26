@@ -1,7 +1,7 @@
 # Writing
 
 `counterexamples.tex` is where the writing happens. It is a plain LaTeX file with the
-skeleton of all 31 theorems already laid out — statement printed for reference, one block
+skeleton of all 34 theorems already laid out — statement printed for reference, one block
 per hypothesis to drop — and empty slots to fill in.
 
 ```bash

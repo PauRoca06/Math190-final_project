@@ -54,7 +54,7 @@ Neither `proof.idea` nor the Markdown body below the frontmatter is shown on the
 both are kept as author notes, so the page stays on the counterexamples.
 
 **Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
-with the skeleton of all 31 theorems — statement printed for reference, one block per
+with the skeleton of all 34 theorems — statement printed for reference, one block per
 hypothesis to drop, empty slots that print a red *to write* until they are filled. Fill it in week
 by week and the pages get typed up from it. See `writing/README.md`.
 
@@ -65,12 +65,14 @@ can show why.
 
 ### The 30 droppable hypotheses
 
-The selection's 31 theorems have 50 hypotheses between them, but 20 of those drops
-repeat one made on another page — six theorems have a `continuous` to take away, three a
-`closed`, three a `bounded`. Those 20 carry `fixed: true`: they stay in the frontmatter
-with their `meaning` and their proof-step tags, but the statement prints them as ordinary
-words rather than a switch, so no reader clicks into a dead end. The remaining **30** are
-the ones to write.
+The selection's 34 theorems have 55 hypotheses between them, but 25 of those drops are
+not worth a reader's time. Some repeat one made on another page — six theorems have a
+`continuous` to take away, three a `closed`. Others are vacuous: drop the Term Test's
+only hypothesis and the statement says nothing at all. One (compactness vs sequential
+compactness off a metric space) needs examples far beyond this course. Those 25 carry
+`fixed: true`: they stay in the frontmatter with their `meaning` and their proof-step
+tags, but the statement prints them as ordinary words rather than a switch, so no reader
+clicks into a dead end. The remaining **30** are the ones to write.
 
 To bring one back, delete its `fixed: true`; to retire another, add it. The contents
 page, the colours and the counts all follow from the flag.

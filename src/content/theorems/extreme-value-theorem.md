@@ -21,7 +21,6 @@ hypotheses:
     label: closed
     meaning: The interval $[a,b]$ contains both of its endpoints.
   - id: bounded
-    fixed: true
     label: bounded
     meaning: $a$ and $b$ are real numbers, so the interval has finite length.
 

@@ -15,6 +15,7 @@ conclusion: >-
 
 hypotheses:
   - id: nonzero
+    fixed: true
     label: $L \ne 0$
     meaning: >-
       The limit of the denominator is not zero. (Then $a_n \ne 0$ from some point on, as

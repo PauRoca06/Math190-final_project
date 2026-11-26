@@ -16,7 +16,6 @@ hypotheses:
     label: continuous
     meaning: $f$ is continuous at every point of $[a,b]$.
   - id: interval
-    fixed: true
     label: interval
     meaning: >-
       The domain is a whole interval, with no gaps — so, by Thm 45.4, it is connected.

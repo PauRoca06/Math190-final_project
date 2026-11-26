@@ -12,6 +12,7 @@ conclusion: $\lim_{n \to \infty} a_n = 0$
 
 hypotheses:
   - id: converges
+    fixed: true
     label: converges
     meaning: The partial sums $S_n = a_1 + \cdots + a_n$ tend to a real number $L$.
 

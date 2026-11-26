@@ -15,10 +15,10 @@ conclusion: >-
 
 hypotheses:
   - id: all-n
-    fixed: true
     label: $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$
     meaning: The domination holds at every index, not merely from some point onwards.
   - id: absolute
+    fixed: true
     label: converges absolutely
     meaning: $\sum |b_n|$ converges.
 

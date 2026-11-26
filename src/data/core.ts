@@ -35,9 +35,11 @@ export const CORE: { id: string; why: string }[] = [
 
   // Lectures 5–6 · Infinite series
   { id: 'term-test', why: 'The first check on any series, and the most misused one.' },
+  { id: 'nonneg-bounded', why: 'Why non-negative series are the easy case: convergence is just boundedness.' },
   { id: 'comparison-test', why: 'The test the others are built on.' },
   { id: 'ratio-test', why: 'The test used most in practice.' },
   { id: 'alternating-series-test', why: 'Convergence that is not absolute.' },
+  { id: 'radius-of-convergence', why: 'Where a power series converges, and what the boundary decides for itself.' },
 
   // Lectures 7–8 · Limits and continuity on ℝ
   { id: 'function-limit-sequential', why: 'The bridge from sequences to functions.' },
@@ -53,6 +55,7 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces.' },
   { id: 'heine-borel-rn', why: 'In ℝⁿ, compact means closed and bounded; the classic case.' },
   { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
+  { id: 'continuous-inverse-compact', why: 'A continuous bijection off a compact space has a continuous inverse — and off a non-compact one, need not.' },
   { id: 'heine-cantor', why: 'Continuous on a compact set means uniformly continuous.' },
   { id: 'connected-subsets-r', why: 'The connected subsets of ℝ are the intervals; the root of the IVT.' },
   { id: 'intermediate-value-theorem', why: 'Continuous functions on intervals skip no values; the payoff of connectedness.' },
