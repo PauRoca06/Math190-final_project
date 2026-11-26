@@ -14,7 +14,6 @@ conclusion: $\sum a_n$ converges absolutely
 
 hypotheses:
   - id: exists
-    fixed: true
     label: $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists
     meaning: The ratios of consecutive terms actually converge, rather than oscillating forever.
   - id: less-than-one

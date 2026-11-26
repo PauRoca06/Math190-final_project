@@ -17,6 +17,7 @@ hypotheses:
     label: continuous
     meaning: $f$ is continuous at every point of $M_1$.
   - id: compact
+    fixed: true
     label: compact
     meaning: Every open cover of $M_1$ has a finite subcover.
 

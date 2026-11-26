@@ -17,6 +17,7 @@ hypotheses:
     label: real
     meaning: The terms lie in $\mathbb{R}$, so Bolzano–Weierstrass applies.
   - id: cauchy
+    fixed: true
     label: Cauchy
     meaning: >-
       For every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that

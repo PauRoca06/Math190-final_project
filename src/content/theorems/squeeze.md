@@ -13,6 +13,7 @@ conclusion: $\lim_{n \to \infty} b_n = L$
 
 hypotheses:
   - id: between
+    fixed: true
     label: $a_n \le b_n \le c_n$ for every $n$
     meaning: The middle sequence is trapped between the outer two.
   - id: same-limit

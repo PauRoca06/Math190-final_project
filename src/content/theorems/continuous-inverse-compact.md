@@ -14,9 +14,11 @@ conclusion: >-
 
 hypotheses:
   - id: continuous
+    fixed: true
     label: continuous
     meaning: $f$ is continuous at every point of $M_1$.
   - id: bijective
+    fixed: true
     label: bijective
     meaning: >-
       $f$ is injective and surjective, so the inverse $f^{-1}$ exists as a function in the

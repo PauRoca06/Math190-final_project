@@ -17,6 +17,7 @@ hypotheses:
       $a_n \ge a_{n+1}$ for every $n$. Together with $a_n \to 0$ this forces every $a_n$ to
       be non-negative.
   - id: to-zero
+    fixed: true
     label: $\lim_{n \to \infty} a_n = 0$
     meaning: The terms shrink all the way down to zero.
 

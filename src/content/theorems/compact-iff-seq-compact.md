@@ -15,6 +15,7 @@ conclusion: >-
 
 hypotheses:
   - id: metric
+    fixed: true
     label: metric
     meaning: >-
       The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work

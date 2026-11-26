@@ -14,7 +14,6 @@ conclusion: $X$ is compact
 
 hypotheses:
   - id: euclidean
-    fixed: true
     label: $\mathbb{R}^n$
     meaning: >-
       The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where
