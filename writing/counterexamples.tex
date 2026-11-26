@@ -92,10 +92,10 @@
 
 % ---- the parts you write -------------------------------------------
 
-% \drop{label}{meaning}
-\newcommand{\drop}[2]{%
+% \drop{label}
+\newcommand{\drop}[1]{%
   \par\addvspace{1.2em}\penalty-100
-  \noindent\textcolor{sqnred}{$\times$}\ {\bfseries Drop #1.}\ {\small\textcolor{sqngrey}{#2}}\par}
+  \noindent\textcolor{sqnred}{$\times$}\ {\bfseries Drop #1.}\par}
 
 \newcommand{\counterexample}[1]{\sqnfield{The counterexample}{sqnink}{#1}}
 \newcommand{\others}[1]{\sqnfield{Why the other hypotheses still hold}{sqnink}{#1}}
@@ -149,7 +149,7 @@ the source file.}
 \result{Archimedean Property}{Lecture 2, Corollary to Thm 6.11}{archimedean}
 \statement{For every real number $\varepsilon$ that is \hyp{positive}, \concl{there is $n \in \mathbb{N}$ with $\tfrac1n < \varepsilon$}.}
 
-\drop{positive}{$\varepsilon > 0$.}
+\drop{positive}
 \counterexample{%
   Take $\varepsilon = 0$. Since $\tfrac1n > 0$ for all $n \in \mathbb{N}$, and
   $\varepsilon = 0$, we have $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$
@@ -162,7 +162,7 @@ the source file.}
 \result{$\mathbb{Q}$ is Not Complete}{Lecture 2, Remark after Thm 7.8}{q-not-complete}
 \statement{Let $S = \{r \in \mathbb{Q} : r < \sqrt2\}$, which is non-empty and bounded above. Among the numbers of \hyp{$\mathbb{Q}$}, \concl{none is a least upper bound for $S$}.}
 
-\drop{$\mathbb{Q}$}{The candidate least upper bounds are required to be rational.}
+\drop{$\mathbb{Q}$}
 \counterexample{%
   Suppose any real number may be a candidate. Then we can take $\sqrt2$, which is the
   least upper bound, so the conclusion is false. It is an upper bound, since every element
@@ -183,7 +183,7 @@ the source file.}
 \result{Algebra of Limits}{Lecture 3, Thm 12.2--12.9}{algebra-of-limits}
 \statement{Let $\lim a_n = L$ and $\lim b_n = M$. Then (i) $\lim (a_n + b_n) = L + M$; (ii) $\lim c\,a_n = cL$ for every $c \in \mathbb{R}$; (iii) $\lim a_n b_n = LM$. If moreover \hyp{$L \ne 0$}, then \concl{(iv) $\lim \tfrac{1}{a_n} = \tfrac1L$, and so, by (iii), (v) $\lim \tfrac{b_n}{a_n} = \tfrac{M}{L}$}.}
 
-\drop{$L \ne 0$}{The limit of the denominator is not zero. (Then $a_n \ne 0$ from some point on, as step 5 shows, so $\tfrac1{a_n}$ makes sense eventually.)}
+\drop{$L \ne 0$}
 \counterexample{%
 }
 \sketch{}
@@ -193,7 +193,7 @@ the source file.}
 \result{Squeeze Theorem}{Lecture 2, Thm 14.3}{squeeze}
 \statement{Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with \hyp{$a_n \le b_n \le c_n$ for every $n$}, and suppose \hyp{$\lim a_n = L = \lim c_n$}. Then \concl{$\lim_{n \to \infty} b_n = L$}.}
 
-\drop{$a_n \le b_n \le c_n$ for every $n$}{The middle sequence is trapped between the outer two.}
+\drop{$a_n \le b_n \le c_n$ for every $n$}
 \counterexample{%
 }
 \sketch{}
@@ -201,12 +201,12 @@ the source file.}
 \result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
 \statement{A \hyp{monotone} sequence $\{a_n\}$ of real numbers is convergent if and only if it is \hyp{bounded}. If $\{a_n\}$ is increasing and bounded, then \concl{$\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$}.}
 
-\drop{monotone}{Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every $n$ (decreasing). The sequence never changes direction.}
+\drop{monotone}
 \counterexample{%
 }
 \sketch{}
 
-\drop{bounded}{There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$, so the whole sequence fits inside one finite range.}
+\drop{bounded}
 \counterexample{%
 }
 \sketch{}
@@ -216,12 +216,12 @@ the source file.}
 \result{Bolzano--Weierstrass Theorem}{Lecture 4, Thm 18.1}{bolzano-weierstrass}
 \statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of \hyp{real} numbers. Then \concl{$\{a_n\}$ has a convergent subsequence --- there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges}.}
 
-\drop{bounded}{There is a number $M$ with $|a_n| \le M$ for every $n$.}
+\drop{bounded}
 \counterexample{%
 }
 \sketch{}
 
-\drop{real}{The terms lie in $\mathbb{R}$, so the Completeness Axiom --- and with it the Monotone Convergence Theorem --- is available.}
+\drop{real}
 \counterexample{%
 }
 \sketch{}
@@ -231,7 +231,7 @@ the source file.}
 \result{Cauchy Criterion}{Lecture 4, Thm 19.1 and Thm 19.3}{cauchy-criterion}
 \statement{A sequence $\{a_n\}$ of \hyp{real} numbers is convergent if and only if it is \hyp{Cauchy}. In particular, if $\{a_n\}$ is Cauchy then \concl{there is a real number $L$ with $\lim_{n \to \infty} a_n = L$}.}
 
-\drop{Cauchy}{For every $\varepsilon > 0$ there is $N \in \mathbb{N}$ such that $|a_n - a_m| < \varepsilon$ for all $n, m \ge N$. Notice that no limit is named.}
+\drop{Cauchy}
 \counterexample{%
 }
 \sketch{}
@@ -246,7 +246,7 @@ the source file.}
 \result{Term Test}{Lecture 5, Thm 22.3}{term-test}
 \statement{If $\sum_{n=1}^\infty a_n$ \hyp{converges} to $L$, then \concl{$\lim_{n \to \infty} a_n = 0$}.}
 
-\drop{converges}{The partial sums $S_n = a_1 + \cdots + a_n$ tend to a real number $L$.}
+\drop{converges}
 \counterexample{%
 }
 \sketch{}
@@ -256,7 +256,7 @@ the source file.}
 \result{Comparison Test}{Lecture 6, Thm 26.3}{comparison-test}
 \statement{Let $\sum a_n$ and $\sum b_n$ be infinite series with \hyp{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}. If $\sum b_n$ \hyp{converges absolutely}, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}. Read the other way: if $\sum a_n$ does not converge absolutely, then neither does $\sum b_n$.}
 
-\drop{converges absolutely}{$\sum |b_n|$ converges.}
+\drop{converges absolutely}
 \counterexample{%
 }
 \sketch{}
@@ -266,7 +266,7 @@ the source file.}
 \result{Ratio Test}{Lecture 6, Thm 26.6}{ratio-test}
 \statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit \hyp{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}. If \hyp{$L < 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead $L > 1$, the series diverges.}
 
-\drop{$L < 1$}{The limiting ratio is strictly below $1$.}
+\drop{$L < 1$}
 \counterexample{%
 }
 \sketch{}
@@ -276,12 +276,12 @@ the source file.}
 \result{Alternating Series Test}{Lecture 5, Thm 25.1}{alternating-series-test}
 \statement{Let $\{a_n\}$ be a \hyp{decreasing} sequence with \hyp{$\lim_{n \to \infty} a_n = 0$}. Then \concl{$\sum_{n=1}^\infty (-1)^n a_n$ converges}.}
 
-\drop{decreasing}{$a_n \ge a_{n+1}$ for every $n$. Together with $a_n \to 0$ this forces every $a_n$ to be non-negative.}
+\drop{decreasing}
 \counterexample{%
 }
 \sketch{}
 
-\drop{$\lim_{n \to \infty} a_n = 0$}{The terms shrink all the way down to zero.}
+\drop{$\lim_{n \to \infty} a_n = 0$}
 \counterexample{%
 }
 \sketch{}
@@ -296,7 +296,7 @@ the source file.}
 \result{Sequential Criterion for Limits}{Lecture 7, Thm 31.2}{function-limit-sequential}
 \statement{Let $f : X \to \mathbb{R}$ with $X \subset \mathbb{R}$, and let $a$ be an accumulation point of $X$. Then $\lim_{x \to a} f(x) = L$ if and only if \concl{$\lim_{n \to \infty} f(a_n) = L$} for every sequence $\{a_n\} \subset X$ with $a_n \to a$ and \hyp{$a_n \ne a$ for every $n$}.}
 
-\drop{$a_n \ne a$ for every $n$}{The sequences being tested never land on the point $a$ itself --- matching the $0 < |x - a|$ in the definition of a limit.}
+\drop{$a_n \ne a$ for every $n$}
 \counterexample{%
 }
 \sketch{}
@@ -306,7 +306,7 @@ the source file.}
 \result{Heine--Borel Theorem}{Lecture 8, Thm 34.2}{heine-borel-interval}
 \statement{Let $\mathcal{I}$ be a collection of \hyp{open} intervals covering the \hyp{closed}, \hyp{bounded} interval $[a,b]$, so that $[a,b] \subset \bigcup_{I \in \mathcal{I}} I$. Then \concl{there are finitely many $I_1, \dots, I_n \in \mathcal{I}$ with $[a,b] \subset \bigcup_{i=1}^{n} I_i$}.}
 
-\drop{open}{Every member of $\mathcal{I}$ is an open interval $(s,t)$, so a point inside one always has room to spare on both sides.}
+\drop{open}
 \counterexample{%
 }
 \sketch{}
@@ -314,12 +314,12 @@ the source file.}
 \result{Extreme Value Theorem}{Lecture 8, Thm 34.4}{extreme-value-theorem}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{closed}, \hyp{bounded} interval $[a,b]$. Then \concl{there exist $c, d \in [a,b]$ with $f(c) \le f(x) \le f(d)$ for every $x \in [a,b]$ --- that is, $f$ attains a minimum at $c$ and a maximum at $d$}.}
 
-\drop{continuous}{$f$ is continuous at every point $c$ of $[a,b]$.}
+\drop{continuous}
 \counterexample{%
 }
 \sketch{}
 
-\drop{closed}{The interval $[a,b]$ contains both of its endpoints.}
+\drop{closed}
 \counterexample{%
 }
 \sketch{}
@@ -327,7 +327,7 @@ the source file.}
 \result{Cauchy--Schwarz Inequality}{Lecture 9, Thm 71.4}{cauchy-schwarz}
 \statement{Let $V$ be a real vector space with an inner product $\langle \cdot, \cdot \rangle$ --- symmetric, bilinear and \hyp{positive definite} --- and write $\|v\| = \langle v, v \rangle^{1/2}$. Then \concl{$\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when one of $v, w$ is a non-negative multiple of the other}.}
 
-\drop{positive definite}{(P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.}
+\drop{positive definite}
 \counterexample{%
 }
 \sketch{}
@@ -337,7 +337,7 @@ the source file.}
 \result{Operations on Closed Sets}{Lecture 10, Thm 38.4, Cor 38.7, Thm 38.8}{closed-operations}
 \statement{In a metric space $M$, the sets $M$, $\varnothing$ and every one-point set $\{x\}$ are closed, and the intersection of any collection of closed sets is closed. If $X_1, \dots, X_N$ is a \hyp{finite} collection of closed sets, then \concl{$X_1 \cup \cdots \cup X_N$ is closed}; in particular every finite set is closed.}
 
-\drop{finite}{There are only finitely many sets in the union.}
+\drop{finite}
 \counterexample{%
 }
 \sketch{}
@@ -359,7 +359,7 @@ the source file.}
 \result{Compact if and only if Sequentially Compact}{Lecture 12, Thm 43.5}{compact-iff-seq-compact}
 \statement{For a \hyp{metric} space $(M,d)$, \concl{$M$ is compact --- every open cover has a finite subcover --- if and only if $M$ is sequentially compact, meaning every sequence in $M$ has a subsequence converging to a point of $M$}.}
 
-\drop{metric}{The space carries a distance function $d$, so we have balls $B_\varepsilon(x)$ to work with and sequences detect everything about closure.}
+\drop{metric}
 \counterexample{%
 }
 \sketch{}
@@ -375,7 +375,7 @@ the source file.}
 \result{Continuous Image of a Compact Space}{Lecture 13, Thm 44.1}{continuous-image-compact}
 \statement{Let $(M_1, d_1)$ and $(M_2, d_2)$ be metric spaces, let $f : M_1 \to M_2$ be \hyp{continuous}, and let $M_1$ be \hyp{compact}. Then \concl{$f(M_1)$ is a compact subset of $M_2$}.}
 
-\drop{compact}{Every open cover of $M_1$ has a finite subcover.}
+\drop{compact}
 \counterexample{%
 }
 \sketch{}
@@ -385,7 +385,7 @@ the source file.}
 \result{Heine--Cantor Theorem}{Lecture 13, Thm 44.5}{heine-cantor}
 \statement{Let $f : M_1 \to M_2$ be \hyp{continuous} between metric spaces, with $M_1$ \hyp{compact}. Then \concl{$f$ is uniformly continuous --- for every $\varepsilon > 0$ there is a single $\delta > 0$ with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all $x, y \in M_1$}.}
 
-\drop{compact}{Every open cover of $M_1$ has a finite subcover.}
+\drop{compact}
 \counterexample{%
 }
 \sketch{}
@@ -395,7 +395,7 @@ the source file.}
 \result{Connected Subsets of $\mathbb{R}$}{Lecture 13, Thm 45.4}{connected-subsets-r}
 \statement{A non-empty set $X \subset$ \hyp{$\mathbb{R}$} is connected if and only if \concl{$X$ is a single point or an interval}. In particular $\mathbb{R}$ itself is connected.}
 
-\drop{$\mathbb{R}$}{$X$ carries the relative metric from $\mathbb{R}$, where completeness makes suprema and infima available.}
+\drop{$\mathbb{R}$}
 \counterexample{%
 }
 \sketch{}
@@ -405,7 +405,7 @@ the source file.}
 \result{Intermediate Value Theorem}{Lecture 14, Thm 45.6}{intermediate-value-theorem}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{interval} $[a,b]$, with $f(a) < f(b)$. Then for every $y$ with $f(a) < y < f(b)$, \concl{there is $x \in [a,b]$ with $f(x) = y$}.}
 
-\drop{continuous}{$f$ is continuous at every point of $[a,b]$.}
+\drop{continuous}
 \counterexample{%
 }
 \sketch{}
@@ -425,7 +425,7 @@ the source file.}
 \result{Chain Rule}{Lecture 15, Thm 48.6}{chain-rule}
 \statement{Let $f : (a,b) \to \mathbb{R}$ and $g : (c,d) \to \mathbb{R}$ with $f(x) \in (c,d)$. If $f$ is \hyp{differentiable at $x$} and $g$ is \hyp{differentiable at $f(x)$}, then \concl{$g \circ f$ is differentiable at $x$ and $(g \circ f)'(x) = g'(f(x))\,f'(x)$}.}
 
-\drop{differentiable at $f(x)$}{$g$ has a derivative at the point $f(x)$ --- not merely somewhere near it.}
+\drop{differentiable at $f(x)$}
 \counterexample{%
 }
 \sketch{}
@@ -435,7 +435,7 @@ the source file.}
 \result{Interior Extremum Theorem}{Lecture 15, Thm 49.3}{interior-extremum}
 \statement{Let $f : [a,b] \to \mathbb{R}$ have a \hyp{local maximum or minimum} at a point $c$ in the \hyp{open interval $(a,b)$}, and suppose $f$ is \hyp{differentiable} at $c$. Then \concl{$f'(c) = 0$}.}
 
-\drop{open interval $(a,b)$}{$c$ is not an endpoint, so $f$ is defined on both sides of $c$.}
+\drop{open interval $(a,b)$}
 \counterexample{%
 }
 \sketch{}
@@ -443,7 +443,7 @@ the source file.}
 \result{Rolle's Theorem}{Lecture 15, Thm 49.7}{rolle}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and \hyp{differentiable} on $(a,b)$, with \hyp{$f(a) = f(b)$}. Then \concl{there is $c \in (a,b)$ with $f'(c) = 0$}.}
 
-\drop{$f(a) = f(b)$}{The function takes the same value at both endpoints.}
+\drop{$f(a) = f(b)$}
 \counterexample{%
 }
 \sketch{}
@@ -453,7 +453,7 @@ the source file.}
 \result{Mean Value Theorem}{Lecture 16, Thm 49.6}{mean-value-theorem}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and \hyp{differentiable} on $(a,b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = \dfrac{f(b) - f(a)}{b - a}$}.}
 
-\drop{differentiable}{$f$ has a derivative at every point strictly between $a$ and $b$.}
+\drop{differentiable}
 \counterexample{%
 }
 \sketch{}
@@ -463,7 +463,7 @@ the source file.}
 \result{Taylor's Theorem}{Lecture 17, Thm 50.3}{taylor}
 \statement{Let $f : (a,b) \to \mathbb{R}$ be \hyp{$k+1$ times differentiable} on $(a,b)$, \hyp{with $f^{(k+1)}$ continuous}, let $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its $k$-th Taylor polynomial at $c$. Then \concl{for every $d \in (a,b)$ there is $\xi$ between $c$ and $d$ with $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$}.}
 
-\drop{with $f^{(k+1)}$ continuous}{The last derivative is itself continuous. With the first hypothesis this says $f$ is of class $C^{k+1}$, as the lecture states it. (Look at which proof steps use it.)}
+\drop{with $f^{(k+1)}$ continuous}
 \counterexample{%
 }
 \sketch{}
