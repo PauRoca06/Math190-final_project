@@ -1,20 +1,30 @@
 /**
  * THE SELECTION: the theorems the site is built around.
  *
- * Only these get a theorem page, a line in the contents and a card on the map.
+ * Two lists, because a theorem can earn a place on the map without earning a
+ * page:
+ *
+ *   CORE      a theorem page, a line in the contents, and a card on the map.
+ *             Every one of these has at least one hypothesis worth dropping —
+ *             that is the promise the contents makes, and it must hold for
+ *             every line in it.
+ *   MAP_ONLY  a card on the map and nothing else. These are results the course
+ *             needs — later proofs cite them, and without them the map has
+ *             holes — but whose hypotheses are not among the thirty being
+ *             written up, so a page would promise an exercise it cannot give.
+ *
  * Every axiom and definition stays on the map regardless, since they need no
- * counterexamples, and they are the skeleton the selected results hang on.
+ * counterexamples, and they are the skeleton the results hang on. The other
+ * theorem files in src/content/theorems/ are kept, untouched: add an id to
+ * either list and that theorem comes back, with its arrows.
  *
- * The other theorem files in src/content/theorems/ are kept, untouched: add an
- * id here and that theorem comes back everywhere, with its arrows.
- *
- * How the list was chosen, lecture by lecture:
+ * How CORE was chosen, lecture by lecture:
  *   1. A result is in if later lectures lean on it, or if it is a named
  *      theorem a student must be able to state and use.
- *   2. Prefer results whose hypotheses fail in instructive ways: dropping one
- *      should teach something (that is what the site is for).
- *   3. Every lecture keeps at least one result, so the site is a complete review.
- *   4. When a result is only a step towards another (Boundedness Theorem for
+ *   2. It must have a hypothesis whose drop teaches something. A drop that
+ *      merely removes the theorem ("don't divide by zero") is not worth a
+ *      reader's time, and a result with only those belongs in MAP_ONLY.
+ *   3. When a result is only a step towards another (Boundedness Theorem for
  *      the EVT, Local Boundedness for the Boundedness Theorem), the bigger
  *      result is chosen, and the step appears inside its proof.
  *
@@ -22,19 +32,14 @@
  */
 export const CORE: { id: string; why: string }[] = [
   // Lectures 1–2 · Sets and the real numbers
-  { id: 'triangle-inequality', why: 'The tool in every ε-argument of the course.' },
   { id: 'archimedean', why: 'Why 1/n → 0; the first consequence of completeness.' },
   { id: 'q-not-complete', why: 'Why the Completeness Axiom is the sine qua non of analysis.' },
 
   // Lectures 2–5 · Sequences
-  { id: 'algebra-of-limits', why: 'Limits of sums, products and quotients: every limit computation uses it.' },
-  { id: 'squeeze', why: 'The standard way to compute a limit you cannot compute directly.' },
   { id: 'monotone-convergence', why: 'Completeness turned into a convergence test; behind e, aⁿ → 0 and series.' },
   { id: 'bolzano-weierstrass', why: 'Bounded sequences have convergent subsequences; the seed of compactness.' },
-  { id: 'cauchy-criterion', why: 'Convergence without knowing the limit: what completeness means for sequences.' },
 
   // Lectures 5–6 · Infinite series
-  { id: 'term-test', why: 'The first check on any series, and the most misused one.' },
   { id: 'nonneg-bounded', why: 'Why non-negative series are the easy case: convergence is just boundedness.' },
   { id: 'comparison-test', why: 'The test the others are built on.' },
   { id: 'ratio-test', why: 'The test used most in practice.' },
@@ -49,17 +54,13 @@ export const CORE: { id: string; why: string }[] = [
   // Lectures 8–12 · Metric spaces
   { id: 'cauchy-schwarz', why: 'Makes ℝⁿ a metric space; the key inequality of Lecture 9.' },
   { id: 'closed-operations', why: 'Infinite unions of closed sets need not be closed.' },
-  { id: 'topological-continuity', why: 'Continuity in terms of open sets alone.' },
 
   // Lectures 12–14 · Compactness, connectedness and completeness
-  { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces.' },
   { id: 'heine-borel-rn', why: 'In ℝⁿ, compact means closed and bounded; the classic case.' },
-  { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
   { id: 'continuous-inverse-compact', why: 'A continuous bijection off a compact space has a continuous inverse — and off a non-compact one, need not.' },
   { id: 'heine-cantor', why: 'Continuous on a compact set means uniformly continuous.' },
   { id: 'connected-subsets-r', why: 'The connected subsets of ℝ are the intervals; the root of the IVT.' },
   { id: 'intermediate-value-theorem', why: 'Continuous functions on intervals skip no values; the payoff of connectedness.' },
-  { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ (starred in lecture).' },
 
   // Lectures 15–17 · Differential calculus on ℝ
   { id: 'chain-rule', why: 'The rule every derivative computation uses, with a subtle second case.' },
@@ -69,10 +70,30 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'taylor', why: 'Polynomial approximation with an explicit error term; the MVT is the case k = 0 (starred in lecture).' },
 
   // Lecture 17 · The Riemann integral
+];
+
+/**
+ * On the map, but with no page: the course needs them, their hypotheses do not
+ * repay dropping. Listed in course order, with the reason each is on the map.
+ */
+export const MAP_ONLY: { id: string; why: string }[] = [
+  { id: 'triangle-inequality', why: 'The tool in every ε-argument of the course.' },
+  { id: 'algebra-of-limits', why: 'Limits of sums, products and quotients: every limit computation uses it.' },
+  { id: 'squeeze', why: 'The standard way to compute a limit you cannot compute directly.' },
+  { id: 'cauchy-criterion', why: 'Convergence without knowing the limit: what completeness means for sequences.' },
+  { id: 'term-test', why: 'The first check on any series, and the most misused one.' },
+  { id: 'topological-continuity', why: 'Continuity in terms of open sets alone.' },
+  { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces.' },
+  { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
+  { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ (starred in lecture).' },
   { id: 'riemann-condition', why: 'The working test for integrability: squeeze the upper and lower sums together.' },
 ];
 
 const CORE_IDS = new Set(CORE.map((c) => c.id));
+const MAP_IDS = new Set([...CORE, ...MAP_ONLY].map((c) => c.id));
 
-/** Is this theorem part of the selection? */
+/** Does this theorem get a page and a line in the contents? */
 export const isCore = (id: string) => CORE_IDS.has(id);
+
+/** Does this theorem get a card on the Map of Analysis? */
+export const isOnMap = (id: string) => MAP_IDS.has(id);
