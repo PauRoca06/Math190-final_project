@@ -1,39 +1,16 @@
 ---
 /**
- * About / colophon. Deliberately a scaffold: each section is a prompt for Pau to
- * write, drawn from what the Math 190 final project asks for. The only thing filled
- * in is the source list, which is a matter of fact rather than judgement.
+ * About / colophon.
  *
- * To fill one in, replace the <p class="todo"> with your own prose.
+ * Sections 1–6 are Pau's own words, typed up from writing/about.docx with
+ * nothing changed but spelling and grammar. The remaining sections are still
+ * prompts, matching what the Math 190 final project asks for; to fill one in,
+ * move it out of `todos` and write it as prose like the ones above.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
 const todos = [
-  {
-    id: 'purpose',
-    title: 'Purpose and aim',
-    prompt:
-      'What this site is for, and what a reader should come away with. The rubric asks for the aim stated plainly.',
-  },
-  {
-    id: 'audience',
-    title: 'Who it is for',
-    prompt:
-      'The intended audience, named precisely, and what it assumes they already know. The rubric marks whether every choice answers to that audience.',
-  },
-  {
-    id: 'how-to-use',
-    title: 'How to use this site',
-    prompt:
-      'How to read a theorem page — drop a hypothesis, predict, then look — and how the Map of Analysis relates to the theorem pages.',
-  },
-  {
-    id: 'choices',
-    title: 'Choices about content, structure and medium',
-    prompt:
-      'Why an interactive website rather than a video or an article; why counterexamples as the organising idea; what was left out, and why. Give the reason behind each choice, not just the choice.',
-  },
   {
     id: 'feedback',
     title: 'How feedback shaped it',
@@ -66,11 +43,136 @@ const todos = [
     <p class="about__lede">
       {SITE.name} is a {SITE.course} by {SITE.author}.
     </p>
-    <p class="todo-box about__banner">
-      <strong>This page is a scaffold.</strong> Each section below is a prompt, matching what the final
-      project asks for. Together they are also the raw material for the one-page statement that is
-      submitted alongside the site.
-    </p>
+
+    <section class="about__section">
+      <h2 id="audience">Who it is for</h2>
+      <p>
+        The intended audience of the project is students of real analysis. In particular, students
+        in the Stanford class Math 171, since it follows the lectures and book closely. However, the
+        results are general and thus can be followed by any real analysis student. This resource is
+        designed to be a companion throughout the entire course, as it starts from zero and covers
+        content from all stages of the course. As a consequence, I expect students to be familiar
+        with proofs but do not assume any prior real analysis knowledge. However, this website is
+        not exhaustive and does not cover every important result in Math 171, and thus should be
+        treated as an auxiliary resource.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="aim">Aim</h2>
+      <p>
+        The goal of the project is to help students develop an understanding of the main results of
+        Math 171's real analysis through active learning: in particular, instead of simply reviewing
+        theorems students will have the opportunity to engage actively with them by considering the
+        role of each hypothesis as they come up with counterexamples for the theorems when each
+        hypothesis is dropped. After using this tool appropriately, a student should improve in their
+        ability to recognize the importance of each hypothesis in a theorem, whether they have seen
+        it before or not, and improve their ability to find counterexamples.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="how-to-use">How to use this site</h2>
+      <p>
+        The site has two primary features, a searchable theorem map and a course schedule with
+        theorems from each unit.
+      </p>
+      <p>
+        The course page is designed to be very simple for Math 171 students to follow the material in
+        the order of the course and give a reference for people who are self-studying of how to
+        approach learning the content. One can simply click on the theorem they want to work on and
+        be directed to the theorem page.
+      </p>
+      <p>
+        The theorem page is designed to be used as follows: first, the student reads the theorem
+        statement, which has each assumption colored and the conclusion colored as well. Then they
+        can click on the assumption they want to drop and are prompted to think of a counterexample
+        that invalidates the theorem conclusion having dropped only that assumption. As a starting
+        point, one can look at the theorem proof, which is broken down into steps which show which
+        assumptions are being used in that step. Once the student has a counterexample in mind, they
+        can reveal the counterexample I came up with and check if theirs is correct, and if not, why
+        it does not work.
+      </p>
+      <p>
+        The second main feature is the searchable theorem map. The map includes both definitions and
+        some of the most important theorems of the course, which are linked by arrows. Each arrow
+        represents a connection between the definition/theorem: an arrow from X to Y indicates that
+        the proof of Y relies on the result of X. This serves the purpose of helping students see the
+        connections between the different results of the course and, in case they are stuck, to allow
+        them to see what prerequisite knowledge they might be missing. The map is searchable to make
+        it easy to find particular results.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="choices-content">Choices about content</h2>
+      <p>
+        <strong>Why counterexamples?</strong> I think that most students focus their studying on
+        understanding the proofs of theorems as stated in class but do not engage actively with them
+        except when using them to prove other results. And even in that case, they are likely to cite
+        the result without much extra thought. Having to work through counterexamples for each
+        hypothesis forces students to think deeply about the material and practice actively while
+        getting familiar with the most important results in the course.
+      </p>
+      <p>
+        <strong>How were the theorems chosen?</strong> The theorems were selected with the following
+        criteria in mind:
+      </p>
+      <ol>
+        <li>They must be important in relation to the rest of the material covered in the course.</li>
+        <li>
+          They should preferably have hypotheses that are not there for very obvious reasons and force
+          the student to think about why we need them.
+        </li>
+        <li>
+          They ideally offer some new perspective or counterexample idea that is not present in other
+          results already.
+        </li>
+      </ol>
+      <p>
+        The number of theorems chosen (around 35) is the maximum I thought I could handle while
+        keeping a high quality of counterexamples and explanations given the time I could give to the
+        project. The counterexamples are written in a non-formal but complete way, focusing on the
+        intuition behind it, since the goal is for students to understand why they work. Formalization
+        of the counterexamples is not the goal of this project.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="choices-structure">Choices about structure</h2>
+      <p>
+        <strong>General structure.</strong> I divided the course into units by lecture, and built the
+        map, to give two perspectives: firstly, for a Math 171 student studying for the final or
+        someone trying to learn real analysis independently, being able to see the sequence of
+        concepts as they appear in class is very useful. That's why I have the Course section.
+        Secondly, I created the Map section to allow students to visualize the bigger picture of
+        analysis so that the results from the course do not feel disconnected and they can see where
+        they have gaps (i.e. maybe one does not understand the current theorem because they did not
+        follow a previous necessary result).
+      </p>
+      <p>
+        <strong>Structure of theorem pages.</strong> The order goes from the theorem statement with
+        each hypothesis highlighted, to a rectangle that keeps track of the hypothesis dropped and
+        shows the counterexample once clicked on, to the proof. The idea of this structure is to give
+        students the opportunity to first look at the theorem and think by themselves, then look at
+        the proof if they need inspiration and finally look at the counterexample. I want to encourage
+        active learning.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="choices-medium">Choices about medium</h2>
+      <p>
+        The website format was chosen to allow for interaction of the students with the material and
+        ease to update and add new results. The website format has the following advantages: it allows
+        students to interact with the theorems and hypotheses without having access to the
+        counterexamples, which encourages them to think; it allows for the search functionality of the
+        map and the arrows connecting results/definitions to turn on when a student clicks on them,
+        which makes it much easier to focus their attention on a particular result. Finally, in the
+        future I could continue adding results more easily and not have to rethink the format of the
+        website, which would not be as easy with a static format.
+      </p>
+    </section>
 
     {
       todos.map((t) => (
@@ -91,16 +193,18 @@ const todos = [
         prove a result differently from the textbook, the site follows the lectures.
       </p>
       <ul>
-        <li>Math 171 lectures 1–17, given by Filippo Gaia (Stanford University).</li>
+        <li>
+          My own notes from Math 171, lectures 1–17, given by Filippo Gaia at Stanford University in
+          Autumn 2026.
+        </li>
         <li>
           R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em> — the
           course text, whose numbering the lecture notes follow.
         </li>
       </ul>
       <p class="todo-box">
-        <strong>To complete.</strong> Add the term the lectures were given in, whether the notes are
-        your own, and the edition and year of the textbook. Citations are graded, so do not leave
-        either half-named.
+        <strong>To complete.</strong> Add the edition and year of the textbook. Citations are graded,
+        so do not leave it half-named.
       </p>
     </section>
   </article>
@@ -117,9 +221,6 @@ const todos = [
   .about__lede {
     font-size: var(--text-lg);
     color: var(--ink-2);
-  }
-  .about__banner {
-    margin: 1.6rem 0 0;
   }
   .about__section {
     margin-top: 2.4rem;
