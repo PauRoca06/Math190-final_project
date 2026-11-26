@@ -7,10 +7,11 @@
 %
 %  HOW TO USE IT
 %  -------------
-%  All 31 theorems of the selection are below in lecture order, each with
+%  All 24 theorems of the selection are below in lecture order, each with
 %  its statement printed for reference and one \drop block per hypothesis
-%  you are writing up: 30 in all. (A theorem's other hypotheses, the ones
-%  whose drop repeats one made on another page, are not in this file.)
+%  you are writing up: 30 in all. (A theorem's other hypotheses -- the ones
+%  whose drop repeats one made elsewhere, or leaves nothing to conclude --
+%  are not in this file.)
 %  Fill in the braces. An empty slot prints a red "to write", so
 %  compiling the file shows you what is still missing.
 %
@@ -117,7 +118,7 @@
 \begin{center}
   {\LARGE\bfseries Sine Qua Non}\par\smallskip
   {\large The counterexamples}\par\medskip
-  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 34 theorems, 30 counterexamples}}
+  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 24 theorems, 30 counterexamples}}
 \end{center}
 
 \vspace{1em}
@@ -132,16 +133,11 @@ the source file.}
 
 \tableofcontents
 
+
 %% ========================================================================
 
 \unit{I}{Sets and the Real Numbers}{Lectures 1--2}
 
-
-%% ------------------------------------------------------------------------
-\result{Triangle Inequality}{Lecture 1, Thm 4.5}{triangle-inequality}
-\statement{For all $x, y \in \mathbb{R}$, \concl{$|x + y| \le |x| + |y|$}.}
-
-\nohypotheses
 
 %% ------------------------------------------------------------------------
 \result{Archimedean Property}{Lecture 2, Corollary to Thm 6.11}{archimedean}
@@ -176,18 +172,6 @@ the source file.}
 
 
 %% ------------------------------------------------------------------------
-\result{Algebra of Limits}{Lecture 3, Thm 12.2--12.9}{algebra-of-limits}
-\statement{Let $\lim a_n = L$ and $\lim b_n = M$. Then (i) $\lim (a_n + b_n) = L + M$; (ii) $\lim c\,a_n = cL$ for every $c \in \mathbb{R}$; (iii) $\lim a_n b_n = LM$. If moreover $L \ne 0$, then \concl{(iv) $\lim \tfrac{1}{a_n} = \tfrac1L$, and so, by (iii), (v) $\lim \tfrac{b_n}{a_n} = \tfrac{M}{L}$}.}
-
-\nothingtodrop
-
-%% ------------------------------------------------------------------------
-\result{Squeeze Theorem}{Lecture 2, Thm 14.3}{squeeze}
-\statement{Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with $a_n \le b_n \le c_n$ for every $n$, and suppose $\lim a_n = L = \lim c_n$. Then \concl{$\lim_{n \to \infty} b_n = L$}.}
-
-\nothingtodrop
-
-%% ------------------------------------------------------------------------
 \result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
 \statement{A \hyp{monotone} sequence $\{a_n\}$ of real numbers is convergent if and only if it is \hyp{bounded}. If $\{a_n\}$ is increasing and bounded, then \concl{$\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$}.}
 
@@ -215,22 +199,10 @@ the source file.}
 }
 \sketch{}
 
-%% ------------------------------------------------------------------------
-\result{Cauchy Criterion}{Lecture 4, Thm 19.1 and Thm 19.3}{cauchy-criterion}
-\statement{A sequence $\{a_n\}$ of real numbers is convergent if and only if it is Cauchy. In particular, if $\{a_n\}$ is Cauchy then \concl{there is a real number $L$ with $\lim_{n \to \infty} a_n = L$}.}
-
-\nothingtodrop
-
 %% ========================================================================
 
 \unit{III}{Infinite Series}{Lectures 5--6}
 
-
-%% ------------------------------------------------------------------------
-\result{Term Test}{Lecture 5, Thm 22.3}{term-test}
-\statement{If $\sum_{n=1}^\infty a_n$ converges to $L$, then \concl{$\lim_{n \to \infty} a_n = 0$}.}
-
-\nothingtodrop
 
 %% ------------------------------------------------------------------------
 \result{Non-negative Series Converge Exactly When Bounded}{Lecture 5, Thm 24.1}{nonneg-bounded}
@@ -347,22 +319,10 @@ the source file.}
 }
 \sketch{}
 
-%% ------------------------------------------------------------------------
-\result{Topological Characterisation of Continuity}{Lecture 11, Thm 40.5}{topological-continuity}
-\statement{For a map $f : M_1 \to M_2$ between metric spaces, the following are equivalent: (i) $f$ is continuous on $M_1$; (ii) $f^{-1}(C)$ is closed for every closed $C \subset M_2$; and (iii) \concl{$f^{-1}(U)$ is open for every open $U \subset M_2$}.}
-
-\nohypotheses
-
 %% ========================================================================
 
 \unit{VI}{Compactness, Connectedness \& Completeness}{Lectures 12--14}
 
-
-%% ------------------------------------------------------------------------
-\result{Compact if and only if Sequentially Compact}{Lecture 12, Thm 43.5}{compact-iff-seq-compact}
-\statement{For a metric space $(M,d)$, \concl{$M$ is compact — every open cover has a finite subcover — if and only if $M$ is sequentially compact, meaning every sequence in $M$ has a subsequence converging to a point of $M$}.}
-
-\nothingtodrop
 
 %% ------------------------------------------------------------------------
 \result{Heine--Borel in $\mathbb{R}^n$}{Lecture 13, Thm 43.9, with Thm 43.7}{heine-borel-rn}
@@ -372,12 +332,6 @@ the source file.}
 \counterexample{%
 }
 \sketch{}
-
-%% ------------------------------------------------------------------------
-\result{Continuous Image of a Compact Space}{Lecture 13, Thm 44.1}{continuous-image-compact}
-\statement{Let $(M_1, d_1)$ and $(M_2, d_2)$ be metric spaces, let $f : M_1 \to M_2$ be continuous, and let $M_1$ be compact. Then \concl{$f(M_1)$ is a compact subset of $M_2$}.}
-
-\nothingtodrop
 
 %% ------------------------------------------------------------------------
 \result{Continuous Inverse on a Compact Space}{Lecture 13, Thm 44.3}{continuous-inverse-compact}
@@ -419,12 +373,6 @@ the source file.}
 \counterexample{%
 }
 \sketch{}
-
-%% ------------------------------------------------------------------------
-\result{Every Metric Space has a Completion}{Lecture 14, Thm 46.7}{completion}
-\statement{Every metric space $(M_1, d_1)$ has a completion: \concl{a complete metric space $(M_2, d_2)$ and an isometric embedding $f : M_1 \to M_2$, that is $d_2(f(x), f(y)) = d_1(x, y)$ for all $x, y$, which can be chosen so that the closure of $f(M_1)$ is all of $M_2$}.}
-
-\nohypotheses
 
 %% ========================================================================
 
@@ -475,17 +423,6 @@ the source file.}
 \counterexample{%
 }
 \sketch{}
-
-%% ========================================================================
-
-\unit{VIII}{The Riemann Integral}{Lecture 17}
-
-
-%% ------------------------------------------------------------------------
-\result{Riemann's Condition for Integrability}{Lecture 17, Thm 51.8}{riemann-condition}
-\statement{Let $f : [a,b] \to \mathbb{R}$ be bounded. Then $f$ is Riemann integrable on $[a,b]$ if and only if \concl{for every $\varepsilon > 0$ there is a partition $P$ of $[a,b]$ with $U(f,P) - L(f,P) < \varepsilon$}.}
-
-\nohypotheses
 
 
 \end{document}
