@@ -12,8 +12,8 @@ import TocEntry from './TocEntry.astro';
 const groups = await theoremsByUnit();
 const count = groups.reduce((n, g) => n + g.theorems.length, 0);
 
-// A unit can have concepts on the map but no interactive page yet; say so rather
-// than leaving a gap in the numbering.
+// A unit can have concepts on the map and no page here, when none of its results
+// has a hypothesis worth dropping; say so rather than leaving a gap in the numbering.
 const { data: map } = await loadMap();
 const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId).length;
 ---
@@ -22,9 +22,10 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
   <header class="contents__head">
     <h2 class="contents__title">Contents</h2>
     <p class="contents__lede">
-      {count} of the most important results from the course, at least one from every lecture,
-      in the order they were taught and with their numbers in the notes. Each coloured dot is a
-      hypothesis you can take away.
+      {count} results from the course, every one with a hypothesis worth taking away, in the order
+      they were taught and with their numbers in the notes. Each coloured dot is one such
+      hypothesis. The rest of the course is on the <a class="more" href={href('map')}>Map of
+      Analysis</a>.
     </p>
   </header>
   <ol class="contents__units">
@@ -44,7 +45,7 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
             </ol>
           ) : (
             <p class="contents__empty">
-              No interactive pages for this unit yet.{' '}
+              Nothing to take away in this unit.{' '}
               <a class="more" href={href(`map#${map.nodes.find((n) => n.unit === unit.id)?.id ?? ''}`)}>
                 See its {conceptsIn(unit.id)} concepts on the map →
               </a>

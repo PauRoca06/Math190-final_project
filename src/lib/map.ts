@@ -5,7 +5,7 @@
  */
 import { getCollection } from 'astro:content';
 import type { Concept } from '../content/schema';
-import { CORE, isCore } from '../data/core';
+import { CORE, MAP_ONLY, isOnMap } from '../data/core';
 import { buildGraph, layoutGraph, selectConcepts, type Band, type Graph } from './graph';
 import { renderRich } from './rich';
 import { hasPage } from './theorems';
@@ -46,10 +46,10 @@ export function loadMap() {
 
 async function build() {
   const [concepts, theorems] = await Promise.all([getCollection('concepts'), getCollection('theorems')]);
-  // The whole map is validated, then narrowed to the selection (src/data/core.ts):
-  // the axioms, the selected theorems, and every definition they are built on.
+  // The whole map is validated, then narrowed (src/data/core.ts): the axioms,
+  // the theorems of CORE and MAP_ONLY, and every definition they are built on.
   const full = buildGraph(concepts.map((c) => c.data));
-  const nodes = pruneUnusedDefinitions(selectConcepts(full, (c) => c.kind !== 'theorem' || isCore(c.id)));
+  const nodes = pruneUnusedDefinitions(selectConcepts(full, (c) => c.kind !== 'theorem' || isOnMap(c.id)));
   const graph = buildGraph(nodes);
 
   const missing = theorems.filter((t) => !full.byId.has(t.id)).map((t) => t.id);
@@ -60,7 +60,7 @@ async function build() {
     );
   }
 
-  const unknown = CORE.map((c) => c.id).filter((id) => !theorems.some((t) => t.id === id));
+  const unknown = [...CORE, ...MAP_ONLY].map((c) => c.id).filter((id) => !theorems.some((t) => t.id === id));
   if (unknown.length) {
     throw new Error(
       `src/data/core.ts lists ${unknown.join(', ')}, but there is no theorem file with that id ` +
