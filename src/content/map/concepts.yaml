@@ -284,9 +284,7 @@
   why: >-
     An increasing bounded sequence converges to $\sup\{a_n\}$: past the point where the
     terms pass $L - \varepsilon$, they are trapped between $L - \varepsilon$ and $L$.
-  requires: [completeness, sup-inf, sequence-limit, convergent-bounded]
-
-- id: geometric-null
+  requires: [completeness, sup-inf, sequence-limit, convergent-bounded, algebra-of-limits]- id: geometric-null
   title: aⁿ → 0 for |a| < 1
   kind: theorem
   unit: sequences
@@ -315,9 +313,7 @@
     hence convergent. Its limit is denoted $e$.
   why: >-
     An existence proof: $e$ is *defined* as the limit the Monotone Convergence Theorem supplies.
-  requires: [monotone-convergence]
-
-- id: bolzano-weierstrass
+  requires: [monotone-convergence, limits-preserve-order]- id: bolzano-weierstrass
   title: Bolzano–Weierstrass Theorem
   kind: theorem
   unit: sequences
@@ -327,9 +323,7 @@
     Repeatedly bisect an interval containing the sequence, always keeping a half that
     holds infinitely many terms. The endpoints converge to each other, and the terms
     picked along the way are squeezed between them.
-  requires: [monotone-convergence, squeeze, subsequence]
-
-- id: cauchy-sequence
+  requires: [monotone-convergence, squeeze, subsequence, geometric-null]- id: cauchy-sequence
   title: Cauchy Sequence
   kind: definition
   unit: sequences
@@ -377,8 +371,7 @@
   statement: >-
     If $\lim a_n = L$ then $\liminf a_n = \limsup a_n = L$; conversely, if
     $\limsup a_n = \liminf a_n = L$ is finite then $\lim a_n = L$.
-  requires: [limsup-liminf, squeeze]
-
+  requires: [limsup-liminf, squeeze, convergent-bounded]
 # ══ INFINITE SERIES ═════════════════════════════════════════════ Lectures 5–6
 
 - id: series
@@ -799,9 +792,7 @@
     Let $\ell^2$ be the set of real sequences with $\sum |a_n|^2 < \infty$. If $\{a_n\}$ and
     $\{b_n\}$ are in $\ell^2$, then $\sum_{n=1}^\infty a_n b_n$ converges absolutely.
   why: This is what makes $\langle a, b \rangle = \sum a_n b_n$ a well-defined inner product on $\ell^2$.
-  requires: [cauchy-schwarz, nonneg-bounded]
-
-- id: metric-sequence
+  requires: [cauchy-schwarz, nonneg-bounded, norm-from-inner-product]- id: metric-sequence
   title: Sequences in a Metric Space
   kind: definition
   unit: metric
@@ -1070,9 +1061,7 @@
   why: >-
     The converse is false in general metric spaces — which is exactly what makes
     Thm 43.9 a statement about $\mathbb{R}^n$ and not about metric spaces.
-  requires: [compact-iff-seq-compact, closed-set, n-unbounded, subsequence-limit, limit-unique]
-
-- id: closed-subset-compact
+  requires: [compact-iff-seq-compact, closed-set, n-unbounded, subsequence-limit, limit-unique, relative-open-closed]- id: closed-subset-compact
   title: Closed Subsets of Compact Spaces
   kind: theorem
   unit: compactness
@@ -1181,9 +1170,7 @@
     If $f : M_1 \to M_2$ is continuous and $M_1$ is connected, then $f(M_1)$ is connected.
   why: >-
     A split of $f(M_1)$ into two open pieces pulls back under $f$ to a split of $M_1$.
-  requires: [connectedness, topological-continuity, relative-open-closed]
-
-- id: intermediate-value-theorem
+  requires: [connectedness, topological-continuity, relative-open-closed, connected-criteria]- id: intermediate-value-theorem
   title: Intermediate Value Theorem
   kind: theorem
   unit: compactness
@@ -1347,9 +1334,7 @@
   why: >-
     The Mean Value Theorem is the case $k = 0$. In general the error of the Taylor
     polynomial looks like the next term, evaluated at some unknown point.
-  requires: [class-ck, mean-value-theorem]
-
-- id: riemann-sums
+  requires: [class-ck, mean-value-theorem, differentiable-continuous]- id: riemann-sums
   title: Upper and Lower Sums
   kind: definition
   unit: integration
