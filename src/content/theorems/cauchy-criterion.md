@@ -13,6 +13,7 @@ conclusion: there is a real number $L$ with $\lim_{n \to \infty} a_n = L$
 
 hypotheses:
   - id: real
+    fixed: true
     label: real
     meaning: The terms lie in $\mathbb{R}$, so Bolzano–Weierstrass applies.
   - id: cauchy

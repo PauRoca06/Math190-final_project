@@ -14,6 +14,7 @@ conclusion: >-
 
 hypotheses:
   - id: continuous
+    fixed: true
     label: continuous
     meaning: $f$ is continuous at every point of $[a,b]$, including the endpoints.
   - id: differentiable

@@ -13,6 +13,7 @@ conclusion: $f(M_1)$ is a compact subset of $M_2$
 
 hypotheses:
   - id: continuous
+    fixed: true
     label: continuous
     meaning: $f$ is continuous at every point of $M_1$.
   - id: compact

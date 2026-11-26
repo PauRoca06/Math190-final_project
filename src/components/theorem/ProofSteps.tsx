@@ -4,7 +4,7 @@
  */
 import type { CSSProperties } from 'react';
 import type { Theorem } from '../../content/schema';
-import { hypothesisColor } from './model';
+import { colorOf } from './model';
 import { Rich } from './Rich';
 
 interface Props {
@@ -27,8 +27,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
       </section>
     );
   }
-  const index = new Map(theorem.hypotheses.map((h, i) => [h.id, i]));
-  const label = (id: string) => theorem.hypotheses[index.get(id)!].label;
+  const label = (id: string) => theorem.hypotheses.find((h) => h.id === id)!.label;
 
   return (
     <section className="proof" aria-labelledby="proof-heading">
@@ -53,7 +52,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
               className="proof__step"
               data-broken={broken || undefined}
               data-lit={lit || undefined}
-              style={lit ? ({ '--hc': hypothesisColor(index.get(hovered!)!) } as CSSProperties) : undefined}
+              style={lit ? ({ '--hc': colorOf(theorem.hypotheses, hovered!) } as CSSProperties) : undefined}
             >
               <span className="proof__num">{i + 1}.</span>
               <div className="proof__body">
@@ -80,7 +79,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
                           <span
                             className="tag"
                             data-off={id === dropped || undefined}
-                            style={{ '--hc': hypothesisColor(index.get(id)!) } as CSSProperties}
+                            style={{ '--hc': colorOf(theorem.hypotheses, id) } as CSSProperties}
                           >
                             <Rich text={label(id)} />
                           </span>

@@ -2,8 +2,10 @@
 /**
  * One line of the course contents: the theorem's name, a dotted leader, and the
  * reference in the lecture notes, with its one-line summary underneath.
- * The coloured dots are its hypotheses, in the colours they have on its page.
+ * The coloured dots are the hypotheses you can drop, in the colours they have
+ * on its page.
  */
+import { droppable } from '../theorem/model';
 import { hasPage, sourceRef, type TheoremEntry } from '../../lib/theorems';
 import { href } from '../../lib/url';
 
@@ -15,15 +17,16 @@ const { entry } = Astro.props;
 const t = entry.data;
 const linked = hasPage(entry);
 const Tag = linked ? 'a' : 'div';
+const dots = droppable(t.hypotheses);
 ---
 
 <li class="toc-entry">
   <Tag class="toc-entry__line" href={linked ? href(`theorems/${entry.id}`) : undefined}>
     <span class="toc-entry__title">{t.title}</span>
     {
-      t.hypotheses.length > 0 && (
-        <span class="toc-entry__dots" aria-label={`${t.hypotheses.length} hypotheses`}>
-          {t.hypotheses.map((_, i) => (
+      dots.length > 0 && (
+        <span class="toc-entry__dots" aria-label={`${dots.length} hypotheses`}>
+          {dots.map((_, i) => (
             <span style={`background: var(--h${(i % 6) + 1})`} />
           ))}
         </span>

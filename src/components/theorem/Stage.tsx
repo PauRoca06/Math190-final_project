@@ -12,6 +12,7 @@
 import { useState, type CSSProperties } from 'react';
 import type { Hypothesis, Theorem } from '../../content/schema';
 import { FigureView } from '../../figures/FigureView';
+import { droppable } from './model';
 import { Rich } from './Rich';
 
 interface Props {
@@ -69,7 +70,7 @@ function AllHold({ theorem }: { theorem: Theorem }) {
         whether the theorem survives without it.
       </p>
       <ul className="note__legend">
-        {theorem.hypotheses.map((h, i) => (
+        {droppable(theorem.hypotheses).map((h, i) => (
           <li key={h.id} style={{ '--hc': `var(--h${(i % 6) + 1})` } as CSSProperties}>
             <Rich text={h.label} />
           </li>

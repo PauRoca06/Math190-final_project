@@ -155,6 +155,13 @@ export const hypothesisSchema = z.object({
    * the author; the site does not show it, to keep the statement uncluttered.
    */
   meaning: z.string().optional(),
+  /**
+   * True when this hypothesis is not one of the ones the site asks you to
+   * drop: it stays plain text in the statement, with no switch. Used where
+   * the drop would repeat one already made on another page (dropping
+   * continuity, say, which half a dozen theorems share).
+   */
+  fixed: z.boolean().default(false),
   counterexample: counterexampleSchema.optional(),
   /**
    * Use instead of `counterexample` if dropping this hypothesis does NOT

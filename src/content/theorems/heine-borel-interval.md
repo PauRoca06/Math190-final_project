@@ -21,9 +21,11 @@ hypotheses:
       Every member of $\mathcal{I}$ is an open interval $(s,t)$, so a point inside one
       always has room to spare on both sides.
   - id: closed
+    fixed: true
     label: closed
     meaning: The interval $[a,b]$ contains both of its endpoints.
   - id: bounded
+    fixed: true
     label: bounded
     meaning: $a$ and $b$ are real numbers, so the interval has finite length.
 

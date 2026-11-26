@@ -14,6 +14,7 @@ conclusion: >-
 
 hypotheses:
   - id: f-diff
+    fixed: true
     label: differentiable at $x$
     meaning: $f$ has a derivative $f'(x)$ at the point $x$.
   - id: g-diff
