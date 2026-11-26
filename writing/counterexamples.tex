@@ -1,16 +1,18 @@
 % =====================================================================
 %  Sine Qua Non -- drafting file
 %
-%  Write the counterexamples here, in LaTeX, and hand the file over to be
-%  put on the site. Nothing here is
-%  read by the website: this is your paper, the site is typed up from it.
+%  Write the counterexamples here, in LaTeX, and hand the file over to
+%  be put on the site. Nothing here is read by the website: this is your
+%  paper, and the site is typed up from it.
 %
 %  HOW TO USE IT
 %  -------------
-%  Every theorem in the selection already has its skeleton below, in
-%  lecture order, with its statement printed for reference. Fill in the
-%  braces. A field left empty prints a red "to write", so compiling the
-%  file shows you what is still missing.
+%  All 31 theorems of the selection are below in lecture order, each with
+%  its statement printed for reference and one \drop block per hypothesis
+%  you are writing up: 30 in all. (A theorem's other hypotheses, the ones
+%  whose drop repeats one made on another page, are not in this file.)
+%  Fill in the braces. An empty slot prints a red "to write", so
+%  compiling the file shows you what is still missing.
 %
 %  Per hypothesis (one \drop block each, already laid out for you):
 %    \counterexample{...}
@@ -25,9 +27,9 @@
 %                    "1/x on (0,1], hollow dot at the left end". The
 %                    figure gets drawn from this; you don't draw it.
 %
-%  If a hypothesis can be dropped and the theorem still holds, use
+%  If a hypothesis can be dropped and the theorem still holds, replace
+%  that \counterexample with
 %    \holds{...}     why it survives
-%  instead of \counterexample, and delete it.
 %
 %  Two more are available, not laid out, for where they earn their place:
 %    \others{...}    a paragraph of its own on why the other hypotheses
