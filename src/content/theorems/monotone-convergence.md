@@ -8,9 +8,10 @@ source: Lecture 4 · Thm 16.2
 
 statement: >-
   A [[monotone]] sequence $\{a_n\}$ of real numbers is convergent if and only if it is
-  [[bounded]]. If $\{a_n\}$ is increasing and bounded, then [[conclusion]].
+  [[bounded]]. When it converges, [[conclusion]].
 conclusion: >-
-  $\lim_{n \to \infty} a_n = \sup\{a_n : n \in \mathbb{N}\}$
+  the limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing, and
+  $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing
 
 hypotheses:
   - id: monotone
@@ -61,5 +62,6 @@ proof:
         A decreasing bounded sequence $\{a_n\}$ gives an increasing bounded sequence
         $\{-a_n\}$, which converges by the argument above; then $a_n = (-1)(-a_n)$ converges
         too, because a constant multiple of a convergent sequence converges (Thm 12.2–12.9 (ii)).
+        Its limit is $-\sup\{-a_n\} = \inf\{a_n\}$, the infimum, as claimed.
       uses: [monotone, bounded]
 ---
