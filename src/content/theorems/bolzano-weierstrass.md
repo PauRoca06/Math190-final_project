@@ -10,8 +10,9 @@ statement: >-
   Let $\{a_n\}_{n=1}^\infty$ be a [[bounded]] sequence of [[real]] numbers. Then
   [[conclusion]].
 conclusion: >-
-  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing
-  $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges
+  $\{a_n\}$ has a subsequence converging to a number of the same kind — there is a
+  strictly increasing $f : \mathbb{N} \to \mathbb{N}$ and such a number $L$ with
+  $\lim_{k \to \infty} a_{f(k)} = L$
 
 hypotheses:
   - id: bounded
