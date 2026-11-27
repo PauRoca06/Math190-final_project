@@ -62,6 +62,7 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'closed-operations', why: 'Infinite unions of closed sets need not be closed.' },
 
   // Lectures 12–14 · Compactness, connectedness and completeness
+  { id: 'compact-closed-bounded', why: 'The easy half of Heine–Borel, and the half that holds in any metric space. Starred in the Lecture 12 notes.' },
   { id: 'heine-borel-rn', why: 'In ℝⁿ, compact means closed and bounded; the classic case.' },
   { id: 'continuous-inverse-compact', why: 'A continuous bijection off a compact space has a continuous inverse — and off a non-compact one, need not.' },
   { id: 'heine-cantor', why: 'Continuous on a compact set means uniformly continuous.' },
@@ -102,7 +103,6 @@ export const MAP_ONLY: { id: string; why: string }[] = [
   { id: 'open-operations', why: 'The partner of the closed-set operations: arbitrary unions, finite intersections.' },
   { id: 'metric-sequential-continuity', why: 'The sequential criterion for continuity, now in a metric space.' },
   { id: 'relative-open-closed', why: 'Open and closed inside a subspace, which is what connectedness is stated with.' },
-  { id: 'compact-closed-bounded', why: 'The easy half of Heine–Borel, and the half that holds in any metric space. Starred in the Lecture 12 notes.' },
   { id: 'differentiable-continuous', why: 'Differentiable implies continuous; Taylor and the Mean Value Theorem both lean on it.' },
 ];
 
