@@ -10,7 +10,7 @@
  *             every line in it.
  *   MAP_ONLY  a card on the map and nothing else. These are results the course
  *             needs — later proofs cite them, and without them the map has
- *             holes — but whose hypotheses are not among the thirty being
+ *             holes — but whose hypotheses are not among the ones being
  *             written up, so a page would promise an exercise it cannot give.
  *
  * Every axiom and definition stays on the map regardless, since they need no
@@ -43,6 +43,7 @@ export const CORE: { id: string; why: string }[] = [
 
   // Lectures 2–5 · Sequences
   { id: 'monotone-convergence', why: 'Completeness turned into a convergence test; behind e, aⁿ → 0 and series.' },
+  { id: 'squeeze', why: 'The standard way to compute a limit you cannot compute directly, and why both bounds must meet.' },
   { id: 'bolzano-weierstrass', why: 'Bounded sequences have convergent subsequences; the seed of compactness. Starred in the Lecture 4 notes.' },
 
   // Lectures 5–6 · Infinite series
@@ -66,11 +67,9 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'heine-borel-rn', why: 'In ℝⁿ, compact means closed and bounded; the classic case.' },
   { id: 'continuous-inverse-compact', why: 'A continuous bijection off a compact space has a continuous inverse — and off a non-compact one, need not.' },
   { id: 'heine-cantor', why: 'Continuous on a compact set means uniformly continuous.' },
-  { id: 'connected-subsets-r', why: 'The connected subsets of ℝ are the intervals; the root of the IVT.' },
   { id: 'intermediate-value-theorem', why: 'Continuous functions on intervals skip no values; the payoff of connectedness.' },
 
   // Lectures 15–17 · Differential calculus on ℝ
-  { id: 'chain-rule', why: 'The rule every derivative computation uses, with a subtle second case.' },
   { id: 'interior-extremum', why: 'Why we set f′ = 0 to find a maximum, and why endpoints are exceptions.' },
   { id: 'rolle', why: 'The EVT and the interior extremum theorem combined; the step to the Mean Value Theorem.' },
   { id: 'mean-value-theorem', why: 'How a derivative controls a function: behind monotonicity, L’Hôpital and Taylor. Starred in the Lecture 16 notes.' },
@@ -86,7 +85,6 @@ export const CORE: { id: string; why: string }[] = [
 export const MAP_ONLY: { id: string; why: string }[] = [
   { id: 'triangle-inequality', why: 'The tool in every ε-argument of the course.' },
   { id: 'algebra-of-limits', why: 'Limits of sums, products and quotients: every limit computation uses it.' },
-  { id: 'squeeze', why: 'The standard way to compute a limit you cannot compute directly.' },
   { id: 'cauchy-criterion', why: 'Convergence without knowing the limit: what completeness means for sequences.' },
   { id: 'term-test', why: 'The first check on any series, and the most misused one.' },
   { id: 'topological-continuity', why: 'Continuity in terms of open sets alone.' },
@@ -103,6 +101,8 @@ export const MAP_ONLY: { id: string; why: string }[] = [
   { id: 'open-operations', why: 'The partner of the closed-set operations: arbitrary unions, finite intersections.' },
   { id: 'metric-sequential-continuity', why: 'The sequential criterion for continuity, now in a metric space.' },
   { id: 'relative-open-closed', why: 'Open and closed inside a subspace, which is what connectedness is stated with.' },
+  { id: 'connected-subsets-r', why: 'The connected subsets of ℝ are the intervals; the root of the IVT.' },
+  { id: 'chain-rule', why: 'The rule every derivative computation uses.' },
   { id: 'differentiable-continuous', why: 'Differentiable implies continuous; Taylor and the Mean Value Theorem both lean on it.' },
 ];
 

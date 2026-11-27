@@ -54,7 +54,7 @@ Neither `proof.idea` nor the Markdown body below the frontmatter is shown on the
 both are kept as author notes, so the page stays on the counterexamples.
 
 **Draft it on paper first if you prefer.** `writing/counterexamples.tex` is a LaTeX file
-with the skeleton of all 25 theorems that have something to drop — statement printed for
+with the skeleton of all 24 theorems that have something to drop — statement printed for
 reference, one block per hypothesis to drop, empty slots that print a red *to write* until they are filled. Fill it in week
 by week and the pages get typed up from it. See `writing/README.md`.
 
@@ -63,17 +63,27 @@ and the proof steps that used that hypothesis turn red. The conclusion stays mar
 "unknown" rather than "false", because the site will not claim a theorem breaks before it
 can show why.
 
-### The 31 droppable hypotheses
+### The 29 droppable hypotheses
 
-The 45 theorems on the map have 61 hypotheses between them, but 30 of those drops are
-not worth a reader's time. Some repeat one made on another page — six theorems have a
-`continuous` to take away, three a `closed`. Others are vacuous: drop the Term Test's
-only hypothesis and the statement says nothing at all. One (compactness vs sequential
-compactness off a metric space) needs examples far beyond this course. Those 30 carry
-`fixed: true`: they stay in the frontmatter with their `meaning` and their proof-step
-tags, but the statement prints them as ordinary words rather than a switch, so no reader
-clicks into a dead end. The remaining **31** are the ones to write, spread over the 25
-theorems of `CORE`.
+The 24 theorems of `CORE` have 46 hypotheses between them, but 17 of those drops are
+not worth a reader's time, and carry `fixed: true`. They stay in the frontmatter with their
+`meaning` and their proof-step tags, but the statement prints them as ordinary words rather
+than a switch, so no reader clicks into a dead end. A drop is fixed when it is one of these:
+
+- **A repeat** of one made on another page: six theorems have a `continuous` to take away.
+- **Vacuous**: taking it away leaves no hypothesis at all, or a symbol with no meaning.
+- **A change of setting**: "real", "$\mathbb{R}$", "$\mathbb{R}^n$". Dropping these asks the
+  reader to invent a different number system or space before they can even start, and the
+  answer is always the same idea ($\mathbb{Q}$ has holes), which the ℚ is Not Complete page
+  already makes.
+
+The remaining **29** are the ones to write: 28 counterexamples, and one (Taylor's
+continuity of $f^{(k+1)}$) where the theorem survives and the job is to say why.
+
+Every drop must also be well-posed: once the chip is struck, the sentence must still mean
+something, and must not assert the dropped hypothesis anyway. Watch for notation that
+smuggles it back in — $[a,b]$ is closed and bounded, $X_1, \dots, X_N$ is finite — and for a
+symbol defined inside the chip.
 
 To bring one back, delete its `fixed: true`; to retire another, add it. The contents
 page, the colours and the counts all follow from the flag. A theorem left with no

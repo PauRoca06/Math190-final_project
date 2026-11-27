@@ -7,29 +7,24 @@ status: draft
 source: Lecture 4 · Thm 18.1
 
 statement: >-
-  Let $\{a_n\}_{n=1}^\infty$ be a [[bounded]] sequence of numbers in [[real]]. Then
+  Let $\{a_n\}_{n=1}^\infty$ be a [[bounded]] sequence of [[real]] numbers. Then
   [[conclusion]].
 conclusion: >-
-  $\{a_n\}$ has a subsequence that converges to a limit in that same set — there is a
-  strictly increasing $f : \mathbb{N} \to \mathbb{N}$ and a number $L$ in that set with
-  $\lim_{k \to \infty} a_{f(k)} = L$
+  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing
+  $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges
 
 hypotheses:
   - id: bounded
     label: bounded
     meaning: There is a number $M$ with $|a_n| \le M$ for every $n$.
   - id: real
-    label: $\mathbb{R}$
+    fixed: true
+    label: real
     meaning: >-
       The terms lie in $\mathbb{R}$, so the Completeness Axiom — and with it the Monotone
       Convergence Theorem — is available.
 
 proof:
-  note: >-
-    The lecture says only that the subsequence converges. In $\mathbb{R}$ that means
-    converging to a real number; the statement says so explicitly, as "a limit in that
-    same set", so that the conclusion still says what it means when $\mathbb{R}$ is
-    replaced.
   steps:
     - text: |
         Because the sequence is bounded, we can choose a closed interval $[c,d]$ that

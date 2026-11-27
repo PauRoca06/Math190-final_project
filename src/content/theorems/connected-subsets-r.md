@@ -7,14 +7,13 @@ status: draft
 source: Lecture 13 · Thm 45.4
 
 statement: >-
-  Let $F$ be [[real-line]], with its usual order and distance. A non-empty set $X \subset F$ is
-  connected if and only if [[conclusion]]. In particular $F$ itself is connected.
-conclusion: >-
-  $X$ is a single point or an interval — that is, $X$ contains every point of $F$ lying
-  between two points of $X$
+  A non-empty set $X \subset$ [[real-line]] is connected if and only if [[conclusion]]. In
+  particular $\mathbb{R}$ itself is connected.
+conclusion: $X$ is a single point or an interval
 
 hypotheses:
   - id: real-line
+    fixed: true
     label: $\mathbb{R}$
     meaning: >-
       $X$ carries the relative metric from $\mathbb{R}$, where completeness makes suprema
@@ -26,10 +25,6 @@ proof:
     $c \notin Y$", which is backwards: the point needed is in $Y$ but missing from $X$ (step 2).
     In the second direction it takes the supremum of the points of $C_1$ below a point of
     $C_2$, a set that may be empty; step 6 chooses the points so that it is not.
-
-    The statement names the set $F$, which is $\mathbb{R}$, and spells out what an
-    interval is, so that both still make sense when $\mathbb{R}$ is taken away.
-    Throughout the proof $F = \mathbb{R}$.
   steps:
     - text: |
         **A connected set is a point or an interval.** Let $a$ be the infimum of $X$ and $b$

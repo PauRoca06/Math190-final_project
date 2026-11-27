@@ -8,7 +8,7 @@ source: Lecture 2 · Thm 14.3
 
 statement: >-
   Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with [[between]], and suppose
-  [[same-limit]]. Then [[conclusion]].
+  $\lim a_n = L$ and $\lim c_n = M$, [[same-limit]]. Then [[conclusion]].
 conclusion: $\lim_{n \to \infty} b_n = L$
 
 hypotheses:
@@ -17,16 +17,15 @@ hypotheses:
     label: $a_n \le b_n \le c_n$ for every $n$
     meaning: The middle sequence is trapped between the outer two.
   - id: same-limit
-    fixed: true
-    label: $\lim a_n = L = \lim c_n$
-    meaning: Both outer sequences converge, and to the same number.
+    label: with $L = M$
+    meaning: The two outer sequences converge to the same number.
 
 proof:
   note: Thm 14.3 is stated in lecture without proof. The argument below is the standard one.
   steps:
     - text: |
         Let $\varepsilon > 0$. Since $a_n \to L$, from some index on $a_n > L - \varepsilon$; since
-        $c_n \to L$, from some index on $c_n < L + \varepsilon$.
+        $c_n \to M = L$, from some index on $c_n < L + \varepsilon$.
       uses: [same-limit]
     - text: |
         Beyond both indices,

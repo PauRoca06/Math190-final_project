@@ -108,7 +108,7 @@
 \newcommand{\sketch}[1]{\sqnopt{The picture}{sqngrey}{#1}}
 \newcommand{\nothingtodrop}{%
   \par\addvspace{0.8ex}\noindent{\small\textcolor{sqngrey}{%
-  Nothing to write for this one: its hypotheses are not in the thirty.}}\par}
+  Nothing to write for this one: none of its hypotheses is one to drop.}}\par}
 \newcommand{\nohypotheses}{%
   \par\addvspace{0.8ex}\noindent{\small\textcolor{sqngrey}{%
   No hypotheses to drop: nothing to write for this one.}}\par}
@@ -118,7 +118,7 @@
 \begin{center}
   {\LARGE\bfseries Sine Qua Non}\par\smallskip
   {\large The counterexamples}\par\medskip
-  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 25 theorems, 31 hypotheses to drop}}
+  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 24 theorems, 29 hypotheses to drop}}
 \end{center}
 
 \vspace{1em}
@@ -169,6 +169,15 @@ $\sqrt2$ is an upper bound.}
 
 
 %% ------------------------------------------------------------------------
+\result{Squeeze Theorem}{Lecture 2, Thm 14.3}{squeeze}
+\statement{Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with $a_n \le b_n \le c_n$ for every $n$, and suppose $\lim a_n = L$ and $\lim c_n = M$, \hyp{with $L = M$}. Then \concl{$\lim_{n \to \infty} b_n = L$}.}
+
+\drop{with $L = M$}
+\counterexample{%
+}
+\sketch{}
+
+%% ------------------------------------------------------------------------
 \result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
 \statement{If a \hyp{monotone} sequence $\{a_n\}$ of real numbers is \hyp{bounded}, then \concl{$\{a_n\}$ converges, and its limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing and $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing}. Conversely, every convergent sequence of real numbers is bounded (Thm 13.2).}
 
@@ -185,14 +194,9 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Bolzano--Weierstrass Theorem}{Lecture 4, Thm 18.1}{bolzano-weierstrass}
-\statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of numbers in \hyp{$\mathbb{R}$}. Then \concl{$\{a_n\}$ has a subsequence that converges to a limit in that same set — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ and a number $L$ in that set with $\lim_{k \to \infty} a_{f(k)} = L$}.}
+\statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of real numbers. Then \concl{$\{a_n\}$ has a convergent subsequence — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges}.}
 
 \drop{bounded}
-\counterexample{%
-}
-\sketch{}
-
-\drop{$\mathbb{R}$}
 \counterexample{%
 }
 \sketch{}
@@ -222,21 +226,16 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Comparison Test}{Lecture 6, Thm 26.3}{comparison-test}
-\statement{Let $\sum a_n$ and $\sum b_n$ be infinite series, and suppose there is an index $N$ with $|a_n| \le |b_n|$ for every $n \ge N$, where \hyp{$N = 1$}. If $\sum b_n$ converges absolutely, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}. Read the other way: if $\sum a_n$ does not converge absolutely, then neither does $\sum b_n$.}
+\statement{Let $\sum a_n$ and $\sum b_n$ be infinite series with $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$. If $\sum b_n$ converges \hyp{absolutely}, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}.}
 
-\drop{$N = 1$}
+\drop{absolutely}
 \counterexample{%
 }
 \sketch{}
 
 %% ------------------------------------------------------------------------
 \result{Ratio Test}{Lecture 6, Thm 26.6}{ratio-test}
-\statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and let $L$ be the limit of some subsequence of the ratios $\left|\frac{a_{n+1}}{a_n}\right|$. If \hyp{the ratios themselves converge to $L$}, and $L \le 1$ \hyp{with $L \ne 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead the ratios converge to some $L > 1$, the series diverges.}
-
-\drop{the ratios themselves converge to $L$}
-\counterexample{%
-}
-\sketch{}
+\statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists. If $L \le 1$ \hyp{with $L \ne 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead $L > 1$, the series diverges.}
 
 \drop{with $L \ne 1$}
 \counterexample{%
@@ -333,9 +332,14 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Heine--Borel in $\mathbb{R}^n$}{Lecture 13, Thm 43.9, with Thm 43.7}{heine-borel-rn}
-\statement{Let $X$ be a subset of a metric space $M$, where \hyp{$M$ is $\mathbb{R}^n$ with the Euclidean distance}. If $X$ is closed in $M$ and bounded, then \concl{$X$ is compact}. Conversely, every compact subset of a metric space is closed and bounded (Thm 43.7).}
+\statement{Let $X$ be a subset of $\mathbb{R}^n$. If $X$ is \hyp{closed} and \hyp{bounded}, then \concl{$X$ is compact}. Conversely, every compact subset of a metric space is closed and bounded (Thm 43.7).}
 
-\drop{$M$ is $\mathbb{R}^n$ with the Euclidean distance}
+\drop{closed}
+\counterexample{%
+}
+\sketch{}
+
+\drop{bounded}
 \counterexample{%
 }
 \sketch{}
@@ -359,15 +363,6 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
-\result{Connected Subsets of $\mathbb{R}$}{Lecture 13, Thm 45.4}{connected-subsets-r}
-\statement{Let $F$ be \hyp{$\mathbb{R}$}, with its usual order and distance. A non-empty set $X \subset F$ is connected if and only if \concl{$X$ is a single point or an interval — that is, $X$ contains every point of $F$ lying between two points of $X$}. In particular $F$ itself is connected.}
-
-\drop{$\mathbb{R}$}
-\counterexample{%
-}
-\sketch{}
-
-%% ------------------------------------------------------------------------
 \result{Intermediate Value Theorem}{Lecture 14, Thm 45.6}{intermediate-value-theorem}
 \statement{Let $D$ be \hyp{an interval}, let $f : D \to \mathbb{R}$ be \hyp{continuous}, and let $a < b$ be points of $D$ with $f(a) < f(b)$. Then for every $y$ with $f(a) < y < f(b)$, \concl{there is $x \in D$ with $a \le x \le b$ and $f(x) = y$}.}
 
@@ -385,15 +380,6 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 \unit{VII}{Differential Calculus on $\mathbb{R}$}{Lectures 15--17}
 
-
-%% ------------------------------------------------------------------------
-\result{Chain Rule}{Lecture 15, Thm 48.6}{chain-rule}
-\statement{Let $f : (a,b) \to \mathbb{R}$ and $g : (c,d) \to \mathbb{R}$ with $f(x) \in (c,d)$. If $f$ is differentiable at $x$ and $g$ is \hyp{differentiable at $f(x)$}, then \concl{$g \circ f$ is differentiable at $x$ and $(g \circ f)'(x) = g'(f(x))\,f'(x)$}.}
-
-\drop{differentiable at $f(x)$}
-\counterexample{%
-}
-\sketch{}
 
 %% ------------------------------------------------------------------------
 \result{Interior Extremum Theorem}{Lecture 15, Thm 49.3}{interior-extremum}
