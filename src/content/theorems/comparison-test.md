@@ -7,20 +7,18 @@ status: draft
 source: Lecture 6 · Thm 26.3
 
 statement: >-
-  Let $\sum a_n$ and $\sum b_n$ be infinite series, and suppose there is an index $N$ with
-  $|a_n| \le |b_n|$ for every $n \ge N$, where [[all-n]]. If $\sum b_n$ [[absolute]], then
-  [[conclusion]]. Read the other way: if $\sum a_n$ does not converge absolutely, then neither
-  does $\sum b_n$.
+  Let $\sum a_n$ and $\sum b_n$ be infinite series with [[all-n]]. If $\sum b_n$ converges
+  [[absolute]], then [[conclusion]].
 conclusion: >-
   $\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$
 
 hypotheses:
   - id: all-n
-    label: $N = 1$
+    fixed: true
+    label: $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$
     meaning: The domination holds at every index, not merely from some point onwards.
   - id: absolute
-    fixed: true
-    label: converges absolutely
+    label: absolutely
     meaning: $\sum |b_n|$ converges.
 
 proof:
@@ -28,12 +26,9 @@ proof:
     **Corrected statement.** The lecture's part (ii) reads "if $\sum a_n$ diverges then
     $\sum b_n$ diverges", which is false: $a_n = \tfrac1n$ and $b_n = \tfrac{(-1)^n}{n}$
     satisfy $|a_n| \le |b_n|$, and $\sum a_n$ diverges while $\sum b_n$ converges. The
-    lecture's own proof ("not B implies not A") proves only the version given here, about
-    absolute convergence.
-
-    The lecture asks for $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$. That is written
-    here as "for every $n \ge N$, where $N = 1$", which says the same, so that the
-    starting index can be dropped on its own.
+    lecture's own proof ("not B implies not A") proves only the version about absolute
+    convergence, given in step 5: if $\sum a_n$ does not converge absolutely, then neither does
+    $\sum b_n$.
   steps:
     - text: |
         Write $\tilde s_n = |a_1| + \cdots + |a_n|$ for the running total of the sizes of the
@@ -53,7 +48,8 @@ proof:
         $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$.
       uses: [all-n, absolute]
     - text: |
-        The second form is the contrapositive of what was just proved: if $\sum b_n$ did
+        **The lecture's second part.** If $\sum a_n$ does not converge absolutely, then neither
+        does $\sum b_n$. This is the contrapositive of what was just proved: if $\sum b_n$ did
         converge absolutely, so would $\sum a_n$. It is a statement about absolute convergence
         only — it says nothing about whether $\sum b_n$ converges.
 ---
