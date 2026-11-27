@@ -7,14 +7,14 @@ status: draft
 source: Lecture 13 · Thm 43.9, with Thm 43.7
 
 statement: >-
-  Let $X$ be a subset of [[euclidean]]. If $X$ is [[closed]] in $\mathbb{R}^n$ and
-  [[bounded]], then [[conclusion]]. Conversely, every compact subset of a metric space is
-  closed and bounded (Thm 43.7), so in $\mathbb{R}^n$ the two conditions are equivalent.
+  Let $X$ be a subset of a metric space $M$, where [[euclidean]]. If $X$ is [[closed]] in $M$
+  and [[bounded]], then [[conclusion]]. Conversely, every compact subset of a metric space is
+  closed and bounded (Thm 43.7).
 conclusion: $X$ is compact
 
 hypotheses:
   - id: euclidean
-    label: $\mathbb{R}^n$
+    label: $M$ is $\mathbb{R}^n$ with the Euclidean distance
     meaning: >-
       The surrounding space is $\mathbb{R}^n$ with the Euclidean distance, where
       Bolzano–Weierstrass can be applied one coordinate at a time.
@@ -28,6 +28,9 @@ hypotheses:
     meaning: $X$ sits inside some ball $B_R(0)$.
 
 proof:
+  note: >-
+    The statement names the surrounding space $M$, so that taking away "$\mathbb{R}^n$"
+    does not leave "closed in $\mathbb{R}^n$" asserting it anyway.
   steps:
     - text: |
         By Thm 43.5 — in a metric space, compactness and sequential compactness are the same

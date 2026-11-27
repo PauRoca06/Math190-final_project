@@ -13,7 +13,6 @@ conclusion: there is $c \in (a,b)$ with $f'(c) = 0$
 
 hypotheses:
   - id: continuous
-    fixed: true
     label: continuous
     meaning: $f$ is continuous at every point of $[a,b]$, including the endpoints.
   - id: differentiable
@@ -21,6 +20,7 @@ hypotheses:
     label: differentiable
     meaning: $f$ has a derivative at every point strictly between $a$ and $b$.
   - id: equal-ends
+    fixed: true
     label: $f(a) = f(b)$
     meaning: The function takes the same value at both endpoints.
 

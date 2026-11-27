@@ -7,11 +7,11 @@ status: draft
 source: Lecture 8 · Thm 34.4
 
 statement: >-
-  Let $f : [a,b] \to \mathbb{R}$ be [[continuous]] on the [[closed]], [[bounded]]
-  interval $[a,b]$. Then [[conclusion]].
+  Let $I$ be a [[closed]], [[bounded]] interval, and let $f : I \to \mathbb{R}$ be
+  [[continuous]] on $I$. Then [[conclusion]].
 conclusion: >-
-  there exist $c, d \in [a,b]$ with $f(c) \le f(x) \le f(d)$ for every $x \in [a,b]$ —
-  that is, $f$ attains a minimum at $c$ and a maximum at $d$
+  there exist $c, d \in I$ with $f(c) \le f(x) \le f(d)$ for every $x \in I$ — that is,
+  $f$ attains a minimum at $c$ and a maximum at $d$
 
 hypotheses:
   - id: continuous
@@ -30,6 +30,10 @@ proof:
     $1/(M - f)$, but Thm 33.2 as stated in lecture does not cover quotients; the version on
     this site does, with the extension explained there. And the lecture proves only that the
     maximum is attained; the minimum (step 6) is supplied.
+
+    The statement calls the interval $I$ rather than $[a,b]$, so that taking away
+    "closed" or "bounded" does not leave the brackets asserting it anyway. In the proof
+    $I = [a,b]$.
   steps:
     - text: |
         By the Boundedness Theorem — a continuous function on a closed bounded interval is

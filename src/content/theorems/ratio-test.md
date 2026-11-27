@@ -7,20 +7,26 @@ status: draft
 source: Lecture 6 · Thm 26.6
 
 statement: >-
-  Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the
-  limit [[exists]]. If [[less-than-one]], then [[conclusion]]. If instead $L > 1$, the
-  series diverges.
+  Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and let $L$ be the
+  limit of some subsequence of the ratios $\left|\frac{a_{n+1}}{a_n}\right|$. If [[exists]],
+  and $L \le 1$ [[less-than-one]], then [[conclusion]]. If instead the ratios converge to
+  some $L > 1$, the series diverges.
 conclusion: $\sum a_n$ converges absolutely
 
 hypotheses:
   - id: exists
-    label: $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists
+    label: the ratios themselves converge to $L$
     meaning: The ratios of consecutive terms actually converge, rather than oscillating forever.
   - id: less-than-one
-    label: $L < 1$
+    label: with $L \ne 1$
     meaning: The limiting ratio is strictly below $1$.
 
 proof:
+  note: >-
+    The lecture assumes $L = \lim |a_{n+1}/a_n|$ exists and $L < 1$. Here $L$ is
+    introduced as a limit of some subsequence of the ratios and "$L < 1$" is written as
+    "$L \le 1$ with $L \ne 1$", which say the same thing once the ratios converge, so
+    that each hypothesis can be dropped while $L$ keeps a meaning.
   steps:
     - text: |
         Pick any number $M$ strictly between $L$ and $1$. Since the ratios converge to $L$,
