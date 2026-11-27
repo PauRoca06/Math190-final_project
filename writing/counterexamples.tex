@@ -200,8 +200,10 @@ not bounded. As $n \to \infty$ the sequence diverges to infinity, so it does not
 \statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of real numbers. Then \concl{$\{a_n\}$ has a convergent subsequence — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges}.}
 
 \drop{bounded}
-\counterexample{%
-}
+\counterexample{Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is not bounded. As
+$n \to \infty$ the sequence diverges to infinity, so every subsequence of $\{a_n\}$
+diverges to infinity as well: since $f$ is strictly increasing, $f(k) \ge k$, so
+$a_{f(k)} = f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.}
 \sketch{}
 
 %% ========================================================================
