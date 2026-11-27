@@ -7,15 +7,16 @@ status: draft
 source: Lecture 6 · Thm 26.3
 
 statement: >-
-  Let $\sum a_n$ and $\sum b_n$ be infinite series with [[all-n]]. If $\sum b_n$
-  [[absolute]], then [[conclusion]]. Read the other way: if $\sum a_n$ does not
-  converge absolutely, then neither does $\sum b_n$.
+  Let $\sum a_n$ and $\sum b_n$ be infinite series, and suppose there is an index $N$ with
+  $|a_n| \le |b_n|$ for every $n \ge N$, where [[all-n]]. If $\sum b_n$ [[absolute]], then
+  [[conclusion]]. Read the other way: if $\sum a_n$ does not converge absolutely, then neither
+  does $\sum b_n$.
 conclusion: >-
   $\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$
 
 hypotheses:
   - id: all-n
-    label: $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$
+    label: $N = 1$
     meaning: The domination holds at every index, not merely from some point onwards.
   - id: absolute
     fixed: true
@@ -29,6 +30,10 @@ proof:
     satisfy $|a_n| \le |b_n|$, and $\sum a_n$ diverges while $\sum b_n$ converges. The
     lecture's own proof ("not B implies not A") proves only the version given here, about
     absolute convergence.
+
+    The lecture asks for $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$. That is written
+    here as "for every $n \ge N$, where $N = 1$", which says the same, so that the
+    starting index can be dropped on its own.
   steps:
     - text: |
         Write $\tilde s_n = |a_1| + \cdots + |a_n|$ for the running total of the sizes of the

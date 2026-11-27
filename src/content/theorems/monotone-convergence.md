@@ -7,11 +7,11 @@ status: draft
 source: Lecture 4 · Thm 16.2
 
 statement: >-
-  A [[monotone]] sequence $\{a_n\}$ of real numbers is convergent if and only if it is
-  [[bounded]]. When it converges, [[conclusion]].
+  If a [[monotone]] sequence $\{a_n\}$ of real numbers is [[bounded]], then [[conclusion]].
+  Conversely, every convergent sequence of real numbers is bounded (Thm 13.2).
 conclusion: >-
-  the limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing, and
-  $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing
+  $\{a_n\}$ converges, and its limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is
+  increasing and $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing
 
 hypotheses:
   - id: monotone
@@ -32,10 +32,12 @@ hypotheses:
 
 proof:
   note: >-
-    Two small departures from the lecture. Its proof cites "Thm 13.4" for the first
-    direction; the result meant is Thm 13.2. And the identification of the limit as the
-    supremum appears in the lecture's proof rather than its statement; it is stated here
-    because the proof establishes it.
+    Three small departures from the lecture. It states the theorem as "convergent if and
+    only if bounded"; here the direction that needs the hypotheses is stated as the theorem
+    and the other as its converse, since one half of an "if and only if" cannot be dropped
+    on its own. Its proof cites "Thm 13.4" for the converse; the result meant is Thm 13.2.
+    And the identification of the limit as the supremum appears in the lecture's proof rather
+    than its statement; it is stated here because the proof establishes it.
   steps:
     - text: |
         **If the sequence converges, it is bounded.** This is Thm 13.2, which says that

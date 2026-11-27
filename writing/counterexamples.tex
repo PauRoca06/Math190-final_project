@@ -118,7 +118,7 @@
 \begin{center}
   {\LARGE\bfseries Sine Qua Non}\par\smallskip
   {\large The counterexamples}\par\medskip
-  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 25 theorems, 31 counterexamples}}
+  {\small\textcolor{sqngrey}{Pau Roca \quad$\cdot$\quad Math 171 \quad$\cdot$\quad 25 theorems, 31 hypotheses to drop}}
 \end{center}
 
 \vspace{1em}
@@ -170,7 +170,7 @@ $\sqrt2$ is an upper bound.}
 
 %% ------------------------------------------------------------------------
 \result{Monotone Convergence Theorem}{Lecture 4, Thm 16.2}{monotone-convergence}
-\statement{A \hyp{monotone} sequence $\{a_n\}$ of real numbers is convergent if and only if it is \hyp{bounded}. When it converges, \concl{the limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing, and $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing}.}
+\statement{If a \hyp{monotone} sequence $\{a_n\}$ of real numbers is \hyp{bounded}, then \concl{$\{a_n\}$ converges, and its limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing and $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing}. Conversely, every convergent sequence of real numbers is bounded (Thm 13.2).}
 
 \drop{monotone}
 \counterexample{Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and
@@ -185,14 +185,14 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Bolzano--Weierstrass Theorem}{Lecture 4, Thm 18.1}{bolzano-weierstrass}
-\statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of \hyp{real} numbers. Then \concl{$\{a_n\}$ has a subsequence converging to a number of the same kind — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ and such a number $L$ with $\lim_{k \to \infty} a_{f(k)} = L$}.}
+\statement{Let $\{a_n\}_{n=1}^\infty$ be a \hyp{bounded} sequence of numbers in \hyp{$\mathbb{R}$}. Then \concl{$\{a_n\}$ has a subsequence that converges to a limit in that same set — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ and a number $L$ in that set with $\lim_{k \to \infty} a_{f(k)} = L$}.}
 
 \drop{bounded}
 \counterexample{%
 }
 \sketch{}
 
-\drop{real}
+\drop{$\mathbb{R}$}
 \counterexample{%
 }
 \sketch{}
@@ -222,32 +222,32 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Comparison Test}{Lecture 6, Thm 26.3}{comparison-test}
-\statement{Let $\sum a_n$ and $\sum b_n$ be infinite series with \hyp{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}. If $\sum b_n$ converges absolutely, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}. Read the other way: if $\sum a_n$ does not converge absolutely, then neither does $\sum b_n$.}
+\statement{Let $\sum a_n$ and $\sum b_n$ be infinite series, and suppose there is an index $N$ with $|a_n| \le |b_n|$ for every $n \ge N$, where \hyp{$N = 1$}. If $\sum b_n$ converges absolutely, then \concl{$\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$}. Read the other way: if $\sum a_n$ does not converge absolutely, then neither does $\sum b_n$.}
 
-\drop{$|a_n| \le |b_n|$ for all $n \in \mathbb{N}$}
+\drop{$N = 1$}
 \counterexample{%
 }
 \sketch{}
 
 %% ------------------------------------------------------------------------
 \result{Ratio Test}{Lecture 6, Thm 26.6}{ratio-test}
-\statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit \hyp{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}. If \hyp{$L < 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead $L > 1$, the series diverges.}
+\statement{Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and let $L$ be the limit of some subsequence of the ratios $\left|\frac{a_{n+1}}{a_n}\right|$. If \hyp{the ratios themselves converge to $L$}, and $L \le 1$ \hyp{with $L \ne 1$}, then \concl{$\sum a_n$ converges absolutely}. If instead the ratios converge to some $L > 1$, the series diverges.}
 
-\drop{$L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists}
+\drop{the ratios themselves converge to $L$}
 \counterexample{%
 }
 \sketch{}
 
-\drop{$L < 1$}
+\drop{with $L \ne 1$}
 \counterexample{%
 }
 \sketch{}
 
 %% ------------------------------------------------------------------------
 \result{Radius of Convergence}{Lecture 6, Thm 27.2}{radius-of-convergence}
-\statement{Let $\sum_{n=1}^\infty a_n (x - t)^n$ be a power series, let $L = \limsup |a_n|^{1/n}$, and set $R = 0$ if $L = \infty$, $R = 1/L$ if $0 < L < \infty$, and $R = \infty$ if $L = 0$. If \hyp{$|x - t| < R$}, then \concl{the series converges absolutely at $x$}. If $|x - t| > R$, the series diverges.}
+\statement{Let $\sum_{n=1}^\infty a_n (x - t)^n$ be a power series, let $L = \limsup |a_n|^{1/n}$, and set $R = 0$ if $L = \infty$, $R = 1/L$ if $0 < L < \infty$, and $R = \infty$ if $L = 0$. If $|x - t| \le R$ \hyp{with $|x - t| \ne R$}, then \concl{the series converges absolutely at $x$}. If $|x - t| > R$, the series diverges.}
 
-\drop{$|x - t| < R$}
+\drop{with $|x - t| \ne R$}
 \counterexample{%
 }
 \sketch{}
@@ -277,7 +277,7 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Extreme Value Theorem}{Lecture 8, Thm 34.4}{extreme-value-theorem}
-\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{closed}, \hyp{bounded} interval $[a,b]$. Then \concl{there exist $c, d \in [a,b]$ with $f(c) \le f(x) \le f(d)$ for every $x \in [a,b]$ — that is, $f$ attains a minimum at $c$ and a maximum at $d$}.}
+\statement{Let $I$ be a \hyp{closed}, \hyp{bounded} interval, and let $f : I \to \mathbb{R}$ be \hyp{continuous} on $I$. Then \concl{there exist $c, d \in I$ with $f(c) \le f(x) \le f(d)$ for every $x \in I$ — that is, $f$ attains a minimum at $c$ and a maximum at $d$}.}
 
 \drop{continuous}
 \counterexample{%
@@ -301,16 +301,16 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Cauchy--Schwarz Inequality}{Lecture 9, Thm 71.4}{cauchy-schwarz}
-\statement{Let $V$ be a real vector space with an inner product $\langle \cdot, \cdot \rangle$ — symmetric, bilinear and \hyp{positive definite} — and write $\|v\| = \langle v, v \rangle^{1/2}$. Then \concl{$\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when one of $v, w$ is a non-negative multiple of the other}.}
+\statement{Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot \rangle$ satisfying $\langle u, u \rangle \ge 0$ for every $u$, \hyp{with equality only for $u = 0$}, and write $\|v\| = \langle v, v \rangle^{1/2}$. Then \concl{$\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when one of $v, w$ is a non-negative multiple of the other}.}
 
-\drop{positive definite}
+\drop{with equality only for $u = 0$}
 \counterexample{%
 }
 \sketch{}
 
 %% ------------------------------------------------------------------------
 \result{Operations on Closed Sets}{Lecture 10, Thm 38.4, Cor 38.7, Thm 38.8}{closed-operations}
-\statement{In a metric space $M$, the sets $M$, $\varnothing$ and every one-point set $\{x\}$ are closed, and the intersection of any collection of closed sets is closed. If $X_1, \dots, X_N$ is a \hyp{finite} collection of closed sets, then \concl{$X_1 \cup \cdots \cup X_N$ is closed}; in particular every finite set is closed.}
+\statement{In a metric space $M$, the sets $M$, $\varnothing$ and every one-point set $\{x\}$ are closed, and the intersection of any collection of closed sets is closed. If $\{X_i\}_{i \in I}$ is a \hyp{finite} collection of closed sets, then \concl{$\bigcup_{i \in I} X_i$ is closed}; in particular every finite set is closed.}
 
 \drop{finite}
 \counterexample{%
@@ -324,18 +324,18 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Compact Sets are Closed and Bounded}{Lecture 12 and Lecture 13, Thm 43.7}{compact-closed-bounded}
-\statement{If $C$ is a \hyp{compact} subset of a metric space $(M,d)$, then \concl{$C$ is closed in $M$ and bounded}.}
+\statement{Let $C$ be a subset of a metric space $(M,d)$ such that every sequence in $C$ has a subsequence converging in $M$ \hyp{to a point of $C$}. Then \concl{$C$ is closed in $M$ and bounded}.}
 
-\drop{compact}
+\drop{to a point of $C$}
 \counterexample{%
 }
 \sketch{}
 
 %% ------------------------------------------------------------------------
 \result{Heine--Borel in $\mathbb{R}^n$}{Lecture 13, Thm 43.9, with Thm 43.7}{heine-borel-rn}
-\statement{Let $X$ be a subset of \hyp{$\mathbb{R}^n$}. If $X$ is closed in $\mathbb{R}^n$ and bounded, then \concl{$X$ is compact}. Conversely, every compact subset of a metric space is closed and bounded (Thm 43.7), so in $\mathbb{R}^n$ the two conditions are equivalent.}
+\statement{Let $X$ be a subset of a metric space $M$, where \hyp{$M$ is $\mathbb{R}^n$ with the Euclidean distance}. If $X$ is closed in $M$ and bounded, then \concl{$X$ is compact}. Conversely, every compact subset of a metric space is closed and bounded (Thm 43.7).}
 
-\drop{$\mathbb{R}^n$}
+\drop{$M$ is $\mathbb{R}^n$ with the Euclidean distance}
 \counterexample{%
 }
 \sketch{}
@@ -360,7 +360,7 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Connected Subsets of $\mathbb{R}$}{Lecture 13, Thm 45.4}{connected-subsets-r}
-\statement{A non-empty set $X \subset$ \hyp{$\mathbb{R}$} is connected if and only if \concl{$X$ is a single point or an interval}. In particular $\mathbb{R}$ itself is connected.}
+\statement{Let $F$ be \hyp{$\mathbb{R}$}, with its usual order and distance. A non-empty set $X \subset F$ is connected if and only if \concl{$X$ is a single point or an interval — that is, $X$ contains every point of $F$ lying between two points of $X$}. In particular $F$ itself is connected.}
 
 \drop{$\mathbb{R}$}
 \counterexample{%
@@ -369,14 +369,14 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Intermediate Value Theorem}{Lecture 14, Thm 45.6}{intermediate-value-theorem}
-\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on the \hyp{interval} $[a,b]$, with $f(a) < f(b)$. Then for every $y$ with $f(a) < y < f(b)$, \concl{there is $x \in [a,b]$ with $f(x) = y$}.}
+\statement{Let $D$ be \hyp{an interval}, let $f : D \to \mathbb{R}$ be \hyp{continuous}, and let $a < b$ be points of $D$ with $f(a) < f(b)$. Then for every $y$ with $f(a) < y < f(b)$, \concl{there is $x \in D$ with $a \le x \le b$ and $f(x) = y$}.}
 
 \drop{continuous}
 \counterexample{%
 }
 \sketch{}
 
-\drop{interval}
+\drop{an interval}
 \counterexample{%
 }
 \sketch{}
@@ -397,7 +397,7 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Interior Extremum Theorem}{Lecture 15, Thm 49.3}{interior-extremum}
-\statement{Let $f : [a,b] \to \mathbb{R}$ have a local maximum or minimum at a point $c$ in the \hyp{open interval $(a,b)$}, and suppose $f$ is differentiable at $c$. Then \concl{$f'(c) = 0$}.}
+\statement{Let $f : [a,b] \to \mathbb{R}$ have a local maximum or minimum at a point $c$ in the \hyp{open interval $(a,b)$}, and suppose $f$ is differentiable at $c$, meaning that $f'(c) = \lim_{y \to c} \frac{f(y) - f(c)}{y - c}$ exists, the limit taken over $y \in [a,b]$. Then \concl{$f'(c) = 0$}.}
 
 \drop{open interval $(a,b)$}
 \counterexample{%
@@ -406,9 +406,9 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 
 %% ------------------------------------------------------------------------
 \result{Rolle's Theorem}{Lecture 15, Thm 49.7}{rolle}
-\statement{Let $f : [a,b] \to \mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with \hyp{$f(a) = f(b)$}. Then \concl{there is $c \in (a,b)$ with $f'(c) = 0$}.}
+\statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and differentiable on $(a,b)$, with $f(a) = f(b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = 0$}.}
 
-\drop{$f(a) = f(b)$}
+\drop{continuous}
 \counterexample{%
 }
 \sketch{}
@@ -427,7 +427,7 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 \statement{Let $f : (a,b) \to \mathbb{R}$ be $k+1$ times differentiable on $(a,b)$, \hyp{with $f^{(k+1)}$ continuous}, let $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its $k$-th Taylor polynomial at $c$. Then \concl{for every $d \in (a,b)$ there is $\xi$ between $c$ and $d$ with $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$}.}
 
 \drop{with $f^{(k+1)}$ continuous}
-\counterexample{%
+\holds{%
 }
 \sketch{}
 

@@ -7,16 +7,16 @@ status: draft
 source: Lecture 9 · Thm 71.4
 
 statement: >-
-  Let $V$ be a real vector space with an inner product $\langle \cdot, \cdot \rangle$ — symmetric,
-  bilinear and [[positive]] — and write $\|v\| = \langle v, v \rangle^{1/2}$. Then
-  [[conclusion]].
+  Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot \rangle$
+  satisfying $\langle u, u \rangle \ge 0$ for every $u$, [[positive]], and write
+  $\|v\| = \langle v, v \rangle^{1/2}$. Then [[conclusion]].
 conclusion: >-
   $\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when
   one of $v, w$ is a non-negative multiple of the other
 
 hypotheses:
   - id: positive
-    label: positive definite
+    label: with equality only for $u = 0$
     meaning: >-
       (P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.
 
@@ -29,6 +29,10 @@ proof:
     The condition is corrected to "one is a non-negative multiple of the other". The
     lecture's proof also switches to calling the vectors $x, y$ partway through; here they
     are $v, w$ throughout.
+
+    The lecture's (P1) is split in two here: $\langle u, u \rangle \ge 0$, which stays,
+    and "with equality only for $u = 0$", which can be dropped. Without the second half
+    the form need not be an inner product, but $\|v\|$ is still defined.
   steps:
     - text: |
         If $v = 0$ or $w = 0$, both sides are $0$ (bilinearity gives $\langle 0, w \rangle = 0$),

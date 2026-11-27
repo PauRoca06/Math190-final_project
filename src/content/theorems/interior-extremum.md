@@ -8,7 +8,7 @@ source: Lecture 15 · Thm 49.3
 
 statement: >-
   Let $f : [a,b] \to \mathbb{R}$ have a [[extremum]] at a point $c$ in the
-  [[interior]], and suppose $f$ is [[differentiable]] at $c$. Then [[conclusion]].
+  [[interior]], and suppose $f$ is [[differentiable]]. Then [[conclusion]].
 conclusion: $f'(c) = 0$
 
 hypotheses:
@@ -23,7 +23,7 @@ hypotheses:
     meaning: $c$ is not an endpoint, so $f$ is defined on both sides of $c$.
   - id: differentiable
     fixed: true
-    label: differentiable
+    label: differentiable at $c$, meaning that $f'(c) = \lim_{y \to c} \frac{f(y) - f(c)}{y - c}$ exists, the limit taken over $y \in [a,b]$
     meaning: The difference quotient of $f$ at $c$ has a limit $f'(c)$.
 
 proof:
@@ -31,6 +31,11 @@ proof:
     The lecture treats a local minimum; a local maximum is the same argument with every
     inequality reversed (or apply it to $-f$). The converse fails: $x^3$ has derivative $0$ at
     $0$ but no maximum or minimum there.
+
+    The lecture defines $f'(c)$ only at points inside the interval. The statement spells
+    out the limit, taken over the points of $[a,b]$, so that it still means something at
+    an endpoint when "open interval" is dropped; inside the interval it is the usual
+    derivative.
   steps:
     - text: |
         Suppose $c$ is a local minimum, so $f(y) \ge f(c)$ for every $y$ in $[a,b]$ within some

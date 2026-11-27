@@ -7,18 +7,28 @@ status: draft
 source: Lecture 12 and Lecture 13 · Thm 43.7
 
 statement: >-
-  If $C$ is a [[compact]] subset of a metric space $(M,d)$, then [[conclusion]].
+  Let $C$ be a subset of a metric space $(M,d)$ such that every sequence in $C$ has a
+  subsequence converging in $M$ [[compact]]. Then [[conclusion]].
 conclusion: $C$ is closed in $M$ and bounded
 
 hypotheses:
   - id: compact
-    label: compact
+    label: to a point of $C$
     meaning: >-
       Every open cover of $C$ has a finite subcover — equivalently (Thm 43.5), every sequence
       in $C$ has a subsequence converging to a point of $C$.
 
 proof:
+  note: >-
+    The lecture states the hypothesis as "$C$ is compact". By Thm 43.5 that is the same
+    as asking every sequence in $C$ to have a subsequence converging to a point of $C$,
+    which is how it is stated here, so that the place where the limit lands can be
+    dropped on its own.
   steps:
+    - text: |
+        By Thm 43.5 (compact means sequentially compact), the hypothesis says that $C$ is
+        compact: every open cover of $C$ has a finite subcover.
+      uses: [compact]
     - text: |
         **Bounded.** Fix a point $x \in M$. Every point of $M$ is some finite distance from $x$,
         and $\mathbb{N}$ is not bounded above (Thm 6.11), so the balls $B_n(x)$, $n \in \mathbb{N}$,
@@ -31,8 +41,7 @@ proof:
       uses: [compact]
     - text: |
         **Closed.** Let $x$ be a limit point of $C$: there is a sequence $\{x_n\}$ in $C$ with
-        $x_n \to x$. By Thm 43.5 (compact means sequentially compact), some subsequence
-        converges to a point $c$ of $C$.
+        $x_n \to x$. By hypothesis some subsequence converges to a point $c$ of $C$.
       uses: [compact]
     - text: |
         That subsequence also converges to $x$, because subsequences inherit the limit, and a
