@@ -29,6 +29,12 @@
  *      result is chosen, and the step appears inside its proof.
  *
  * `why` is one line saying why each one made the cut.
+ *
+ * "Starred in the Lecture N notes" means the handwritten notes mark that
+ * theorem number with a *. Nine results carry one, found by searching the
+ * text layer of LEC1-LEC17.pdf for a star next to a theorem number:
+ *   16.6 and 18.1 (L4), 34.2 (L8), 71.4 (L9), 43.5 and 43.7 (L12),
+ *   46.7 (L14), 49.6 (L16), 50.3 (L17).
  */
 export const CORE: { id: string; why: string }[] = [
   // Lectures 1–2 · Sets and the real numbers
@@ -37,7 +43,7 @@ export const CORE: { id: string; why: string }[] = [
 
   // Lectures 2–5 · Sequences
   { id: 'monotone-convergence', why: 'Completeness turned into a convergence test; behind e, aⁿ → 0 and series.' },
-  { id: 'bolzano-weierstrass', why: 'Bounded sequences have convergent subsequences; the seed of compactness.' },
+  { id: 'bolzano-weierstrass', why: 'Bounded sequences have convergent subsequences; the seed of compactness. Starred in the Lecture 4 notes.' },
 
   // Lectures 5–6 · Infinite series
   { id: 'nonneg-bounded', why: 'Why non-negative series are the easy case: convergence is just boundedness.' },
@@ -48,11 +54,11 @@ export const CORE: { id: string; why: string }[] = [
 
   // Lectures 7–8 · Limits and continuity on ℝ
   { id: 'function-limit-sequential', why: 'The bridge from sequences to functions.' },
-  { id: 'heine-borel-interval', why: 'Compactness of [a, b], before compactness has a name.' },
+  { id: 'heine-borel-interval', why: 'Compactness of [a, b], before compactness has a name. Starred in the Lecture 8 notes.' },
   { id: 'extreme-value-theorem', why: 'The payoff of the unit: a maximum must exist.' },
 
   // Lectures 8–12 · Metric spaces
-  { id: 'cauchy-schwarz', why: 'Makes ℝⁿ a metric space; the key inequality of Lecture 9.' },
+  { id: 'cauchy-schwarz', why: 'Makes ℝⁿ a metric space. Starred in the Lecture 9 notes.' },
   { id: 'closed-operations', why: 'Infinite unions of closed sets need not be closed.' },
 
   // Lectures 12–14 · Compactness, connectedness and completeness
@@ -66,8 +72,8 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'chain-rule', why: 'The rule every derivative computation uses, with a subtle second case.' },
   { id: 'interior-extremum', why: 'Why we set f′ = 0 to find a maximum, and why endpoints are exceptions.' },
   { id: 'rolle', why: 'The EVT and the interior extremum theorem combined; the step to the Mean Value Theorem.' },
-  { id: 'mean-value-theorem', why: 'How a derivative controls a function: behind monotonicity, L’Hôpital and Taylor (starred in lecture).' },
-  { id: 'taylor', why: 'Polynomial approximation with an explicit error term; the MVT is the case k = 0 (starred in lecture).' },
+  { id: 'mean-value-theorem', why: 'How a derivative controls a function: behind monotonicity, L’Hôpital and Taylor. Starred in the Lecture 16 notes.' },
+  { id: 'taylor', why: 'Polynomial approximation with an explicit error term; the MVT is the case k = 0. Starred in the Lecture 17 notes.' },
 
   // Lecture 17 · The Riemann integral
 ];
@@ -83,20 +89,20 @@ export const MAP_ONLY: { id: string; why: string }[] = [
   { id: 'cauchy-criterion', why: 'Convergence without knowing the limit: what completeness means for sequences.' },
   { id: 'term-test', why: 'The first check on any series, and the most misused one.' },
   { id: 'topological-continuity', why: 'Continuity in terms of open sets alone.' },
-  { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces.' },
+  { id: 'compact-iff-seq-compact', why: 'The two definitions of compactness agree in metric spaces. Starred in the Lecture 12 notes.' },
   { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
-  { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ (starred in lecture).' },
+  { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ. Starred in the Lecture 14 notes.' },
   { id: 'riemann-condition', why: 'The working test for integrability: squeeze the upper and lower sums together.' },
   { id: 'subsequence-limit', why: 'Required by five other proofs — the most-used result not yet on the map.' },
   { id: 'geometric-series', why: 'The one series in the course with a sum you can write down; every comparison ends here.' },
-  { id: 'eulers-number', why: 'Marked examinable in lecture, and the standard use of monotone convergence.' },
+  { id: 'eulers-number', why: 'The standard use of monotone convergence. Starred in the Lecture 4 notes.' },
   { id: 'continuity-epsilon-delta', why: 'The definition of continuity a student must be able to write down.' },
   { id: 'root-test', why: 'Stronger than the ratio test, since the limsup always exists; the radius of convergence rests on it.' },
   { id: 'open-closed-duality', why: 'The open-to-closed dictionary the whole metric-space unit runs on.' },
   { id: 'open-operations', why: 'The partner of the closed-set operations: arbitrary unions, finite intersections.' },
   { id: 'metric-sequential-continuity', why: 'The sequential criterion for continuity, now in a metric space.' },
   { id: 'relative-open-closed', why: 'Open and closed inside a subspace, which is what connectedness is stated with.' },
-  { id: 'compact-closed-bounded', why: 'The easy half of Heine–Borel, and the half that holds in any metric space.' },
+  { id: 'compact-closed-bounded', why: 'The easy half of Heine–Borel, and the half that holds in any metric space. Starred in the Lecture 12 notes.' },
   { id: 'differentiable-continuous', why: 'Differentiable implies continuous; Taylor and the Mean Value Theorem both lean on it.' },
 ];
 
