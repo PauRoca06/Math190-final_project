@@ -19,6 +19,11 @@ hypotheses:
     meaning: >-
       Either $a_n \le a_{n+1}$ for every $n$ (increasing), or $a_n \ge a_{n+1}$ for every
       $n$ (decreasing). The sequence never changes direction.
+    counterexample:
+      text: |
+        Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and
+        never settle on a limit. Consider $a_n = (-1)^n$. It is bounded, since every term is
+        $1$ or $-1$, but it does not converge: it oscillates between the two forever.
   - id: bounded
     label: bounded
     meaning: >-

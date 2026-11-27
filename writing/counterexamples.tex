@@ -144,11 +144,9 @@ the source file.}
 \statement{For every real number $\varepsilon$ that is \hyp{positive}, \concl{there is $n \in \mathbb{N}$ with $\tfrac1n < \varepsilon$}.}
 
 \drop{positive}
-\counterexample{%
-  Take $\varepsilon = 0$. Since $\tfrac1n > 0$ for all $n \in \mathbb{N}$, and
-  $\varepsilon = 0$, we have $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$
-  with $\tfrac1n < \varepsilon$.
-}
+\counterexample{Take $\varepsilon = 0$. Since $\tfrac1n > 0$ for every $n \in \mathbb{N}$, and
+$\varepsilon = 0$, we have $\tfrac1n > \varepsilon$ for every $n$. So there is no
+$n$ with $\tfrac1n < \varepsilon$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -156,14 +154,13 @@ the source file.}
 \statement{Let $S = \{r \in \mathbb{Q} : r < \sqrt2\}$, which is non-empty and bounded above. Among the numbers of \hyp{$\mathbb{Q}$}, \concl{none is a least upper bound for $S$}.}
 
 \drop{$\mathbb{Q}$}
-\counterexample{%
-  Suppose any real number may be a candidate. Then we can take $\sqrt2$, which is the
-  least upper bound, so the conclusion is false. It is an upper bound, since every element
-  of $S$ is smaller than $\sqrt2$. It is the least one, because for every
-  $\varepsilon > 0$ the density of $\mathbb{Q}$ gives a rational $r$ with
-  $\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$ -- so no number below
-  $\sqrt2$ is an upper bound.
-}
+\counterexample{Suppose any real number may be a candidate. Then we can take $\sqrt2$, which is the
+least upper bound, so the conclusion is false. It is an upper bound, since every
+element of $S$ is smaller than $\sqrt2$. It is the *least* one, because for every
+$\varepsilon > 0$ the density of $\mathbb{Q}$ (Thm 7.8 --- between any two different
+reals lies a rational) gives a rational $r$ with
+$\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$. So no number below
+$\sqrt2$ is an upper bound.}
 \sketch{}
 
 %% ========================================================================
@@ -176,8 +173,9 @@ the source file.}
 \statement{A \hyp{monotone} sequence $\{a_n\}$ of real numbers is convergent if and only if it is \hyp{bounded}. When it converges, \concl{the limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing, and $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing}.}
 
 \drop{monotone}
-\counterexample{%
-}
+\counterexample{Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and
+never settle on a limit. Consider $a_n = (-1)^n$. It is bounded, since every term is
+$1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 \sketch{}
 
 \drop{bounded}
