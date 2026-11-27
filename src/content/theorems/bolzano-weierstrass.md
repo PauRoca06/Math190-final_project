@@ -17,6 +17,12 @@ hypotheses:
   - id: bounded
     label: bounded
     meaning: There is a number $M$ with $|a_n| \le M$ for every $n$.
+    counterexample:
+      text: |
+        Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is not bounded. As
+        $n \to \infty$ the sequence diverges to infinity, so every subsequence of $\{a_n\}$
+        diverges to infinity as well: since $f$ is strictly increasing, $f(k) \ge k$, so
+        $a_{f(k)} = f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.
   - id: real
     fixed: true
     label: real
