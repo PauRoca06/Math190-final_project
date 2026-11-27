@@ -7,9 +7,9 @@
 %
 %  HOW TO USE IT
 %  -------------
-%  All 25 theorems of the selection are below in lecture order, each with
+%  All 24 theorems of the selection are below in lecture order, each with
 %  its statement printed for reference and one \drop block per hypothesis
-%  you are writing up: 31 in all. (A theorem's other hypotheses -- the ones
+%  you are writing up: 29 in all. (A theorem's other hypotheses -- the ones
 %  whose drop repeats one made elsewhere, or leaves nothing to conclude --
 %  are not in this file.)
 %  Fill in the braces. An empty slot prints a red "to write", so
@@ -173,8 +173,11 @@ $\sqrt2$ is an upper bound.}
 \statement{Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with $a_n \le b_n \le c_n$ for every $n$, and suppose $\lim a_n = L$ and $\lim c_n = M$, \hyp{with $L = M$}. Then \concl{$\lim_{n \to \infty} b_n = L$}.}
 
 \drop{with $L = M$}
-\counterexample{%
-}
+\counterexample{Suppose that $L \ne M$. Since $a_n \le c_n$ for every $n$ and limits preserve
+inequalities, $L < M$. Take the constant sequences $a_n = L$, $b_n = \frac{L+M}{2}$ and
+$c_n = M$, so that $a_n \le b_n \le c_n$ for every $n$. Then $\{b_n\}$ converges to
+$\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in (L, M)$, so the limit is not
+equal to $L$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -188,8 +191,8 @@ $1$ or $-1$, but it does not converge: it oscillates between the two forever.}
 \sketch{}
 
 \drop{bounded}
-\counterexample{%
-}
+\counterexample{Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is increasing, so monotone, but
+not bounded. As $n \to \infty$ the sequence diverges to infinity, so it does not converge.}
 \sketch{}
 
 %% ------------------------------------------------------------------------

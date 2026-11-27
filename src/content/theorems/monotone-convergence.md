@@ -29,6 +29,10 @@ hypotheses:
     meaning: >-
       There is a single number $M$ with $-|M| \le a_n \le |M|$ for every $n$, so the whole
       sequence fits inside one finite range.
+    counterexample:
+      text: |
+        Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is increasing, so monotone, but
+        not bounded. As $n \to \infty$ the sequence diverges to infinity, so it does not converge.
 
 proof:
   note: >-
