@@ -7,8 +7,7 @@ status: ready
 source: Lecture 9 · Thm 71.4
 
 statement: >-
-  Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot
-  \rangle$ satisfying $\langle u, u \rangle \ge 0$ for every $u \in V$, [[positive]], and
+  Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot \rangle$ satisfying $\langle u, u \rangle \ge 0$ for every $u \in V$, [[positive]], and
   write $\|v\| = \langle v, v \rangle^{1/2}$. Then [[conclusion]].
 conclusion: >-
   $\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when
@@ -21,8 +20,7 @@ hypotheses:
       (P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.
     counterexample:
       text: |
-        Suppose there exists some $u \ne 0$ such that $\langle u, u \rangle = 0$. For example, on $V
-        = \mathbb{R}^2$ take $\langle x, y \rangle = x_1 y_1$, which is symmetric and bilinear with
+        Suppose there exists some $u \ne 0$ such that $\langle u, u \rangle = 0$. For example, on $V = \mathbb{R}^2$ take $\langle x, y \rangle = x_1 y_1$, which is symmetric and bilinear with
         $\langle x, x \rangle = x_1^2 \ge 0$, but $\langle u, u \rangle = 0$ for $u = (0,1)$. Take
         $v = (1,0)$: neither of $u$ and $v$ is a multiple of the other.
       why: |
@@ -55,8 +53,7 @@ proof:
       uses: [positive]
     - text: |
         Expanding with bilinearity and symmetry,
-        $\langle u, u \rangle = \dfrac{\langle v, v \rangle}{\|v\|^2} + \dfrac{\langle w, w \rangle}{\|w\|^2}
-        - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|} = 2 - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|}$.
+        $\langle u, u \rangle = \dfrac{\langle v, v \rangle}{\|v\|^2} + \dfrac{\langle w, w \rangle}{\|w\|^2} - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|} = 2 - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|}$.
     - text: |
         So $0 \le 2 - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|}$, which rearranges to
         $\langle v, w \rangle \le \|v\|\,\|w\|$.

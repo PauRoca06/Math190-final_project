@@ -21,8 +21,7 @@ hypotheses:
       text: |
         Take $a_n = \frac{(-1)^n}{n}$, which is not decreasing, since its terms alternate in sign.
       why: |
-        We still have $\lim_{n\to\infty} a_n = 0$, but $(-1)^n a_n = (-1)^n \cdot (-1)^n \cdot
-        \frac{1}{n} = \frac{1}{n}$, and we know that $\sum_{n=1}^\infty \frac{1}{n}$, the harmonic
+        We still have $\lim_{n\to\infty} a_n = 0$, but $(-1)^n a_n = (-1)^n \cdot (-1)^n \cdot \frac{1}{n} = \frac{1}{n}$, and we know that $\sum_{n=1}^\infty \frac{1}{n}$, the harmonic
         series, diverges.
   - id: to-zero
     fixed: true

@@ -26,8 +26,7 @@ hypotheses:
         $L < M$. Take the constant sequences $a_n = L$, $b_n = \frac{L+M}{2}$ and $c_n = M$, so that
         $a_n \le b_n \le c_n$ for every $n$.
       why: |
-        Then $\{b_n\}$ converges to $\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in
-        (L, M)$, so the limit is not equal to $L$.
+        Then $\{b_n\}$ converges to $\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in (L, M)$, so the limit is not equal to $L$.
 
 proof:
   note: Thm 14.3 is stated in lecture without proof. The argument below is the standard one.

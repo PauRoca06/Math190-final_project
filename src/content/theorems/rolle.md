@@ -17,12 +17,10 @@ hypotheses:
     meaning: $f$ is continuous at every point of $[a,b]$, including the endpoints.
     counterexample:
       text: |
-        Suppose we do not require $f$ to be continuous on $[a,b]$. Consider the function $f : [0,1]
-        \to \mathbb{R}$ defined by $f(x) = x$ for $x \in [0,1)$ and $f(1) = 0$, which is not
+        Suppose we do not require $f$ to be continuous on $[a,b]$. Consider the function $f : [0,1] \to \mathbb{R}$ defined by $f(x) = x$ for $x \in [0,1)$ and $f(1) = 0$, which is not
         continuous at $1$ but is differentiable on $(0,1)$.
       why: |
-        Then $f'(x) = 1$ on all of $(0,1)$, so the derivative never vanishes even though $f(0) = 0 =
-        f(1)$.
+        Then $f'(x) = 1$ on all of $(0,1)$, so the derivative never vanishes even though $f(0) = 0 = f(1)$.
       figure:
         scene:
           type: function

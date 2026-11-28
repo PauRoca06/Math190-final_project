@@ -9,8 +9,7 @@ source: Lecture 6 · Thm 27.2
 statement: >-
   Let $t \in \mathbb{R}$, let $\sum_{n=1}^\infty a_n (x - t)^n$ be a power series about $t$,
   let $L = \limsup_{n \to \infty} |a_n|^{1/n}$, and set $R = 0$ if $L = \infty$, $R = 1/L$
-  if $0 < L < \infty$, and $R = \infty$ if $L = 0$, and let $x \in \mathbb{R}$. If $|x - t|
-  \le R$ [[inside]], then [[conclusion]]. If $|x - t| > R$, the series diverges at $x$.
+  if $0 < L < \infty$, and $R = \infty$ if $L = 0$, and let $x \in \mathbb{R}$. If $|x - t| \le R$ [[inside]], then [[conclusion]]. If $|x - t| > R$, the series diverges at $x$.
 conclusion: the series converges absolutely at $x$
 
 hypotheses:
@@ -20,16 +19,14 @@ hypotheses:
     counterexample:
       text: |
         Suppose we allow $|x - t| = R$. Take the geometric series $\sum_{n=1}^\infty x^n$, a power
-        series about $t = 0$ with $a_n = 1$ for every $n$, so that $L = \limsup_{n \to \infty}
-        1^{1/n} = 1$ and $R = 1$.
+        series about $t = 0$ with $a_n = 1$ for every $n$, so that $L = \limsup_{n \to \infty} 1^{1/n} = 1$ and $R = 1$.
       why: |
         We have that for $x = 1$, $|x - t| = 1 = R$, and every term is $x^n = 1^n = 1$. The terms do
         not tend to $0$, so by the Term Test the series diverges.
 
 proof:
   note: >-
-    The lecture writes $|x - t| < R$. That is written here as "$|x - t| \le R$ with $|x
-    - t| \ne R$", so that dropping it leaves exactly the boundary, the one case the
+    The lecture writes $|x - t| < R$. That is written here as "$|x - t| \le R$ with $|x - t| \ne R$", so that dropping it leaves exactly the boundary, the one case the
     theorem does not decide.
   steps:
     - text: |

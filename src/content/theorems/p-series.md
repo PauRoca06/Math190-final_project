@@ -24,13 +24,11 @@ proof:
         enough to bound those.
     - text: |
         Group the terms after the first in pairs:
-        $S_{2k+1} = 1 + \displaystyle\sum_{j=1}^{k} \left(\frac{1}{(2j)^p} + \frac{1}{(2j+1)^p}\right)
-        \le 1 + \sum_{j=1}^{k} \frac{2}{(2j)^p}$, because $(2j+1)^p \ge (2j)^p$.
+        $S_{2k+1} = 1 + \displaystyle\sum_{j=1}^{k} \left(\frac{1}{(2j)^p} + \frac{1}{(2j+1)^p}\right) \le 1 + \sum_{j=1}^{k} \frac{2}{(2j)^p}$, because $(2j+1)^p \ge (2j)^p$.
       uses: [p-gt-one]
     - text: |
         Since $\dfrac{2}{(2j)^p} = \dfrac{2^{1-p}}{j^p}$, this says
-        $S_{2k+1} \le 1 + 2^{1-p} \displaystyle\sum_{j=1}^{k} \frac{1}{j^p} = 1 + 2^{1-p} S_k
-        \le 1 + 2^{1-p} S_{2k+1}$, using $S_k \le S_{2k+1}$.
+        $S_{2k+1} \le 1 + 2^{1-p} \displaystyle\sum_{j=1}^{k} \frac{1}{j^p} = 1 + 2^{1-p} S_k \le 1 + 2^{1-p} S_{2k+1}$, using $S_k \le S_{2k+1}$.
     - text: |
         Rearranging, $S_{2k+1}\left(1 - 2^{1-p}\right) \le 1$. Because $p > 1$, the number
         $2^{1-p}$ is less than $1$, so $1 - 2^{1-p} > 0$ and we may divide:

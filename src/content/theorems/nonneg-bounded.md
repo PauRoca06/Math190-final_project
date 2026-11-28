@@ -7,8 +7,7 @@ status: ready
 source: Lecture 5 · Thm 24.1
 
 statement: >-
-  Let $\sum_{n=1}^\infty a_n$ be an infinite series with [[nonneg]], and let $s_n = a_1 +
-  \cdots + a_n$ be its $n$th partial sum. Then [[conclusion]].
+  Let $\sum_{n=1}^\infty a_n$ be an infinite series with [[nonneg]], and let $s_n = a_1 + \cdots + a_n$ be its $n$th partial sum. Then [[conclusion]].
 conclusion: >-
   $\sum_{n=1}^\infty a_n$ converges if and only if the sequence $\{s_n\}$ is bounded
 

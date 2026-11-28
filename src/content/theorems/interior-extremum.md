@@ -26,8 +26,7 @@ hypotheses:
         Suppose we allow the maximum or minimum to be attained at an endpoint of the closed interval
         $[0,1]$. Consider the function $f(x) = x$ defined on $[0,1]$.
       why: |
-        Since $f$ is strictly increasing it attains its minimum at $c_1 = 0$ and its maximum at $c_2
-        = 1$. However, $f'(x) = 1$ on all of its domain, since $\frac{f(y) - f(c)}{y - c} = 1$ for
+        Since $f$ is strictly increasing it attains its minimum at $c_1 = 0$ and its maximum at $c_2 = 1$. However, $f'(x) = 1$ on all of its domain, since $\frac{f(y) - f(c)}{y - c} = 1$ for
         every $y \ne c$, and at the endpoints the limit is simply taken over $y \in [0,1]$. So
         $f'(c_1) = f'(c_2) = 1 \ne 0$.
   - id: differentiable

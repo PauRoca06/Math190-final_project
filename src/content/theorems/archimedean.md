@@ -18,8 +18,7 @@ hypotheses:
       text: |
         Take $\varepsilon = 0$.
       why: |
-        Since $\tfrac1n > 0$ for every $n \in \mathbb{N}$, and $\varepsilon = 0$, we have $\tfrac1n
-        > \varepsilon$ for every $n$. So there is no $n$ with $\tfrac1n < \varepsilon$.
+        Since $\tfrac1n > 0$ for every $n \in \mathbb{N}$, and $\varepsilon = 0$, we have $\tfrac1n > \varepsilon$ for every $n$. So there is no $n$ with $\tfrac1n < \varepsilon$.
 
 proof:
   idea: |
