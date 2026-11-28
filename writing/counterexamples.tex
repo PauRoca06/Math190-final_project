@@ -279,8 +279,12 @@ by the Term Test the series diverges.}
 \statement{Let $f : X \to \mathbb{R}$ with $X \subset \mathbb{R}$, let $a$ be an accumulation point of $X$, and let $L \in \mathbb{R}$. Then $\lim_{x \to a} f(x) = L$ if and only if \concl{$\lim_{n \to \infty} f(a_n) = L$} for every sequence $\{a_n\} \subset X$ with $a_n \to a$ and \hyp{$a_n \ne a$ for every $n$}.}
 
 \drop{$a_n \ne a$ for every $n$}
-\counterexample{%
-}
+\counterexample{Suppose that we allow $a_n = a$ for some $n$. Consider the function
+$f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = 0$ for $x \ne a$ and $f(a) = 1$. Then
+$\lim_{x \to a} f(x) = 0$, since $f(x) = 0$ whenever $0 < |x - a|$, so $L = 0$; but this
+limit does not coincide with the value $f(a) = 1$. Take the constant sequence $a_n = a$,
+which converges to $a$. Then $f(a_n) = 1$ for every $n$, so
+$\lim_{n \to \infty} f(a_n) = 1 \ne L$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
