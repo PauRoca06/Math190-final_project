@@ -2,44 +2,78 @@
 
 **The hypotheses of real analysis, and what breaks without them.**
 
-An interactive website for Stanford Math 171 students, with two ways in:
+### → [pauroca06.github.io/Math190-final_project](https://pauroca06.github.io/Math190-final_project/)
 
-- **Map of Analysis** (`/map`): the theorems from the lectures, and the definitions they are
-  built on, as one connected graph. Pick a concept to see its statement and light up everything it rests on and leads to.
-- **Theorem pages** (`/theorems/…`): each theorem is a sentence whose hypotheses are switches. Drop
-  one, predict what goes wrong, then see the counterexample and the exact proof step that fails.
+An interactive companion to Stanford's Math 171 (real analysis). Each theorem is written with
+its hypotheses as switches: take one away, try to find a counterexample, then check yours
+against the one on the page.
 
-Math 190 Final Project · Pau Roca
+Math 190 Final Project · Pau Roca · Autumn 2026
 
 ---
 
-## Running it
+## Using the site
 
-Requires Node 22+.
+The home page lists **24 theorems in the order of the course**. Pick one.
+
+1. **Read the statement.** Each coloured phrase is a hypothesis; the underlined part is the
+   conclusion.
+2. **Click a hypothesis to drop it.** The site asks you to think of an example where every
+   other hypothesis still holds but the conclusion fails. Stuck? The proof below the statement
+   shows which steps used that hypothesis.
+3. **Show the counterexample.** You first see only the object (a sequence, a function, a set),
+   so you can work out for yourself what goes wrong. One more click shows the full argument,
+   with a figure where one helps, and the broken proof steps turn red.
+
+Press **Esc**, or click the hypothesis again, to put it back.
+
+The **[Map of Analysis](https://pauroca06.github.io/Math190-final_project/map/)** shows the
+course's central definitions and theorems, with an arrow from X to Y when the proof of Y uses
+X. Search it, or click a result to see what it rests on and what it leads to. It covers the
+main results, not every one.
+
+The **[About](https://pauroca06.github.io/Math190-final_project/about/)** page explains who the
+site is for, why it is built around counterexamples, how the theorems were chosen, and how AI
+was used.
+
+## What is in this repository
+
+| Where | What |
+|---|---|
+| [`src/content/theorems/`](src/content/theorems/) | **The mathematics.** One Markdown file per theorem: statement, hypotheses, counterexamples, figures, proof. |
+| [`src/content/map/concepts.yaml`](src/content/map/concepts.yaml) | The Map of Analysis: every concept and the results it is built on. |
+| [`src/data/core.ts`](src/data/core.ts) | Which theorems get a page, and why each was chosen. |
+| [`writing/counterexamples.tex`](writing/counterexamples.tex) | All 29 counterexamples in one LaTeX document ([PDF](writing/counterexamples.pdf)). |
+| [`AUTHORING.md`](AUTHORING.md) | How to write or edit a theorem page. No code needed. |
+| [`DESIGN.md`](DESIGN.md) | The look of the site and where each idea came from. |
+| `src/` (everything else) | The website code: Astro, React and KaTeX. |
+
+**Sources.** Every statement and proof follows the Math 171 lectures (Filippo Gaia, Stanford,
+Autumn 2026), and each carries its lecture and theorem number. Where a page departs from the
+lecture, a note above the proof says so. The course text is Johnsonbaugh and Pfaffenberger,
+*Foundations of Mathematical Analysis* (Marcel Dekker, 1981).
+
+## Running it yourself
+
+You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321/Math190-final_project/
-npm run build      # static site in dist/
-npm run preview    # serve the built site
-npm run check      # type-check everything
+npm run dev        # open http://localhost:4321/Math190-final_project/
 ```
 
-Every push to `main` runs `.github/workflows/deploy.yml`. Its build job always runs, and
-fails if any content file is invalid, so it doubles as a check on edits. Its deploy job runs
-only once GitHub Pages is switched on, which needs a plan that allows Pages for this repo:
+`npm run build` makes the static site in `dist/`. Every push to `main` builds the site and
+publishes it to GitHub Pages ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml));
+the build fails if any theorem file is invalid, so a broken edit never goes live.
 
-1. *Settings → Pages → Source*: **GitHub Actions**.
-2. *Settings → Secrets and variables → Actions → Variables*: add `PAGES_ENABLED` = `true`.
+## Editing or adding a theorem
 
-The site is then served at https://pauroca06.github.io/Math190-final_project/.
+Open its file in [`src/content/theorems/`](src/content/theorems/) and edit the text: it is
+plain Markdown with `$math$`. [AUTHORING.md](AUTHORING.md) explains every field. To give a new
+theorem a page, add its id to [`src/data/core.ts`](src/data/core.ts).
 
-## Adding or editing a theorem
-
-**See [AUTHORING.md](AUTHORING.md).** Theorems are plain Markdown files in
-`src/content/theorems/`. No code is needed for statements, proofs, counterexamples or graphs.
-
-## How the code is organised
+<details>
+<summary><strong>How the code is organised</strong></summary>
 
 ```
 src/
@@ -106,17 +140,4 @@ src/
 **Design rules:** content lives in `.md` and `.yaml` files, never in components. Colours live only
 in `tokens.css`. Each hypothesis keeps one colour everywhere: chip, figure, proof tags.
 
-**Source of the mathematics:** every statement, proof and dependency comes from the Math 171
-lecture notes (Lectures 1–17, the whole course), and carries the lecture and theorem number.
-The course units in `src/data/units.ts` follow the lectures, from the axioms for ℝ to the
-Riemann integral.
-
-Where a page departs from the lecture — a proof the lecture omits, a sketch filled in, or a
-correction of an error in the notes — it says so in a note above the proof.
-
-## Stack
-
-[Astro](https://astro.build) (static site) · React (interactive islands) · KaTeX (math) ·
-hand-written SVG figures · Newsreader and Caveat (Google Fonts).
-
-The look of the site and the reasons behind it are in [DESIGN.md](DESIGN.md).
+</details>
