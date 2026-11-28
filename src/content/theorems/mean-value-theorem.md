@@ -20,6 +20,14 @@ hypotheses:
   - id: differentiable
     label: differentiable
     meaning: $f$ has a derivative at every point strictly between $a$ and $b$.
+    counterexample:
+      text: |
+        Suppose $f$ need not be differentiable at every $c \in (a,b)$. Consider the function
+        $f(x) = |x|$ on the interval $[-1, 1]$, which is continuous. Then we have that
+        $\dfrac{f(1) - f(-1)}{1 - (-1)} = \dfrac{1 - 1}{2} = 0$, but the derivative of $f$ does
+        not vanish at any point in $(-1,1)$. For $x < 0$, the derivative is $f'(x) = -1$, and for
+        $x > 0$, it is $f'(x) = 1$. At $x = 0$ the difference quotient $\frac{|y| - 0}{y - 0}$
+        is $-1$ for $y < 0$ and $1$ for $y > 0$, so the derivative at $x = 0$ is not defined.
 
 proof:
   note: >-
