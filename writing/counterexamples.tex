@@ -425,8 +425,15 @@ $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y < 1$.}
 \statement{Let $f : M_1 \to M_2$ be a continuous map between metric spaces $(M_1, d_1)$ and $(M_2, d_2)$, with $M_1$ \hyp{compact}. Then \concl{$f$ is uniformly continuous — for every $\varepsilon > 0$ there is a single $\delta > 0$ with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all $x, y \in M_1$}.}
 
 \drop{compact}
-\counterexample{%
-}
+\counterexample{Take the non-compact metric space $M_1 = \mathbb{R}$ and the function $f(x) = x^2$, which
+is continuous. Fix $\varepsilon = 1$ and let $\delta > 0$. The points $x$ and
+$x + \frac{\delta}{2}$ are at distance $\frac{\delta}{2} < \delta$, and the difference
+between $f(x + \frac{\delta}{2})$ and $f(x)$ is given by
+$(x + \frac{\delta}{2})^2 - x^2 = \frac{\delta}{2}\left(2x + \frac{\delta}{2}\right)$.
+For $x = \frac{1}{\delta}$ we get that
+$\frac{\delta}{2}\left(2x + \frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} > \varepsilon$,
+so one single $\delta$ cannot guarantee uniform continuity of $x^2$: whatever $\delta$
+we pick, it fails for $\varepsilon = 1$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
