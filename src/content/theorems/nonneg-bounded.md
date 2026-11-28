@@ -3,7 +3,7 @@ title: Non-negative Series Converge Exactly When Bounded
 short: A series of non-negative terms converges exactly when its partial sums stay bounded.
 unit: series
 order: 4
-status: draft
+status: ready
 source: Lecture 5 · Thm 24.1
 
 statement: >-

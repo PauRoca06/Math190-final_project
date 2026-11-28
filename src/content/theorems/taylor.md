@@ -3,7 +3,7 @@ title: Taylor’s Theorem
 short: A smooth function is its Taylor polynomial plus an error that looks like the next term.
 unit: differentiation
 order: 7
-status: draft
+status: ready
 source: Lecture 17 · Thm 50.3
 
 statement: >-

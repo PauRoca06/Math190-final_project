@@ -3,7 +3,7 @@ title: Ratio Test
 short: If the ratio of consecutive terms settles below 1, the series converges absolutely.
 unit: series
 order: 11
-status: draft
+status: ready
 source: Lecture 6 · Thm 26.6
 
 statement: >-

@@ -3,7 +3,7 @@ title: Cauchy–Schwarz Inequality
 short: An inner product of two vectors is at most the product of their lengths.
 unit: metric
 order: 2
-status: draft
+status: ready
 source: Lecture 9 · Thm 71.4
 
 statement: >-

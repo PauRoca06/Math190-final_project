@@ -3,7 +3,7 @@ title: Heine–Cantor Theorem
 short: A continuous function on a compact space is uniformly continuous.
 unit: compactness
 order: 9
-status: draft
+status: ready
 source: Lecture 13 · Thm 44.5
 
 statement: >-

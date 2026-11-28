@@ -3,7 +3,7 @@ title: Sequential Criterion for Limits
 short: A function has limit L at a exactly when it sends every sequence approaching a to one approaching L.
 unit: continuity
 order: 1
-status: draft
+status: ready
 source: Lecture 7 · Thm 31.2
 
 statement: >-

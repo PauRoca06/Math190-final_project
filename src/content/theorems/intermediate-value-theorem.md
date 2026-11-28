@@ -3,7 +3,7 @@ title: Intermediate Value Theorem
 short: A continuous function on an interval takes every value between two of its values.
 unit: compactness
 order: 13
-status: draft
+status: ready
 source: Lecture 14 · Thm 45.6
 
 statement: >-

@@ -3,7 +3,7 @@ title: ℚ is Not Complete
 short: A bounded set of rationals can fail to have a least upper bound among the rationals.
 unit: reals
 order: 12
-status: draft
+status: ready
 source: Lecture 2 · Remark after Thm 7.8
 
 statement: >-

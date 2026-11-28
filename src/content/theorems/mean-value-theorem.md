@@ -3,7 +3,7 @@ title: Mean Value Theorem
 short: Somewhere inside the interval, the slope of the graph equals the slope of the chord.
 unit: differentiation
 order: 6
-status: draft
+status: ready
 source: Lecture 16 · Thm 49.6
 
 statement: >-

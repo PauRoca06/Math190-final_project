@@ -3,7 +3,7 @@ title: Comparison Test
 short: A series dominated by an absolutely convergent series converges absolutely.
 unit: series
 order: 9
-status: draft
+status: ready
 source: Lecture 6 · Thm 26.3
 
 statement: >-
