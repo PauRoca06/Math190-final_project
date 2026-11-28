@@ -81,6 +81,21 @@ function renderMark({ mark, scene, scales, labels }: MarkProps) {
       if (mark.label) labels.push({ px, py: PAD, text: mark.label, tone: color, place: 'right' });
       return <line className="plot__ref" x1={px} x2={px} y1={PAD} y2={scales.sy(view.y[0])} style={{ stroke: color }} />;
     }
+    case 'segment': {
+      const [x1, y1] = [sx(mark.from[0]), sy(mark.from[1])];
+      const [x2, y2] = [sx(mark.to[0]), sy(mark.to[1])];
+      if (mark.label) labels.push({ px: (x1 + x2) / 2, py: (y1 + y2) / 2, text: mark.label, tone: color, place: mark.place });
+      return (
+        <line
+          className={mark.dashed ? 'plot__ref' : 'plot__segment'}
+          x1={x1}
+          x2={x2}
+          y1={y1}
+          y2={y2}
+          style={{ stroke: color }}
+        />
+      );
+    }
     case 'note': {
       labels.push({ px: sx(mark.x), py: sy(mark.y), text: mark.text, tone: color, place: mark.place });
       return null;

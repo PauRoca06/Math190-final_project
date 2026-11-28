@@ -28,6 +28,33 @@ hypotheses:
         not vanish at any point in $(-1,1)$. For $x < 0$, the derivative is $f'(x) = -1$, and for
         $x > 0$, it is $f'(x) = 1$. At $x = 0$ the difference quotient $\frac{|y| - 0}{y - 0}$
         is $-1$ for $y < 0$ and $1$ for $y > 0$, so the derivative at $x = 0$ is not defined.
+      figure:
+        scene:
+          type: function
+          view: { x: [-1.3, 1.3], y: [-0.3, 1.35] }
+          pieces:
+            - { f: 'abs(x)', from: -1, to: 1 }
+          marks:
+            - { kind: segment, from: [-1, 1], to: [1, 1], label: 'chord, slope $0$', tone: fail }
+            - { kind: note, x: -0.62, y: 0.62, text: 'slope $-1$', place: left, tone: muted }
+            - { kind: note, x: 0.62, y: 0.62, text: 'slope $1$', place: right, tone: muted }
+            - { kind: point, x: 0, label: 'no $f''(0)$', tone: fail }
+        caption: >-
+          The chord from $(-1,1)$ to $(1,1)$ is flat, but the graph only has slopes $-1$ and $1$, and
+          at the corner $x = 0$ no slope at all.
+
+example:
+  scene:
+    type: function
+    view: { x: [-0.15, 1.2], y: [-0.15, 1.2] }
+    pieces:
+      - { f: 'x**2', from: 0, to: 1 }
+    marks:
+      - { kind: segment, from: [0, 0], to: [1, 1], label: 'chord, slope $1$', place: above-left, tone: muted }
+      - { kind: segment, from: [0.1, -0.15], to: [0.9, 0.65], dashed: false, label: 'tangent at $c$, slope $1$', place: right, tone: ok }
+      - { kind: point, x: 0.5, tone: ok }
+  caption: >-
+    Continuous and differentiable: somewhere in between, the tangent is parallel to the chord.
 
 proof:
   note: >-

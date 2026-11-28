@@ -23,6 +23,20 @@ hypotheses:
         $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there is no $x \in [0,1]$ with
         $f(x) = \frac{1}{2}$, since $f$ only takes the values $0$ and $1$. So the conclusion
         fails.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.25, 1.3], y: [-0.25, 1.3] }
+          pieces:
+            - { f: '0', from: 0, to: 1, open: [false, true] }
+            - { f: '1', from: 1, to: 1 }
+          marks:
+            - { kind: hline, y: 0.5, label: '$y = \tfrac12$', tone: fail }
+            - { kind: note, x: 1, y: 1, text: '$f(1) = 1$', place: above-left, tone: muted }
+            - { kind: note, x: 0.5, y: 0, text: '$f = 0$ on $[0,1)$', place: above, tone: muted }
+        caption: >-
+          $f$ jumps from $0$ straight to $1$ at $x = 1$, so the line $y = \tfrac12$ passes through
+          the jump without ever meeting the graph.
   - id: interval
     label: an interval
     meaning: >-
@@ -35,6 +49,36 @@ hypotheses:
         With $a = 0$ and $b = 1$ we have $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there
         are no values in the domain such that $f(x) = \frac{1}{2}$, since the only points of $D$
         are $0$ and $1$. So the conclusion fails.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.25, 1.3], y: [-0.25, 1.3] }
+          pieces:
+            - { f: '0', from: 0, to: 0 }
+            - { f: '1', from: 1, to: 1 }
+          marks:
+            - { kind: hline, y: 0.5, label: '$y = \tfrac12$', tone: fail }
+            - { kind: note, x: 0, y: 0, text: '$f(0) = 0$', place: above-right, tone: muted }
+            - { kind: note, x: 1, y: 1, text: '$f(1) = 1$', place: above-left, tone: muted }
+            - { kind: note, x: 0.5, y: 0, text: 'no points of $D$ here', place: above, tone: accent }
+        caption: >-
+          $D = \{0,1\}$ is just two points, so the graph is just two dots, and the line
+          $y = \tfrac12$ runs between them.
+
+example:
+  scene:
+    type: function
+    view: { x: [-0.25, 1.3], y: [-0.25, 1.3] }
+    pieces:
+      - { f: 'x**2', from: 0, to: 1 }
+    marks:
+      - { kind: hline, y: 0.5, label: '$y = \tfrac12$', tone: muted }
+      - { kind: point, x: 0, label: '$f(a)$', tone: muted }
+      - { kind: point, x: 1, label: '$f(b)$', tone: muted }
+      - { kind: point, x: 0.70710678, label: '$f(x) = y$', tone: ok }
+  caption: >-
+    Continuous on an interval: to get from $f(a)$ up to $f(b)$ the graph has to cross the
+    line $y$ somewhere in between.
 
 proof:
   note: >-

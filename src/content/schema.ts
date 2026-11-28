@@ -47,6 +47,16 @@ export const markSchema = z.discriminatedUnion('kind', [
     tone: tone.default('accent'),
   }),
   z.object({
+    /** A straight segment between two points: a chord, a tangent, a gap. */
+    kind: z.literal('segment'),
+    from: z.tuple([z.number(), z.number()]),
+    to: z.tuple([z.number(), z.number()]),
+    label: z.string().optional(),
+    place: z.enum(['above', 'below', 'right', 'left', 'above-right', 'above-left']).default('above'),
+    dashed: z.boolean().default(true),
+    tone: tone.default('accent'),
+  }),
+  z.object({
     /** Free-floating text anywhere on the figure. */
     kind: z.literal('note'),
     x: z.number(),

@@ -26,6 +26,40 @@ hypotheses:
         limit does not coincide with the value $f(a) = 1$. Take the constant sequence $a_n = a$,
         which converges to $a$. Then $f(a_n) = 1$ for every $n$, so
         $\lim_{n \to \infty} f(a_n) = 1 \ne L$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-1.1, 1.1], y: [-0.35, 1.3] }
+          pieces:
+            - { f: '0', from: -1.3, to: 0, open: [false, true] }
+            - { f: '0', from: 0, to: 1.3, open: [true, false] }
+            - { f: '1', from: 0, to: 0 }
+          marks:
+            - { kind: hline, y: 0, label: '$\lim_{x \to a} f(x) = 0$', tone: muted }
+            - { kind: point, x: 0, y: 1, label: '$f(a_n) = f(a) = 1$', tone: fail }
+        caption: >-
+          The limit at $a$ only looks at the points beside $a$, where $f = 0$. The constant sequence
+          $a_n = a$ looks at $a$ itself, where $f = 1$.
+
+example:
+  scene:
+    type: function
+    view: { x: [-1.1, 1.1], y: [-0.35, 1.3] }
+    pieces:
+      - { f: '0', from: -1.3, to: 0, open: [false, true] }
+      - { f: '0', from: 0, to: 1.3, open: [true, false] }
+      - { f: '1', from: 0, to: 0 }
+    marks:
+      - { kind: point, x: 0.8, y: 0, tone: ok }
+      - { kind: point, x: 0.4, y: 0, tone: ok }
+      - { kind: point, x: 0.2, y: 0, tone: ok }
+      - { kind: point, x: 0.1, y: 0, tone: ok }
+      - { kind: note, x: 0.45, y: 0, text: '$a_n \to a$, and $f(a_n) = 0$', place: above, tone: ok }
+      - { kind: note, x: 0, y: 1, text: '$f(a)$', place: right, tone: muted }
+      - { kind: note, x: 0, y: 0, text: '$a$', place: below, tone: muted }
+  caption: >-
+    A sequence with $a_n \ne a$ only ever sees the values beside $a$, so $f(a_n) \to 0$, the
+    limit, whatever $f(a)$ is.
 
 proof:
   steps:
