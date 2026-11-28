@@ -24,15 +24,16 @@ hypotheses:
     meaning: Every open cover of $M_1$ has a finite subcover.
     counterexample:
       text: |
-        Take the non-compact metric space $M_1 = \mathbb{R}$ and the function $f(x) = x^2$, which
-        is continuous. Fix $\varepsilon = 1$ and let $\delta > 0$. The points $x$ and
-        $x + \frac{\delta}{2}$ are at distance $\frac{\delta}{2} < \delta$, and the difference
-        between $f(x + \frac{\delta}{2})$ and $f(x)$ is given by
-        $(x + \frac{\delta}{2})^2 - x^2 = \frac{\delta}{2}\left(2x + \frac{\delta}{2}\right)$.
-        For $x = \frac{1}{\delta}$ we get that
-        $\frac{\delta}{2}\left(2x + \frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} > \varepsilon$,
-        so one single $\delta$ cannot guarantee uniform continuity of $x^2$: whatever $\delta$
-        we pick, it fails for $\varepsilon = 1$.
+        Take the non-compact metric space $M_1 = \mathbb{R}$ and the function $f(x) = x^2$, which is
+        continuous.
+      why: |
+        Fix $\varepsilon = 1$ and let $\delta > 0$. The points $x$ and $x + \frac{\delta}{2}$ are at
+        distance $\frac{\delta}{2} < \delta$, and the difference between $f(x + \frac{\delta}{2})$
+        and $f(x)$ is given by $(x + \frac{\delta}{2})^2 - x^2 = \frac{\delta}{2}\left(2x +
+        \frac{\delta}{2}\right)$. For $x = \frac{1}{\delta}$ we get that $\frac{\delta}{2}\left(2x +
+        \frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} > \varepsilon$, so one single $\delta$
+        cannot guarantee uniform continuity of $x^2$: whatever $\delta$ we pick, it fails for
+        $\varepsilon = 1$.
       figure:
         scene:
           type: function

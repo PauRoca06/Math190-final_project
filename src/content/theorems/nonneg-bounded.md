@@ -18,9 +18,11 @@ hypotheses:
     meaning: No term is negative.
     counterexample:
       text: |
-        Take $a_n = (-1)^n$. The partial sums $s_n$ alternate between $-1$ and $0$ forever.
-        Therefore, the sequence of partial sums is bounded, but it does not converge, so
-        $\sum_{n=1}^\infty a_n$ does not converge.
+        Take $a_n = (-1)^n$.
+      why: |
+        The partial sums $s_n$ alternate between $-1$ and $0$ forever. Therefore, the sequence of
+        partial sums is bounded, but it does not converge, so $\sum_{n=1}^\infty a_n$ does not
+        converge.
 
 proof:
   steps:

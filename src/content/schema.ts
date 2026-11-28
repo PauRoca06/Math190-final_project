@@ -150,6 +150,12 @@ export const counterexampleSchema = z.object({
    * heading, so it reads as the answer to "what breaks?".
    */
   text: z.string(),
+  /**
+   * Optional: the reasoning, held back until the student asks for it. When
+   * present, `text` is only the object (the first click shows it) and the
+   * second click shows `text` and `why` together, as one paragraph.
+   */
+  why: z.string().optional(),
   /** Optional: a nudge shown before the reveal. */
   hint: z.string().optional(),
   figure: figureSchema.optional(),

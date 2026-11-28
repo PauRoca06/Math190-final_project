@@ -50,6 +50,15 @@ every page in the selection, is the part the site exists for:
 | A picture of the counterexample | `counterexample.figure` | **you** |
 | A picture of the theorem working | `example` | **you** |
 
+**A counterexample is revealed in two steps.** `counterexample.text` is the object alone
+(the sequence, the function, the set), and `counterexample.why` is the rest of the
+paragraph. The first click shows the object and asks the student what now fails; the
+second shows `text` and `why` together, as one paragraph, with the figure, and only then
+is the conclusion marked false. So cut the paragraph at a sentence boundary, right after
+the object is on the table, and write it so the two halves read as one. Without a `why`,
+the whole counterexample shows on the first click. In `writing/counterexamples.tex` the two
+halves are printed together, as one `\counterexample`.
+
 Neither `proof.idea` nor the Markdown body below the frontmatter is shown on the site;
 both are kept as author notes, so the page stays on the counterexamples.
 

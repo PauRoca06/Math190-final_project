@@ -19,12 +19,13 @@ hypotheses:
     meaning: $f$ is continuous at every point of $I$.
     counterexample:
       text: |
-        Suppose $f$ can have discontinuities. Take $I = [0,1]$ and define $f(x) = \frac{1}{x}$
-        for $0 < x \le 1$ and $f(0) = 0$, so that $f$ is continuous at every point of $I$
-        except $0$. Since $f(x) = \frac{1}{x}$ grows without bound as $x$ approaches $0$, $f$
-        does not attain a maximum: for every $x \in (0,1]$ we have $\frac{x}{2} \in (0,1]$ and
-        $f\left(\frac{x}{2}\right) = \frac{2}{x} > f(x)$, while $f(0) = 0 < f(1)$. Thus there
-        does not exist such a point $d$ in $I$.
+        Suppose $f$ can have discontinuities. Take $I = [0,1]$ and define $f(x) = \frac{1}{x}$ for
+        $0 < x \le 1$ and $f(0) = 0$, so that $f$ is continuous at every point of $I$ except $0$.
+      why: |
+        Since $f(x) = \frac{1}{x}$ grows without bound as $x$ approaches $0$, $f$ does not attain a
+        maximum: for every $x \in (0,1]$ we have $\frac{x}{2} \in (0,1]$ and
+        $f\left(\frac{x}{2}\right) = \frac{2}{x} > f(x)$, while $f(0) = 0 < f(1)$. Thus there does
+        not exist such a point $d$ in $I$.
       figure:
         scene:
           type: function
@@ -46,12 +47,13 @@ hypotheses:
     meaning: The interval $I$ contains its endpoints.
     counterexample:
       text: |
-        Suppose we allow $I$ to be an interval that is not closed. Consider the function
-        $f(x) = x$ on the open interval $I = (0,1)$, which is bounded, and $f$ is continuous.
-        Since $f$ is strictly increasing on $I$ and $1$ is not in $I$, it does not attain a
-        maximum: for every $x \in (0,1)$, the point $\frac{x+1}{2}$, closer to $1$, is also in
-        $(0,1)$ and $f\left(\frac{x+1}{2}\right) = \frac{x+1}{2} > x = f(x)$. Thus there does
-        not exist such a point $d$ in $I$.
+        Suppose we allow $I$ to be an interval that is not closed. Consider the function $f(x) = x$
+        on the open interval $I = (0,1)$, which is bounded, and $f$ is continuous.
+      why: |
+        Since $f$ is strictly increasing on $I$ and $1$ is not in $I$, it does not attain a maximum:
+        for every $x \in (0,1)$, the point $\frac{x+1}{2}$, closer to $1$, is also in $(0,1)$ and
+        $f\left(\frac{x+1}{2}\right) = \frac{x+1}{2} > x = f(x)$. Thus there does not exist such a
+        point $d$ in $I$.
       figure:
         scene:
           type: function
@@ -71,11 +73,12 @@ hypotheses:
     meaning: $I$ has finite length, so neither end of it runs off to $\pm\infty$.
     counterexample:
       text: |
-        Suppose we allow $I$ to be an unbounded interval. Consider the function $f(x) = x$ on
-        the closed interval $I = [0,\infty)$, which contains its endpoint $0$, and $f$ is
-        continuous. Since $f(x) = x$ grows without bound as $x \to \infty$, it does not attain
-        a maximum at any point of $I$: for every $x \in I$ we have $x + 1 \in I$ and
-        $f(x + 1) = x + 1 > f(x)$. Thus there does not exist such a point $d$ in $I$.
+        Suppose we allow $I$ to be an unbounded interval. Consider the function $f(x) = x$ on the
+        closed interval $I = [0,\infty)$, which contains its endpoint $0$, and $f$ is continuous.
+      why: |
+        Since $f(x) = x$ grows without bound as $x \to \infty$, it does not attain a maximum at any
+        point of $I$: for every $x \in I$ we have $x + 1 \in I$ and $f(x + 1) = x + 1 > f(x)$. Thus
+        there does not exist such a point $d$ in $I$.
       figure:
         scene:
           type: function

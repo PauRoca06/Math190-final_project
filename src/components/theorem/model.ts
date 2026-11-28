@@ -48,6 +48,20 @@ export function parseStatement(statement: string): StatementPart[] {
  */
 export type ConclusionState = 'holds' | 'unknown' | 'fails';
 
+/**
+ * How far into a counterexample the student has read:
+ *   0 – nothing yet (predict first)
+ *   1 – the object only, when the counterexample holds its reasoning back
+ *   2 – the whole thing
+ */
+export type RevealStage = 0 | 1 | 2;
+
+/** The stage after one more click: a counterexample with no `why` goes straight to the end. */
+export function nextStage(h: Hypothesis | null, stage: RevealStage): RevealStage {
+  if (stage === 0 && h?.counterexample?.why) return 1;
+  return 2;
+}
+
 export function conclusionState(dropped: Hypothesis | null, revealed: boolean): ConclusionState {
   if (!dropped || dropped.stillHolds) return 'holds';
   return revealed && dropped.counterexample ? 'fails' : 'unknown';

@@ -22,13 +22,14 @@ hypotheses:
     meaning: $\sum |b_n|$ converges.
     counterexample:
       text: |
-        Take $a_n = \frac{(-1)^n}{n}$ and $b_n = \frac{2(-1)^n}{n}$. Both series converge by the
-        Alternating Series Test, and $|a_n| = \frac{1}{n} \le \frac{2}{n} = |b_n|$ for every
-        $n$. However, the series of absolute values,
-        $\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty \frac{1}{n}$ and
-        $\sum_{n=1}^\infty |b_n| = \sum_{n=1}^\infty \frac{2}{n} = 2\sum_{n=1}^\infty \frac{1}{n}$,
-        diverge, as they are proportional to the harmonic series. So
-        $\sum_{n=1}^\infty a_n$ does not converge absolutely.
+        Take $a_n = \frac{(-1)^n}{n}$ and $b_n = \frac{2(-1)^n}{n}$.
+      why: |
+        Both series converge by the Alternating Series Test, and $|a_n| = \frac{1}{n} \le
+        \frac{2}{n} = |b_n|$ for every $n$. However, the series of absolute values,
+        $\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty \frac{1}{n}$ and $\sum_{n=1}^\infty |b_n| =
+        \sum_{n=1}^\infty \frac{2}{n} = 2\sum_{n=1}^\infty \frac{1}{n}$, diverge, as they are
+        proportional to the harmonic series. So $\sum_{n=1}^\infty a_n$ does not converge
+        absolutely.
 
 proof:
   note: >-

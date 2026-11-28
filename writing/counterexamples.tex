@@ -144,9 +144,9 @@ the source file.}
 \statement{For every real number $\varepsilon$ that is \hyp{positive}, \concl{there is $n \in \mathbb{N}$ with $\tfrac1n < \varepsilon$}.}
 
 \drop{positive}
-\counterexample{Take $\varepsilon = 0$. Since $\tfrac1n > 0$ for every $n \in \mathbb{N}$, and
-$\varepsilon = 0$, we have $\tfrac1n > \varepsilon$ for every $n$. So there is no
-$n$ with $\tfrac1n < \varepsilon$.}
+\counterexample{Take $\varepsilon = 0$.
+Since $\tfrac1n > 0$ for every $n \in \mathbb{N}$, and $\varepsilon = 0$, we have $\tfrac1n
+> \varepsilon$ for every $n$. So there is no $n$ with $\tfrac1n < \varepsilon$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -154,13 +154,12 @@ $n$ with $\tfrac1n < \varepsilon$.}
 \statement{Let $S = \{r \in \mathbb{Q} : r < \sqrt2\}$, which is non-empty and bounded above. Among the elements of \hyp{$\mathbb{Q}$}, \concl{none is a least upper bound for $S$}.}
 
 \drop{$\mathbb{Q}$}
-\counterexample{Suppose any real number may be a candidate. Then we can take $\sqrt2$, which is the
-least upper bound, so the conclusion is false. It is an upper bound, since every
-element of $S$ is smaller than $\sqrt2$. It is the *least* one, because for every
-$\varepsilon > 0$ the density of $\mathbb{Q}$ (Thm 7.8 --- between any two different
-reals lies a rational) gives a rational $r$ with
-$\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$. So no number below
-$\sqrt2$ is an upper bound.}
+\counterexample{Suppose any real number may be a candidate. Then we can take $\sqrt2$, which is the least
+upper bound, so the conclusion is false.
+It is an upper bound, since every element of $S$ is smaller than $\sqrt2$. It is the *least*
+one, because for every $\varepsilon > 0$ the density of $\mathbb{Q}$ (Thm 7.8 --- between any
+two different reals lies a rational) gives a rational $r$ with $\sqrt2 - \varepsilon < r <
+\sqrt2$, and that $r$ lies in $S$. So no number below $\sqrt2$ is an upper bound.}
 \sketch{}
 
 %% ========================================================================
@@ -173,11 +172,11 @@ $\sqrt2$ is an upper bound.}
 \statement{Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences of real numbers with $a_n \le b_n \le c_n$ for every $n$, and suppose $\lim_{n \to \infty} a_n = L$ and $\lim_{n \to \infty} c_n = M$, \hyp{with $L = M$}. Then \concl{$\lim_{n \to \infty} b_n = L$}.}
 
 \drop{with $L = M$}
-\counterexample{Suppose that $L \ne M$. Since $a_n \le c_n$ for every $n$ and limits preserve
-inequalities, $L < M$. Take the constant sequences $a_n = L$, $b_n = \frac{L+M}{2}$ and
-$c_n = M$, so that $a_n \le b_n \le c_n$ for every $n$. Then $\{b_n\}$ converges to
-$\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in (L, M)$, so the limit is not
-equal to $L$.}
+\counterexample{Suppose that $L \ne M$. Since $a_n \le c_n$ for every $n$ and limits preserve inequalities,
+$L < M$. Take the constant sequences $a_n = L$, $b_n = \frac{L+M}{2}$ and $c_n = M$, so that
+$a_n \le b_n \le c_n$ for every $n$.
+Then $\{b_n\}$ converges to $\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in
+(L, M)$, so the limit is not equal to $L$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -185,14 +184,16 @@ equal to $L$.}
 \statement{If a \hyp{monotone} sequence $\{a_n\}$ of real numbers is \hyp{bounded}, then \concl{$\{a_n\}$ converges, and its limit is $\sup\{a_n : n \in \mathbb{N}\}$ if the sequence is increasing and $\inf\{a_n : n \in \mathbb{N}\}$ if it is decreasing}. Conversely, every convergent sequence of real numbers is bounded (Thm 13.2).}
 
 \drop{monotone}
-\counterexample{Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and
-never settle on a limit. Consider $a_n = (-1)^n$. It is bounded, since every term is
-$1$ or $-1$, but it does not converge: it oscillates between the two forever.}
+\counterexample{Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and never
+settle on a limit. Consider $a_n = (-1)^n$.
+It is bounded, since every term is $1$ or $-1$, but it does not converge: it oscillates
+between the two forever.}
 \sketch{}
 
 \drop{bounded}
-\counterexample{Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is increasing, so monotone, but
-not bounded. As $n \to \infty$ the sequence diverges to infinity, so it does not converge.}
+\counterexample{Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is increasing, so monotone, but not
+bounded.
+As $n \to \infty$ the sequence diverges to infinity, so it does not converge.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -200,10 +201,10 @@ not bounded. As $n \to \infty$ the sequence diverges to infinity, so it does not
 \statement{Let $\{a_n\}$ be a \hyp{bounded} sequence of real numbers. Then \concl{$\{a_n\}$ has a convergent subsequence — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}$ converges}.}
 
 \drop{bounded}
-\counterexample{Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is not bounded. As
-$n \to \infty$ the sequence diverges to infinity, so every subsequence of $\{a_n\}$
-diverges to infinity as well: since $f$ is strictly increasing, $f(k) \ge k$, so
-$a_{f(k)} = f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.}
+\counterexample{Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is not bounded.
+As $n \to \infty$ the sequence diverges to infinity, so every subsequence of $\{a_n\}$
+diverges to infinity as well: since $f$ is strictly increasing, $f(k) \ge k$, so $a_{f(k)} =
+f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.}
 \sketch{}
 
 %% ========================================================================
@@ -216,9 +217,10 @@ $a_{f(k)} = f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.}
 \statement{Let $\sum_{n=1}^\infty a_n$ be an infinite series with \hyp{$a_n \ge 0$ for every $n$}, and let $s_n = a_1 + \cdots + a_n$ be its $n$th partial sum. Then \concl{$\sum_{n=1}^\infty a_n$ converges if and only if the sequence $\{s_n\}$ is bounded}.}
 
 \drop{$a_n \ge 0$ for every $n$}
-\counterexample{Take $a_n = (-1)^n$. The partial sums $s_n$ alternate between $-1$ and $0$ forever.
-Therefore, the sequence of partial sums is bounded, but it does not converge, so
-$\sum_{n=1}^\infty a_n$ does not converge.}
+\counterexample{Take $a_n = (-1)^n$.
+The partial sums $s_n$ alternate between $-1$ and $0$ forever. Therefore, the sequence of
+partial sums is bounded, but it does not converge, so $\sum_{n=1}^\infty a_n$ does not
+converge.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -226,10 +228,10 @@ $\sum_{n=1}^\infty a_n$ does not converge.}
 \statement{Let $\{a_n\}$ be a \hyp{decreasing} sequence of real numbers with $\lim_{n \to \infty} a_n = 0$. Then \concl{$\sum_{n=1}^\infty (-1)^n a_n$ converges}.}
 
 \drop{decreasing}
-\counterexample{Take $a_n = \frac{(-1)^n}{n}$, which is not decreasing, since its terms alternate in
-sign. We still have $\lim_{n\to\infty} a_n = 0$, but
-$(-1)^n a_n = (-1)^n \cdot (-1)^n \cdot \frac{1}{n} = \frac{1}{n}$, and we know that
-$\sum_{n=1}^\infty \frac{1}{n}$, the harmonic series, diverges.}
+\counterexample{Take $a_n = \frac{(-1)^n}{n}$, which is not decreasing, since its terms alternate in sign.
+We still have $\lim_{n\to\infty} a_n = 0$, but $(-1)^n a_n = (-1)^n \cdot (-1)^n \cdot
+\frac{1}{n} = \frac{1}{n}$, and we know that $\sum_{n=1}^\infty \frac{1}{n}$, the harmonic
+series, diverges.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -237,13 +239,13 @@ $\sum_{n=1}^\infty \frac{1}{n}$, the harmonic series, diverges.}
 \statement{Let $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$ be infinite series with $|a_n| \le |b_n|$ for every $n$. If $\sum_{n=1}^\infty b_n$ converges \hyp{absolutely}, then \concl{$\sum_{n=1}^\infty a_n$ converges absolutely, and $\sum_{n=1}^\infty |a_n| \le \sum_{n=1}^\infty |b_n|$}.}
 
 \drop{absolutely}
-\counterexample{Take $a_n = \frac{(-1)^n}{n}$ and $b_n = \frac{2(-1)^n}{n}$. Both series converge by the
-Alternating Series Test, and $|a_n| = \frac{1}{n} \le \frac{2}{n} = |b_n|$ for every
-$n$. However, the series of absolute values,
-$\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty \frac{1}{n}$ and
-$\sum_{n=1}^\infty |b_n| = \sum_{n=1}^\infty \frac{2}{n} = 2\sum_{n=1}^\infty \frac{1}{n}$,
-diverge, as they are proportional to the harmonic series. So
-$\sum_{n=1}^\infty a_n$ does not converge absolutely.}
+\counterexample{Take $a_n = \frac{(-1)^n}{n}$ and $b_n = \frac{2(-1)^n}{n}$.
+Both series converge by the Alternating Series Test, and $|a_n| = \frac{1}{n} \le
+\frac{2}{n} = |b_n|$ for every $n$. However, the series of absolute values,
+$\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty \frac{1}{n}$ and $\sum_{n=1}^\infty |b_n| =
+\sum_{n=1}^\infty \frac{2}{n} = 2\sum_{n=1}^\infty \frac{1}{n}$, diverge, as they are
+proportional to the harmonic series. So $\sum_{n=1}^\infty a_n$ does not converge
+absolutely.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -252,9 +254,10 @@ $\sum_{n=1}^\infty a_n$ does not converge absolutely.}
 
 \drop{with $L \ne 1$}
 \counterexample{Suppose $L = 1$. Then we can take $a_n = \frac{1}{n}$, which is never $0$, and we obtain
-$\lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right| = \lim_{n \to \infty} \frac{n}{n+1} = 1$,
-so $L = 1$. However, we know that the harmonic series $\sum_{n=1}^\infty \frac{1}{n}$
-diverges, so it does not converge absolutely.}
+$\lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right| = \lim_{n \to \infty} \frac{n}{n+1} =
+1$, so $L = 1$.
+However, we know that the harmonic series $\sum_{n=1}^\infty \frac{1}{n}$ diverges, so it
+does not converge absolutely.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -262,11 +265,11 @@ diverges, so it does not converge absolutely.}
 \statement{Let $t \in \mathbb{R}$, let $\sum_{n=1}^\infty a_n (x - t)^n$ be a power series about $t$, let $L = \limsup_{n \to \infty} |a_n|^{1/n}$, and set $R = 0$ if $L = \infty$, $R = 1/L$ if $0 < L < \infty$, and $R = \infty$ if $L = 0$, and let $x \in \mathbb{R}$. If $|x - t| \le R$ \hyp{with $|x - t| \ne R$}, then \concl{the series converges absolutely at $x$}. If $|x - t| > R$, the series diverges at $x$.}
 
 \drop{with $|x - t| \ne R$}
-\counterexample{Suppose we allow $|x - t| = R$. Take the geometric series $\sum_{n=1}^\infty x^n$, a
-power series about $t = 0$ with $a_n = 1$ for every $n$, so that
-$L = \limsup_{n \to \infty} 1^{1/n} = 1$ and $R = 1$. We have that for $x = 1$,
-$|x - t| = 1 = R$, and every term is $x^n = 1^n = 1$. The terms do not tend to $0$, so
-by the Term Test the series diverges.}
+\counterexample{Suppose we allow $|x - t| = R$. Take the geometric series $\sum_{n=1}^\infty x^n$, a power
+series about $t = 0$ with $a_n = 1$ for every $n$, so that $L = \limsup_{n \to \infty}
+1^{1/n} = 1$ and $R = 1$.
+We have that for $x = 1$, $|x - t| = 1 = R$, and every term is $x^n = 1^n = 1$. The terms do
+not tend to $0$, so by the Term Test the series diverges.}
 \sketch{}
 
 %% ========================================================================
@@ -279,12 +282,12 @@ by the Term Test the series diverges.}
 \statement{Let $f : X \to \mathbb{R}$ with $X \subset \mathbb{R}$, let $a$ be an accumulation point of $X$, and let $L \in \mathbb{R}$. Then $\lim_{x \to a} f(x) = L$ if and only if \concl{$\lim_{n \to \infty} f(a_n) = L$} for every sequence $\{a_n\} \subset X$ with $a_n \to a$ and \hyp{$a_n \ne a$ for every $n$}.}
 
 \drop{$a_n \ne a$ for every $n$}
-\counterexample{Suppose that we allow $a_n = a$ for some $n$. Consider the function
-$f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = 0$ for $x \ne a$ and $f(a) = 1$. Then
-$\lim_{x \to a} f(x) = 0$, since $f(x) = 0$ whenever $0 < |x - a|$, so $L = 0$; but this
-limit does not coincide with the value $f(a) = 1$. Take the constant sequence $a_n = a$,
-which converges to $a$. Then $f(a_n) = 1$ for every $n$, so
-$\lim_{n \to \infty} f(a_n) = 1 \ne L$.}
+\counterexample{Suppose that we allow $a_n = a$ for some $n$. Consider the function $f : \mathbb{R} \to
+\mathbb{R}$ defined by $f(x) = 0$ for $x \ne a$ and $f(a) = 1$.
+Then $\lim_{x \to a} f(x) = 0$, since $f(x) = 0$ whenever $0 < |x - a|$, so $L = 0$; but
+this limit does not coincide with the value $f(a) = 1$. Take the constant sequence $a_n =
+a$, which converges to $a$. Then $f(a_n) = 1$ for every $n$, so $\lim_{n \to \infty} f(a_n)
+= 1 \ne L$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -295,10 +298,10 @@ $\lim_{n \to \infty} f(a_n) = 1 \ne L$.}
 \counterexample{Suppose $\mathcal{I}$ need not be a collection of open intervals, and let $a < b$. Take
 $\mathcal{I} = \{[x, x] : x \in [a,b]\}$, the collection of all singletons in $[a,b]$.
 Singletons are closed intervals, and together they cover $[a,b]$. But each point $x$ is
-covered only by its own singleton $[x, x]$, so if we drop a single one the interval is
-not fully covered. Hence finitely many $I_1, \dots, I_n \in \mathcal{I}$ cover only $n$
-points, while $[a,b]$ has infinitely many since $a < b$, so there are not finitely many
-$I_1, \dots, I_n \in \mathcal{I}$ with $[a,b] \subset \bigcup_{i=1}^{n} I_i$.}
+covered only by its own singleton $[x, x]$, so if we drop a single one the interval is not
+fully covered. Hence finitely many $I_1, \dots, I_n \in \mathcal{I}$ cover only $n$ points,
+while $[a,b]$ has infinitely many since $a < b$, so there are not finitely many $I_1, \dots,
+I_n \in \mathcal{I}$ with $[a,b] \subset \bigcup_{i=1}^{n} I_i$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -306,29 +309,29 @@ $I_1, \dots, I_n \in \mathcal{I}$ with $[a,b] \subset \bigcup_{i=1}^{n} I_i$.}
 \statement{Let $I$ be a \hyp{closed}, \hyp{bounded} interval, and let $f : I \to \mathbb{R}$ be \hyp{continuous} on $I$. Then \concl{there exist $c, d \in I$ with $f(c) \le f(x) \le f(d)$ for every $x \in I$ — that is, $f$ attains a minimum at $c$ and a maximum at $d$}.}
 
 \drop{continuous}
-\counterexample{Suppose $f$ can have discontinuities. Take $I = [0,1]$ and define $f(x) = \frac{1}{x}$
-for $0 < x \le 1$ and $f(0) = 0$, so that $f$ is continuous at every point of $I$
-except $0$. Since $f(x) = \frac{1}{x}$ grows without bound as $x$ approaches $0$, $f$
-does not attain a maximum: for every $x \in (0,1]$ we have $\frac{x}{2} \in (0,1]$ and
-$f\left(\frac{x}{2}\right) = \frac{2}{x} > f(x)$, while $f(0) = 0 < f(1)$. Thus there
-does not exist such a point $d$ in $I$.}
-\sketch{}
-
-\drop{closed}
-\counterexample{Suppose we allow $I$ to be an interval that is not closed. Consider the function
-$f(x) = x$ on the open interval $I = (0,1)$, which is bounded, and $f$ is continuous.
-Since $f$ is strictly increasing on $I$ and $1$ is not in $I$, it does not attain a
-maximum: for every $x \in (0,1)$, the point $\frac{x+1}{2}$, closer to $1$, is also in
-$(0,1)$ and $f\left(\frac{x+1}{2}\right) = \frac{x+1}{2} > x = f(x)$. Thus there does
+\counterexample{Suppose $f$ can have discontinuities. Take $I = [0,1]$ and define $f(x) = \frac{1}{x}$ for
+$0 < x \le 1$ and $f(0) = 0$, so that $f$ is continuous at every point of $I$ except $0$.
+Since $f(x) = \frac{1}{x}$ grows without bound as $x$ approaches $0$, $f$ does not attain a
+maximum: for every $x \in (0,1]$ we have $\frac{x}{2} \in (0,1]$ and
+$f\left(\frac{x}{2}\right) = \frac{2}{x} > f(x)$, while $f(0) = 0 < f(1)$. Thus there does
 not exist such a point $d$ in $I$.}
 \sketch{}
 
+\drop{closed}
+\counterexample{Suppose we allow $I$ to be an interval that is not closed. Consider the function $f(x) = x$
+on the open interval $I = (0,1)$, which is bounded, and $f$ is continuous.
+Since $f$ is strictly increasing on $I$ and $1$ is not in $I$, it does not attain a maximum:
+for every $x \in (0,1)$, the point $\frac{x+1}{2}$, closer to $1$, is also in $(0,1)$ and
+$f\left(\frac{x+1}{2}\right) = \frac{x+1}{2} > x = f(x)$. Thus there does not exist such a
+point $d$ in $I$.}
+\sketch{}
+
 \drop{bounded}
-\counterexample{Suppose we allow $I$ to be an unbounded interval. Consider the function $f(x) = x$ on
-the closed interval $I = [0,\infty)$, which contains its endpoint $0$, and $f$ is
-continuous. Since $f(x) = x$ grows without bound as $x \to \infty$, it does not attain
-a maximum at any point of $I$: for every $x \in I$ we have $x + 1 \in I$ and
-$f(x + 1) = x + 1 > f(x)$. Thus there does not exist such a point $d$ in $I$.}
+\counterexample{Suppose we allow $I$ to be an unbounded interval. Consider the function $f(x) = x$ on the
+closed interval $I = [0,\infty)$, which contains its endpoint $0$, and $f$ is continuous.
+Since $f(x) = x$ grows without bound as $x \to \infty$, it does not attain a maximum at any
+point of $I$: for every $x \in I$ we have $x + 1 \in I$ and $f(x + 1) = x + 1 > f(x)$. Thus
+there does not exist such a point $d$ in $I$.}
 \sketch{}
 
 %% ========================================================================
@@ -341,12 +344,12 @@ $f(x + 1) = x + 1 > f(x)$. Thus there does not exist such a point $d$ in $I$.}
 \statement{Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot \rangle$ satisfying $\langle u, u \rangle \ge 0$ for every $u \in V$, \hyp{with equality only for $u = 0$}, and write $\|v\| = \langle v, v \rangle^{1/2}$. Then \concl{$\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when one of $v, w$ is a non-negative multiple of the other}.}
 
 \drop{with equality only for $u = 0$}
-\counterexample{Suppose there exists some $u \ne 0$ such that $\langle u, u \rangle = 0$. For example,
-on $V = \mathbb{R}^2$ take $\langle x, y \rangle = x_1 y_1$, which is symmetric and
-bilinear with $\langle x, x \rangle = x_1^2 \ge 0$, but $\langle u, u \rangle = 0$ for
-$u = (0,1)$. Take $v = (1,0)$: neither of $u$ and $v$ is a multiple of the other. Then we
-have that $\langle u, v \rangle = 0 \cdot 1 = 0$ and $\|u\|\,\|v\| = 0 \cdot 1 = 0$, so
-the inequality still holds, but with equality of $\langle u, v \rangle$ and
+\counterexample{Suppose there exists some $u \ne 0$ such that $\langle u, u \rangle = 0$. For example, on $V
+= \mathbb{R}^2$ take $\langle x, y \rangle = x_1 y_1$, which is symmetric and bilinear with
+$\langle x, x \rangle = x_1^2 \ge 0$, but $\langle u, u \rangle = 0$ for $u = (0,1)$. Take
+$v = (1,0)$: neither of $u$ and $v$ is a multiple of the other.
+Then we have that $\langle u, v \rangle = 0 \cdot 1 = 0$ and $\|u\|\,\|v\| = 0 \cdot 1 = 0$,
+so the inequality still holds, but with equality of $\langle u, v \rangle$ and
 $\|u\|\,\|v\|$ even though $u$ and $v$ are not multiples of each other.}
 \sketch{}
 
@@ -355,10 +358,10 @@ $\|u\|\,\|v\|$ even though $u$ and $v$ are not multiples of each other.}
 \statement{In a metric space $M$, the sets $M$, $\varnothing$ and every one-point set $\{x\}$ are closed, and the intersection of any collection of closed sets is closed. If $\{X_i\}_{i \in I}$ is a \hyp{finite} collection of closed sets, then \concl{$\bigcup_{i \in I} X_i$ is closed}; in particular every finite set is closed.}
 
 \drop{finite}
-\counterexample{Consider the metric space $M = \mathbb{R}$ and the infinite collection of closed sets
-$X_n = [\frac{1}{n}, 1]$, where $n \in \mathbb{N}$. The union of these sets is equal to
-$(0, 1]$, which is not closed: $0$ is a limit point of $(0,1]$, since
-$\frac{1}{n} \in (0,1]$ and $\frac{1}{n} \to 0$, but $0 \notin (0,1]$.}
+\counterexample{Consider the metric space $M = \mathbb{R}$ and the infinite collection of closed sets $X_n =
+[\frac{1}{n}, 1]$, where $n \in \mathbb{N}$.
+The union of these sets is equal to $(0, 1]$, which is not closed: $0$ is a limit point of
+$(0,1]$, since $\frac{1}{n} \in (0,1]$ and $\frac{1}{n} \to 0$, but $0 \notin (0,1]$.}
 \sketch{}
 
 %% ========================================================================
@@ -371,13 +374,13 @@ $\frac{1}{n} \in (0,1]$ and $\frac{1}{n} \to 0$, but $0 \notin (0,1]$.}
 \statement{Let $C$ be a subset of a metric space $(M,d)$ such that every sequence in $C$ has a subsequence converging in $M$ \hyp{to a point of $C$}. Then \concl{$C$ is closed in $M$ and bounded}.}
 
 \drop{to a point of $C$}
-\counterexample{Consider the metric space $M = \mathbb{R}$ equipped with the usual distance function and
-let $C = (0,1)$. Every sequence in $C$ is bounded, so by the Bolzano--Weierstrass Theorem
-it has a subsequence converging in $\mathbb{R}$: $C$ satisfies what is left of the
-hypothesis. Now consider the sequence $a_n = \frac{1}{n+1}$. Clearly $a_n \in C$ for
-every $n$, but we have that $\lim_{n \to \infty} a_n = 0$ and $0 \notin C$. Therefore,
-$0$ is a limit point of $C$ that is not in $C$, so $C$ is not closed in $\mathbb{R}$,
-even though it is bounded.}
+\counterexample{Consider the metric space $M = \mathbb{R}$ equipped with the usual distance function and let
+$C = (0,1)$.
+Every sequence in $C$ is bounded, so by the Bolzano--Weierstrass Theorem it has a subsequence
+converging in $\mathbb{R}$: $C$ satisfies what is left of the hypothesis. Now consider the
+sequence $a_n = \frac{1}{n+1}$. Clearly $a_n \in C$ for every $n$, but we have that $\lim_{n
+\to \infty} a_n = 0$ and $0 \notin C$. Therefore, $0$ is a limit point of $C$ that is not in
+$C$, so $C$ is not closed in $\mathbb{R}$, even though it is bounded.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -386,22 +389,22 @@ even though it is bounded.}
 
 \drop{closed}
 \counterexample{Take $n = 1$ and the open interval $X = (0,1)$ in $\mathbb{R}$, which is bounded but not
-closed. Consider the open cover of $X$ by the balls $B_k$ of radius $1 - \frac{1}{k}$
-around $1$, that is $B_k = (\frac{1}{k}, 2 - \frac{1}{k})$, for $k \ge 2$. They cover
-$X$, since every $x \in X$ has $x > \frac{1}{k}$, so $x \in B_k$, for $k$ large enough.
-Then we have that we cannot keep only finitely many of them, since we must cover the
-points of $X$ close to $0$: the balls grow with $k$, so finitely many of them amount to
-the largest one, $B_K$, and it misses the point $\frac{1}{2K}$ of $X$. So $X$ is not
-compact.}
+closed.
+Consider the open cover of $X$ by the balls $B_k$ of radius $1 - \frac{1}{k}$ around $1$,
+that is $B_k = (\frac{1}{k}, 2 - \frac{1}{k})$, for $k \ge 2$. They cover $X$, since every
+$x \in X$ has $x > \frac{1}{k}$, so $x \in B_k$, for $k$ large enough. Then we have that we
+cannot keep only finitely many of them, since we must cover the points of $X$ close to $0$:
+the balls grow with $k$, so finitely many of them amount to the largest one, $B_K$, and it
+misses the point $\frac{1}{2K}$ of $X$. So $X$ is not compact.}
 \sketch{}
 
 \drop{bounded}
-\counterexample{Take $n = 1$ and the closed set $X = \mathbb{R}$, which is not bounded. Consider the open
-cover of $X$ by the balls $B_k = (-k, k)$ of radius $k$ around $0$, for $k \in \mathbb{N}$:
-every $x \in \mathbb{R}$ lies in $B_k$ once $k > |x|$. If we take finitely many balls, the
-largest of them, say $B_K$, contains all the others, and then $K + 1$ is not contained in
-any ball since $K + 1$ is larger than $K$. So we must take infinitely many $k$ to form an
-open cover, and thus $X$ is not compact.}
+\counterexample{Take $n = 1$ and the closed set $X = \mathbb{R}$, which is not bounded.
+Consider the open cover of $X$ by the balls $B_k = (-k, k)$ of radius $k$ around $0$, for $k
+\in \mathbb{N}$: every $x \in \mathbb{R}$ lies in $B_k$ once $k > |x|$. If we take finitely
+many balls, the largest of them, say $B_K$, contains all the others, and then $K + 1$ is not
+contained in any ball since $K + 1$ is larger than $K$. So we must take infinitely many $k$
+to form an open cover, and thus $X$ is not compact.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -410,14 +413,15 @@ open cover, and thus $X$ is not compact.}
 
 \drop{compact}
 \counterexample{Suppose $M_1$ need not be compact. Take $M_1 = [0,1) \cup \{2\}$ and let $f(x) = x$ on
-$[0,1)$, $f(2) = 1$. Then $M_2 = [0,1]$. $f$ is strictly increasing, so it is injective,
-and it hits every point of $[0,1]$, so it is a bijection. It is continuous: on $[0,1)$
-it is $f(x) = x$, and $2$ is isolated in $M_1$, since the only point of $M_1$ within
-$\frac{1}{2}$ of $2$ is $2$ itself. $M_1$ is not compact since it is not closed in
-$\mathbb{R}$ (Thm 43.7), since there are sequences in $M_1$ with a limit outside $M_1$:
-consider $a_n = 1 - \frac{1}{n}$, which has all terms in $M_1$ but converges to
-$1 \notin M_1$. Finally, $f^{-1}$ is not continuous at $1$ since $f^{-1}(1) = 2$ but
-$\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y < 1$.}
+$[0,1)$, $f(2) = 1$. Then $M_2 = [0,1]$.
+$f$ is strictly increasing, so it is injective, and it hits every point of $[0,1]$, so it is
+a bijection. It is continuous: on $[0,1)$ it is $f(x) = x$, and $2$ is isolated in $M_1$,
+since the only point of $M_1$ within $\frac{1}{2}$ of $2$ is $2$ itself. $M_1$ is not
+compact since it is not closed in $\mathbb{R}$ (Thm 43.7), since there are sequences in
+$M_1$ with a limit outside $M_1$: consider $a_n = 1 - \frac{1}{n}$, which has all terms in
+$M_1$ but converges to $1 \notin M_1$. Finally, $f^{-1}$ is not continuous at $1$ since
+$f^{-1}(1) = 2$ but $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y <
+1$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -425,15 +429,15 @@ $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y < 1$.}
 \statement{Let $f : M_1 \to M_2$ be a continuous map between metric spaces $(M_1, d_1)$ and $(M_2, d_2)$, with $M_1$ \hyp{compact}. Then \concl{$f$ is uniformly continuous — for every $\varepsilon > 0$ there is a single $\delta > 0$ with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all $x, y \in M_1$}.}
 
 \drop{compact}
-\counterexample{Take the non-compact metric space $M_1 = \mathbb{R}$ and the function $f(x) = x^2$, which
-is continuous. Fix $\varepsilon = 1$ and let $\delta > 0$. The points $x$ and
-$x + \frac{\delta}{2}$ are at distance $\frac{\delta}{2} < \delta$, and the difference
-between $f(x + \frac{\delta}{2})$ and $f(x)$ is given by
-$(x + \frac{\delta}{2})^2 - x^2 = \frac{\delta}{2}\left(2x + \frac{\delta}{2}\right)$.
-For $x = \frac{1}{\delta}$ we get that
-$\frac{\delta}{2}\left(2x + \frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} > \varepsilon$,
-so one single $\delta$ cannot guarantee uniform continuity of $x^2$: whatever $\delta$
-we pick, it fails for $\varepsilon = 1$.}
+\counterexample{Take the non-compact metric space $M_1 = \mathbb{R}$ and the function $f(x) = x^2$, which is
+continuous.
+Fix $\varepsilon = 1$ and let $\delta > 0$. The points $x$ and $x + \frac{\delta}{2}$ are at
+distance $\frac{\delta}{2} < \delta$, and the difference between $f(x + \frac{\delta}{2})$
+and $f(x)$ is given by $(x + \frac{\delta}{2})^2 - x^2 = \frac{\delta}{2}\left(2x +
+\frac{\delta}{2}\right)$. For $x = \frac{1}{\delta}$ we get that $\frac{\delta}{2}\left(2x +
+\frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} > \varepsilon$, so one single $\delta$
+cannot guarantee uniform continuity of $x^2$: whatever $\delta$ we pick, it fails for
+$\varepsilon = 1$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -441,21 +445,20 @@ we pick, it fails for $\varepsilon = 1$.}
 \statement{Let $D$ be \hyp{an interval}, let $f : D \to \mathbb{R}$ be \hyp{continuous}, and let $a < b$ be points of $D$ with $f(a) < f(b)$. Then for every $y$ with $f(a) < y < f(b)$, \concl{there is $x \in D$ with $a \le x \le b$ and $f(x) = y$}.}
 
 \drop{continuous}
-\counterexample{Suppose $f$ need not be continuous. Take $D = [0,1]$, which is an interval, and let
-$f(x) = 0$ for $x \in [0,1)$ and $f(1) = 1$, which is not continuous at $1$. With $a = 0$
-and $b = 1$ we have
-$f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there is no $x \in [0,1]$ with
-$f(x) = \frac{1}{2}$, since $f$ only takes the values $0$ and $1$. So the conclusion
-fails.}
+\counterexample{Suppose $f$ need not be continuous. Take $D = [0,1]$, which is an interval, and let $f(x) =
+0$ for $x \in [0,1)$ and $f(1) = 1$, which is not continuous at $1$.
+With $a = 0$ and $b = 1$ we have $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there is
+no $x \in [0,1]$ with $f(x) = \frac{1}{2}$, since $f$ only takes the values $0$ and $1$. So
+the conclusion fails.}
 \sketch{}
 
 \drop{an interval}
 \counterexample{Suppose we allow $D$ to not be an interval. Take $D = \{0, 1\}$; then we could define the
-function $f(0) = 0$ and $f(1) = 1$. It is continuous, since each point of $D$ is isolated:
-the only point of $D$ within $\frac{1}{2}$ of $0$ is $0$ itself, and likewise for $1$.
-With $a = 0$ and $b = 1$ we have $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there
-are no values in the domain such that $f(x) = \frac{1}{2}$, since the only points of $D$
-are $0$ and $1$. So the conclusion fails.}
+function $f(0) = 0$ and $f(1) = 1$.
+It is continuous, since each point of $D$ is isolated: the only point of $D$ within
+$\frac{1}{2}$ of $0$ is $0$ itself, and likewise for $1$. With $a = 0$ and $b = 1$ we have
+$f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there are no values in the domain such that
+$f(x) = \frac{1}{2}$, since the only points of $D$ are $0$ and $1$. So the conclusion fails.}
 \sketch{}
 
 %% ========================================================================
@@ -468,10 +471,10 @@ are $0$ and $1$. So the conclusion fails.}
 \statement{Let $f : [a,b] \to \mathbb{R}$ have a local maximum or minimum at a point $c$ in the \hyp{open interval $(a,b)$}, and suppose $f$ is differentiable at $c$, meaning that $f'(c) = \lim_{y \to c} \frac{f(y) - f(c)}{y - c}$ exists, the limit taken over $y \in [a,b]$. Then \concl{$f'(c) = 0$}.}
 
 \drop{open interval $(a,b)$}
-\counterexample{Suppose we allow the maximum or minimum to be attained at an endpoint of the closed
-interval $[0,1]$. Consider the function $f(x) = x$ defined on $[0,1]$. Since $f$ is
-strictly increasing it attains its minimum at $c_1 = 0$ and its maximum at $c_2 = 1$.
-However, $f'(x) = 1$ on all of its domain, since $\frac{f(y) - f(c)}{y - c} = 1$ for
+\counterexample{Suppose we allow the maximum or minimum to be attained at an endpoint of the closed interval
+$[0,1]$. Consider the function $f(x) = x$ defined on $[0,1]$.
+Since $f$ is strictly increasing it attains its minimum at $c_1 = 0$ and its maximum at $c_2
+= 1$. However, $f'(x) = 1$ on all of its domain, since $\frac{f(y) - f(c)}{y - c} = 1$ for
 every $y \ne c$, and at the endpoints the limit is simply taken over $y \in [0,1]$. So
 $f'(c_1) = f'(c_2) = 1 \ne 0$.}
 \sketch{}
@@ -481,10 +484,11 @@ $f'(c_1) = f'(c_2) = 1 \ne 0$.}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be \hyp{continuous} on $[a,b]$ and differentiable on $(a,b)$, with $f(a) = f(b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = 0$}.}
 
 \drop{continuous}
-\counterexample{Suppose we do not require $f$ to be continuous on $[a,b]$. Consider the function
-$f : [0,1] \to \mathbb{R}$ defined by $f(x) = x$ for $x \in [0,1)$ and $f(1) = 0$, which
-is not continuous at $1$ but is differentiable on $(0,1)$. Then $f'(x) = 1$ on all of
-$(0,1)$, so the derivative never vanishes even though $f(0) = 0 = f(1)$.}
+\counterexample{Suppose we do not require $f$ to be continuous on $[a,b]$. Consider the function $f : [0,1]
+\to \mathbb{R}$ defined by $f(x) = x$ for $x \in [0,1)$ and $f(1) = 0$, which is not
+continuous at $1$ but is differentiable on $(0,1)$.
+Then $f'(x) = 1$ on all of $(0,1)$, so the derivative never vanishes even though $f(0) = 0 =
+f(1)$.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
@@ -492,12 +496,13 @@ $(0,1)$, so the derivative never vanishes even though $f(0) = 0 = f(1)$.}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be continuous on $[a,b]$ and \hyp{differentiable} on $(a,b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = \dfrac{f(b) - f(a)}{b - a}$}.}
 
 \drop{differentiable}
-\counterexample{Suppose $f$ need not be differentiable at every $c \in (a,b)$. Consider the function
-$f(x) = |x|$ on the interval $[-1, 1]$, which is continuous. Then we have that
-$\dfrac{f(1) - f(-1)}{1 - (-1)} = \dfrac{1 - 1}{2} = 0$, but the derivative of $f$ does
-not vanish at any point in $(-1,1)$. For $x < 0$, the derivative is $f'(x) = -1$, and for
-$x > 0$, it is $f'(x) = 1$. At $x = 0$ the difference quotient $\frac{|y| - 0}{y - 0}$
-is $-1$ for $y < 0$ and $1$ for $y > 0$, so the derivative at $x = 0$ is not defined.}
+\counterexample{Suppose $f$ need not be differentiable at every $c \in (a,b)$. Consider the function $f(x) =
+|x|$ on the interval $[-1, 1]$, which is continuous.
+Then we have that $\dfrac{f(1) - f(-1)}{1 - (-1)} = \dfrac{1 - 1}{2} = 0$, but the
+derivative of $f$ does not vanish at any point in $(-1,1)$. For $x < 0$, the derivative is
+$f'(x) = -1$, and for $x > 0$, it is $f'(x) = 1$. At $x = 0$ the difference quotient
+$\frac{|y| - 0}{y - 0}$ is $-1$ for $y < 0$ and $1$ for $y > 0$, so the derivative at $x =
+0$ is not defined.}
 \sketch{}
 
 %% ------------------------------------------------------------------------

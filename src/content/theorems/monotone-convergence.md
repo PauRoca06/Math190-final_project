@@ -21,9 +21,11 @@ hypotheses:
       $n$ (decreasing). The sequence never changes direction.
     counterexample:
       text: |
-        Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and
-        never settle on a limit. Consider $a_n = (-1)^n$. It is bounded, since every term is
-        $1$ or $-1$, but it does not converge: it oscillates between the two forever.
+        Suppose $\{a_n\}$ is not monotone. Then even if it is bounded it can oscillate and never
+        settle on a limit. Consider $a_n = (-1)^n$.
+      why: |
+        It is bounded, since every term is $1$ or $-1$, but it does not converge: it oscillates
+        between the two forever.
   - id: bounded
     label: bounded
     meaning: >-
@@ -31,8 +33,10 @@ hypotheses:
       sequence fits inside one finite range.
     counterexample:
       text: |
-        Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is increasing, so monotone, but
-        not bounded. As $n \to \infty$ the sequence diverges to infinity, so it does not converge.
+        Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is increasing, so monotone, but not
+        bounded.
+      why: |
+        As $n \to \infty$ the sequence diverges to infinity, so it does not converge.
 
 proof:
   note: >-
