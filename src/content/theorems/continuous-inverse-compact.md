@@ -26,6 +26,17 @@ hypotheses:
   - id: compact
     label: compact
     meaning: Every open cover of $M_1$ has a finite subcover.
+    counterexample:
+      text: |
+        Suppose $M_1$ need not be compact. Take $M_1 = [0,1) \cup \{2\}$ and let $f(x) = x$ on
+        $[0,1)$, $f(2) = 1$. Then $M_2 = [0,1]$. $f$ is strictly increasing, so it is injective,
+        and it hits every point of $[0,1]$, so it is a bijection. It is continuous: on $[0,1)$
+        it is $f(x) = x$, and $2$ is isolated in $M_1$, since the only point of $M_1$ within
+        $\frac{1}{2}$ of $2$ is $2$ itself. $M_1$ is not compact since it is not closed in
+        $\mathbb{R}$ (Thm 43.7), since there are sequences in $M_1$ with a limit outside $M_1$:
+        consider $a_n = 1 - \frac{1}{n}$, which has all terms in $M_1$ but converges to
+        $1 \notin M_1$. Finally, $f^{-1}$ is not continuous at $1$ since $f^{-1}(1) = 2$ but
+        $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y < 1$.
 
 proof:
   steps:
