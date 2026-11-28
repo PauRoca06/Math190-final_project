@@ -32,5 +32,6 @@ writing/*.log
 writing/*.out
 writing/*.toc
 writing/*.pdf
+!writing/counterexamples.pdf
 writing/*.synctex.gz
 writing/~$*
