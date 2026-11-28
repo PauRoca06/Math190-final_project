@@ -505,8 +505,11 @@ is $-1$ for $y < 0$ and $1$ for $y > 0$, so the derivative at $x = 0$ is not def
 \statement{Let $k \ge 0$ be an integer, let $f : (a,b) \to \mathbb{R}$ be $k+1$ times differentiable on $(a,b)$, \hyp{with $f^{(k+1)}$ continuous}, let $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its $k$-th Taylor polynomial at $c$. Then \concl{for every $d \in (a,b)$ there is $\xi$ between $c$ and $d$ with $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$}.}
 
 \drop{with $f^{(k+1)}$ continuous}
-\holds{%
-}
+\holds{Check the proof again and you will notice that the hypothesis that $f^{(k+1)}$ is
+continuous is not used at any step. The intuition is that we apply the Mean Value Theorem
+$k+1$ times, to $g, g', \dots, g^{(k)}$, so its last application is to $g^{(k)}$, and
+for that we only need $g^{(k+1)}$ to exist, not to be continuous. After that,
+$f^{(k+1)}$ is only evaluated at the single point $\xi$.}
 \sketch{}
 
 

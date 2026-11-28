@@ -26,6 +26,12 @@ hypotheses:
     meaning: >-
       The last derivative is itself continuous. Together with the first hypothesis this says
       $f$ is of class $C^{k+1}$, which is how the lecture states the theorem.
+    stillHolds: |
+      Check the proof again and you will notice that the hypothesis that $f^{(k+1)}$ is
+      continuous is not used at any step. The intuition is that we apply the Mean Value Theorem
+      $k+1$ times, to $g, g', \dots, g^{(k)}$, so its last application is to $g^{(k)}$, and
+      for that we only need $g^{(k+1)}$ to exist, not to be continuous. After that,
+      $f^{(k+1)}$ is only evaluated at the single point $\xi$.
 
 proof:
   note: >-
