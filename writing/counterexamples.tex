@@ -396,8 +396,12 @@ compact.}
 \sketch{}
 
 \drop{bounded}
-\counterexample{%
-}
+\counterexample{Take $n = 1$ and the closed set $X = \mathbb{R}$, which is not bounded. Consider the open
+cover of $X$ by the balls $B_k = (-k, k)$ of radius $k$ around $0$, for $k \in \mathbb{N}$:
+every $x \in \mathbb{R}$ lies in $B_k$ once $k > |x|$. If we take finitely many balls, the
+largest of them, say $B_K$, contains all the others, and then $K + 1$ is not contained in
+any ball since $K + 1$ is larger than $K$. So we must take infinitely many $k$ to form an
+open cover, and thus $X$ is not compact.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
