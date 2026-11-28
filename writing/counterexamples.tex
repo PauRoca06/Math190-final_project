@@ -492,8 +492,12 @@ $(0,1)$, so the derivative never vanishes even though $f(0) = 0 = f(1)$.}
 \statement{Let $f : [a,b] \to \mathbb{R}$ be continuous on $[a,b]$ and \hyp{differentiable} on $(a,b)$. Then \concl{there is $c \in (a,b)$ with $f'(c) = \dfrac{f(b) - f(a)}{b - a}$}.}
 
 \drop{differentiable}
-\counterexample{%
-}
+\counterexample{Suppose $f$ need not be differentiable at every $c \in (a,b)$. Consider the function
+$f(x) = |x|$ on the interval $[-1, 1]$, which is continuous. Then we have that
+$\dfrac{f(1) - f(-1)}{1 - (-1)} = \dfrac{1 - 1}{2} = 0$, but the derivative of $f$ does
+not vanish at any point in $(-1,1)$. For $x < 0$, the derivative is $f'(x) = -1$, and for
+$x > 0$, it is $f'(x) = 1$. At $x = 0$ the difference quotient $\frac{|y| - 0}{y - 0}$
+is $-1$ for $y < 0$ and $1$ for $y > 0$, so the derivative at $x = 0$ is not defined.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
