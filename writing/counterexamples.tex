@@ -251,8 +251,10 @@ $\sum_{n=1}^\infty a_n$ does not converge absolutely.}
 \statement{Let $\sum_{n=1}^\infty a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit $L = \lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right|$ exists. If $L \le 1$ \hyp{with $L \ne 1$}, then \concl{$\sum_{n=1}^\infty a_n$ converges absolutely}. If instead $L > 1$, the series diverges.}
 
 \drop{with $L \ne 1$}
-\counterexample{%
-}
+\counterexample{Suppose $L = 1$. Then we can take $a_n = \frac{1}{n}$, which is never $0$, and we obtain
+$\lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right| = \lim_{n \to \infty} \frac{n}{n+1} = 1$,
+so $L = 1$. However, we know that the harmonic series $\sum_{n=1}^\infty \frac{1}{n}$
+diverges, so it does not converge absolutely.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
