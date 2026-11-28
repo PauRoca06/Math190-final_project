@@ -171,7 +171,7 @@ import { renderRich } from '../lib/rich';
         Filippo Gaia also suggested I could include different levels of generality for the
         conclusions of a theorem and ask students to prove or disprove whether it works at each level:
         for instance, one could check if the Cauchy–Schwarz inequality holds in <span set:html={renderRich('$\\mathbb{R}$')} />,
-        <span set:html={renderRich('$\\mathbb{R}^n$')} />, a vector space, a metric space. This is a way to look deeply at the
+        <span set:html={renderRich('$\\mathbb{R}^n$')} />, or a general inner product space. This is a way to look deeply at the
         structures of the different spaces studied in the course, and I wish I could have implemented
         it. Due to time constraints I decided to keep it outside the scope of this project. However,
         this idea of looking at different levels of generality informed the selection of results I
@@ -208,9 +208,9 @@ import { renderRich } from '../lib/rich';
           mathematical content.
         </li>
         <li>
-          To check my counterexamples once they were written and detect mistakes or clarity issues,
-          which I later corrected. This helped me ensure there are no mathematical mistakes in the
-          website and that the exposition is clear.
+          To check my counterexamples once they were written, correct mistakes and unclear passages,
+          and fill in formulas I marked; I reviewed and approved every change. This helped me ensure
+          there are no mathematical mistakes in the website and that the exposition is clear.
         </li>
         <li>
           To translate the theorems and proofs from my handwritten notes into TeX code and expand
@@ -219,9 +219,9 @@ import { renderRich } from '../lib/rich';
           reconstruction from my notes, and they are accurate.
         </li>
         <li>
-          To produce the figures for the counterexamples for which I decided to include one. The figures
-          were made directly from my own instructions. This allowed me to save time formatting the
-          figures while ensuring they were exactly what I intended, since I gave very clear instructions.
+          To design and draw figures for the counterexamples where they help, based on my written
+          counterexamples; I chose to include them and approved each one. This allowed me to save time
+          formatting the figures while ensuring they were exactly what I intended.
         </li>
       </ul>
       <p>AI was not used for the following:</p>
@@ -266,10 +266,11 @@ import { renderRich } from '../lib/rich';
     <section class="about__section">
       <h2 id="acknowledgements">Acknowledgements</h2>
       <p>
-        I am very grateful to everyone who provided ideas and feedback for this project, including my
-        peers in Math 190, the instructor Romain, the TA Talia, and the Math 171 instructor Filippo
-        Gaia. The website would look very different without their help and ideas, and they have helped
-        make the final result much better.
+        I am very grateful to everyone who provided ideas and feedback for this project, including Otis
+        Chodosh, Jaiden, my peers in Math 190, the instructor Romain, the TA Talia, and the Math 171
+        instructor Filippo Gaia. The website would look very different without their help and ideas, and they have helped
+        make the final result much better. The code for the site was written with Claude Code, as
+        described in Tools and generative AI above.
       </p>
     </section>
   </article>
