@@ -24,15 +24,14 @@ hypotheses:
     meaning: $X$ contains the limit of every convergent sequence built from its own points.
     counterexample:
       text: |
-        Take the open cube $X = (0,1)^n$ in $\mathbb{R}^n$, which is bounded but not closed. Let
-        $p = (1, \dots, 1)$ and consider the open cover of $X$ by the balls $B_k$ of radius
-        $\sqrt{n} - \frac{1}{k}$ around $p$, for $k \in \mathbb{N}$. They cover $X$, since every
-        $x \in X$ has $d(x, p) = \sqrt{\sum_{i=1}^n (1 - x_i)^2} < \sqrt{n}$, so $x \in B_k$ for
-        $k$ large enough. Then we have that we cannot keep only finitely many of them, since we
-        must cover the points of $X$ close to $0$: the balls grow with $k$, so finitely many of
-        them amount to the largest one, $B_K$, and it misses the point $x = (t, \dots, t)$ of
-        $X$ with $t = \frac{1}{K\sqrt{n}}$, where $d(x, p) = (1 - t)\sqrt{n} = \sqrt{n} - \frac{1}{K}$.
-        So $X$ is not compact.
+        Take $n = 1$ and the open interval $X = (0,1)$ in $\mathbb{R}$, which is bounded but not
+        closed. Consider the open cover of $X$ by the balls $B_k$ of radius $1 - \frac{1}{k}$
+        around $1$, that is $B_k = (\frac{1}{k}, 2 - \frac{1}{k})$, for $k \ge 2$. They cover
+        $X$, since every $x \in X$ has $x > \frac{1}{k}$, so $x \in B_k$, for $k$ large enough.
+        Then we have that we cannot keep only finitely many of them, since we must cover the
+        points of $X$ close to $0$: the balls grow with $k$, so finitely many of them amount to
+        the largest one, $B_K$, and it misses the point $\frac{1}{2K}$ of $X$. So $X$ is not
+        compact.
   - id: bounded
     label: bounded
     meaning: $X$ sits inside some ball $B_R(0)$.
