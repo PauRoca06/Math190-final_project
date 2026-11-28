@@ -3,7 +3,7 @@ title: Rolle’s Theorem
 short: A smooth function that starts and ends at the same height is flat somewhere in between.
 unit: differentiation
 order: 5
-status: draft
+status: ready
 source: Lecture 15 · Thm 49.7
 
 statement: >-

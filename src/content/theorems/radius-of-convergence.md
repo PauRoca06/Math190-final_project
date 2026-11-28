@@ -3,7 +3,7 @@ title: Radius of Convergence
 short: A power series converges absolutely inside a symmetric interval and diverges outside it.
 unit: series
 order: 13
-status: draft
+status: ready
 source: Lecture 6 · Thm 27.2
 
 statement: >-

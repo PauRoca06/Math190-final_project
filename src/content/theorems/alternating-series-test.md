@@ -3,7 +3,7 @@ title: Alternating Series Test
 short: If the terms decrease to zero, the alternating series converges.
 unit: series
 order: 7
-status: draft
+status: ready
 source: Lecture 5 · Thm 25.1
 
 statement: >-

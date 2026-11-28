@@ -3,7 +3,7 @@ title: Extreme Value Theorem
 short: A continuous function on a closed bounded interval attains a maximum and a minimum.
 unit: continuity
 order: 10
-status: draft
+status: ready
 source: Lecture 8 · Thm 34.4
 
 statement: >-

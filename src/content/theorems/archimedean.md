@@ -3,7 +3,7 @@ title: Archimedean Property
 short: However small a positive number is, some 1/n is smaller still.
 unit: reals
 order: 8
-status: draft
+status: ready
 source: Lecture 2 · Corollary to Thm 6.11
 
 statement: >-

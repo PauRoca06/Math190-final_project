@@ -3,7 +3,7 @@ title: Squeeze Theorem
 short: A sequence trapped between two sequences with the same limit shares that limit.
 unit: sequences
 order: 8
-status: draft
+status: ready
 source: Lecture 2 · Thm 14.3
 
 statement: >-

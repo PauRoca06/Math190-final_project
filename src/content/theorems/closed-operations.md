@@ -3,7 +3,7 @@ title: Operations on Closed Sets
 short: Finite unions and arbitrary intersections of closed sets are closed.
 unit: metric
 order: 6
-status: draft
+status: ready
 source: Lecture 10 · Thm 38.4, Cor 38.7, Thm 38.8
 
 statement: >-

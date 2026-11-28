@@ -3,7 +3,7 @@ title: Compact Sets are Closed and Bounded
 short: In any metric space, a compact set is closed and bounded.
 unit: compactness
 order: 4
-status: draft
+status: ready
 source: Lecture 12 and Lecture 13 · Thm 43.7
 
 statement: >-

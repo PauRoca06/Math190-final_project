@@ -3,7 +3,7 @@ title: Interior Extremum Theorem
 short: At a maximum or minimum inside the interval, the derivative is zero.
 unit: differentiation
 order: 4
-status: draft
+status: ready
 source: Lecture 15 · Thm 49.3
 
 statement: >-

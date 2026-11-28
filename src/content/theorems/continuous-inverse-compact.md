@@ -3,7 +3,7 @@ title: Continuous Inverse on a Compact Space
 short: A continuous bijection out of a compact space has a continuous inverse.
 unit: compactness
 order: 8
-status: draft
+status: ready
 source: Lecture 13 · Thm 44.3
 
 statement: >-

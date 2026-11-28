@@ -3,7 +3,7 @@ title: Heine–Borel Theorem
 short: Any cover of a closed bounded interval by open intervals has a finite subcover.
 unit: continuity
 order: 8
-status: draft
+status: ready
 source: Lecture 8 · Thm 34.2
 
 statement: >-

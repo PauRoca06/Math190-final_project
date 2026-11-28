@@ -3,7 +3,7 @@ title: Monotone Convergence Theorem
 short: A monotone sequence converges exactly when it is bounded.
 unit: sequences
 order: 9
-status: draft
+status: ready
 source: Lecture 4 · Thm 16.2
 
 statement: >-

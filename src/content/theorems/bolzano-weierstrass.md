@@ -3,7 +3,7 @@ title: Bolzano–Weierstrass Theorem
 short: Every bounded sequence of real numbers has a convergent subsequence.
 unit: sequences
 order: 13
-status: draft
+status: ready
 source: Lecture 4 · Thm 18.1
 
 statement: >-
