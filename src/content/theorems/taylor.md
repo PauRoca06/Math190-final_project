@@ -7,9 +7,10 @@ status: draft
 source: Lecture 17 · Thm 50.3
 
 statement: >-
-  Let $f : (a,b) \to \mathbb{R}$ be [[differentiable]] on $(a,b)$, [[continuous-top]], let
-  $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k} \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its
-  $k$-th Taylor polynomial at $c$. Then [[conclusion]].
+  Let $k \ge 0$ be an integer, let $f : (a,b) \to \mathbb{R}$ be [[differentiable]] on
+  $(a,b)$, [[continuous-top]], let $c \in (a,b)$, and let $P_k(x) = \sum_{j=0}^{k}
+  \tfrac{f^{(j)}(c)}{j!}(x - c)^j$ be its $k$-th Taylor polynomial at $c$. Then
+  [[conclusion]].
 conclusion: >-
   for every $d \in (a,b)$ there is $\xi$ between $c$ and $d$ with
   $f(d) = P_k(d) + \tfrac{f^{(k+1)}(\xi)}{(k+1)!}(d - c)^{k+1}$

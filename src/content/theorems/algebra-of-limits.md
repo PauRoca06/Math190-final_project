@@ -7,7 +7,8 @@ status: draft
 source: Lecture 3 · Thm 12.2–12.9
 
 statement: >-
-  Let $\lim a_n = L$ and $\lim b_n = M$. Then (i) $\lim (a_n + b_n) = L + M$; (ii)
+  Let $\{a_n\}$ and $\{b_n\}$ be sequences of real numbers with $\lim a_n = L$ and $\lim b_n
+  = M$, all limits being taken as $n \to \infty$. Then (i) $\lim (a_n + b_n) = L + M$; (ii)
   $\lim c\,a_n = cL$ for every $c \in \mathbb{R}$; (iii) $\lim a_n b_n = LM$. If moreover
   [[nonzero]], then [[conclusion]].
 conclusion: >-

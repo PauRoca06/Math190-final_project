@@ -7,10 +7,10 @@ status: draft
 source: Lecture 6 · Thm 27.2
 
 statement: >-
-  Let $\sum_{n=1}^\infty a_n (x - t)^n$ be a power series, let
-  $L = \limsup |a_n|^{1/n}$, and set $R = 0$ if $L = \infty$, $R = 1/L$ if
-  $0 < L < \infty$, and $R = \infty$ if $L = 0$. If $|x - t| \le R$ [[inside]], then [[conclusion]]. If
-  $|x - t| > R$, the series diverges.
+  Let $t \in \mathbb{R}$, let $\sum_{n=1}^\infty a_n (x - t)^n$ be a power series about $t$,
+  let $L = \limsup_{n \to \infty} |a_n|^{1/n}$, and set $R = 0$ if $L = \infty$, $R = 1/L$
+  if $0 < L < \infty$, and $R = \infty$ if $L = 0$, and let $x \in \mathbb{R}$. If $|x - t|
+  \le R$ [[inside]], then [[conclusion]]. If $|x - t| > R$, the series diverges at $x$.
 conclusion: the series converges absolutely at $x$
 
 hypotheses:

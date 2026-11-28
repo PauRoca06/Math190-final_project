@@ -7,8 +7,8 @@ status: draft
 source: Lecture 15 · Thm 48.6
 
 statement: >-
-  Let $f : (a,b) \to \mathbb{R}$ and $g : (c,d) \to \mathbb{R}$ with $f(x) \in (c,d)$. If
-  $f$ is [[f-diff]] and $g$ is [[g-diff]], then [[conclusion]].
+  Let $f : (a,b) \to \mathbb{R}$ and $g : (c,d) \to \mathbb{R}$, and let $x \in (a,b)$ with
+  $f(x) \in (c,d)$. If $f$ is [[f-diff]] and $g$ is [[g-diff]], then [[conclusion]].
 conclusion: >-
   $g \circ f$ is differentiable at $x$ and $(g \circ f)'(x) = g'(f(x))\,f'(x)$
 

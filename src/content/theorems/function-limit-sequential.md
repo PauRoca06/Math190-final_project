@@ -7,9 +7,9 @@ status: draft
 source: Lecture 7 · Thm 31.2
 
 statement: >-
-  Let $f : X \to \mathbb{R}$ with $X \subset \mathbb{R}$, and let $a$ be an accumulation
-  point of $X$. Then $\lim_{x \to a} f(x) = L$ if and only if [[conclusion]] for every
-  sequence $\{a_n\} \subset X$ with $a_n \to a$ and [[avoids-a]].
+  Let $f : X \to \mathbb{R}$ with $X \subset \mathbb{R}$, let $a$ be an accumulation point
+  of $X$, and let $L \in \mathbb{R}$. Then $\lim_{x \to a} f(x) = L$ if and only if
+  [[conclusion]] for every sequence $\{a_n\} \subset X$ with $a_n \to a$ and [[avoids-a]].
 conclusion: $\lim_{n \to \infty} f(a_n) = L$
 
 hypotheses:

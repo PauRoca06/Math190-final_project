@@ -85,6 +85,20 @@ something, and must not assert the dropped hypothesis anyway. Watch for notation
 smuggles it back in — $[a,b]$ is closed and bounded, $X_1, \dots, X_N$ is finite — and for a
 symbol defined inside the chip.
 
+### Notation
+
+One way of writing each thing, on every page and every map card:
+
+- **Introduce every symbol** before using it: $x$, $L$, $k$, the metric $d$, the space $M$.
+  A statement is read on its own, so a symbol defined on another page is undefined here.
+- **Series:** $\sum_{n=1}^\infty a_n$, with the limits, every time in a statement (proofs may
+  shorten to $\sum a_n$). Partial sums are $s_n = a_1 + \cdots + a_n$, lower-case.
+- **Limits:** $\lim_{n \to \infty} a_n$ and $\limsup_{n \to \infty}$, with the subscript.
+- **Sequences:** $\{a_n\}$, without $_{n=1}^\infty$. Subsequences are $\{a_{f(k)}\}$, with $f$
+  strictly increasing and the index $k$.
+- **Quantifiers:** "for every $n$", not "for all $n \in \mathbb{N}$".
+- **One index per sum:** never $\sum |a_k| \le \sum |b_n|$ for the same running index.
+
 To bring one back, delete its `fixed: true`; to retire another, add it. The contents
 page, the colours and the counts all follow from the flag. A theorem left with no
 droppable hypothesis belongs in `MAP_ONLY`, not `CORE`.

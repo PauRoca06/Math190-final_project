@@ -7,9 +7,9 @@ status: draft
 source: Lecture 9 · Thm 71.4
 
 statement: >-
-  Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot \rangle$
-  satisfying $\langle u, u \rangle \ge 0$ for every $u$, [[positive]], and write
-  $\|v\| = \langle v, v \rangle^{1/2}$. Then [[conclusion]].
+  Let $V$ be a real vector space with a symmetric, bilinear form $\langle \cdot, \cdot
+  \rangle$ satisfying $\langle u, u \rangle \ge 0$ for every $u \in V$, [[positive]], and
+  write $\|v\| = \langle v, v \rangle^{1/2}$. Then [[conclusion]].
 conclusion: >-
   $\langle v, w \rangle \le \|v\|\,\|w\|$ for all $v, w \in V$, with equality exactly when
   one of $v, w$ is a non-negative multiple of the other

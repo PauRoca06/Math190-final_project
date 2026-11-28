@@ -8,7 +8,7 @@ source: Lecture 2 · Remark after Thm 7.8
 
 statement: >-
   Let $S = \{r \in \mathbb{Q} : r < \sqrt2\}$, which is non-empty and bounded above. Among
-  the numbers of [[rational]], [[conclusion]].
+  the elements of [[rational]], [[conclusion]].
 conclusion: none is a least upper bound for $S$
 
 hypotheses:

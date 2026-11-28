@@ -7,12 +7,10 @@ status: draft
 source: Lecture 4 · Thm 18.1
 
 statement: >-
-  Let $\{a_n\}_{n=1}^\infty$ be a [[bounded]] sequence of [[real]] numbers. Then
-  [[conclusion]].
+  Let $\{a_n\}$ be a [[bounded]] sequence of [[real]] numbers. Then [[conclusion]].
 conclusion: >-
-  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing
-  $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}_{k=1}^\infty$ converges
-
+  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing $f : \mathbb{N}
+  \to \mathbb{N}$ such that $\{a_{f(k)}\}$ converges
 hypotheses:
   - id: bounded
     label: bounded

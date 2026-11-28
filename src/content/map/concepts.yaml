@@ -66,10 +66,10 @@
   unit: reals
   source: Lecture 1
   statement: >-
-    $a$ is an **upper bound** of $S$ if $x \le a$ for all $x \in S$. It is a **least
-    upper bound** ($\sup S$) if additionally $a \le b$ for every upper bound $b$;
-    equivalently, if $c < a$ then $c < x$ for some $x \in S$. Greatest lower bounds
-    ($\inf S$) are defined symmetrically.
+    Let $S \subset \mathbb{R}$. A number $a$ is an **upper bound** of $S$ if $x \le a$ for
+    all $x \in S$. It is a **least upper bound** ($\sup S$) if additionally $a \le b$ for
+    every upper bound $b$; equivalently, if $c < a$ then $c < x$ for some $x \in S$.
+    Greatest lower bounds ($\inf S$) are defined symmetrically.
   requires: [field-order-axioms]
 
 - id: lub-unique
@@ -209,8 +209,8 @@
   unit: sequences
   source: Lecture 3
   statement: >-
-    If $f : \mathbb{N} \to \mathbb{N}$ is strictly increasing, $\{a_{f(n)}\}$ is a
-    **subsequence** of $\{a_n\}$, written $\{a_{n_k}\}$.
+    If $f : \mathbb{N} \to \mathbb{N}$ is strictly increasing, $\{a_{f(k)}\}$ is a
+    **subsequence** of $\{a_n\}$, also written $\{a_{n_k}\}$ with $n_k = f(k)$.
   requires: [sequence-limit]
 
 - id: subsequence-limit
@@ -284,7 +284,9 @@
   why: >-
     An increasing bounded sequence converges to $\sup\{a_n\}$: past the point where the
     terms pass $L - \varepsilon$, they are trapped between $L - \varepsilon$ and $L$.
-  requires: [completeness, sup-inf, sequence-limit, convergent-bounded, algebra-of-limits]- id: geometric-null
+  requires: [completeness, sup-inf, sequence-limit, convergent-bounded, algebra-of-limits]
+
+- id: geometric-null
   title: aⁿ → 0 for |a| < 1
   kind: theorem
   unit: sequences
@@ -313,7 +315,9 @@
     hence convergent. Its limit is denoted $e$.
   why: >-
     An existence proof: $e$ is *defined* as the limit the Monotone Convergence Theorem supplies.
-  requires: [monotone-convergence, limits-preserve-order]- id: bolzano-weierstrass
+  requires: [monotone-convergence, limits-preserve-order]
+
+- id: bolzano-weierstrass
   title: Bolzano–Weierstrass Theorem
   kind: theorem
   unit: sequences
@@ -323,7 +327,9 @@
     Repeatedly bisect an interval containing the sequence, always keeping a half that
     holds infinitely many terms. The endpoints converge to each other, and the terms
     picked along the way are squeezed between them.
-  requires: [monotone-convergence, squeeze, subsequence, geometric-null]- id: cauchy-sequence
+  requires: [monotone-convergence, squeeze, subsequence, geometric-null]
+
+- id: cauchy-sequence
   title: Cauchy Sequence
   kind: definition
   unit: sequences
@@ -355,9 +361,10 @@
   source: Lecture 5
   statement: >-
     For $\{a_n\}$ bounded above, $A_n = \sup\{a_n, a_{n+1}, \dots\}$ is decreasing, and
-    $\limsup a_n = \lim_{n \to \infty} A_n$. Symmetrically
-    $\liminf a_n = \lim_{n \to \infty} \inf\{a_n, a_{n+1}, \dots\}$. If $\{a_n\}$ is not
-    bounded above, $\limsup a_n = \infty$; if not bounded below, $\liminf a_n = -\infty$.
+    $\limsup_{n \to \infty} a_n = \lim_{n \to \infty} A_n$. Symmetrically $\liminf_{n \to
+    \infty} a_n = \lim_{n \to \infty} \inf\{a_n, a_{n+1}, \dots\}$. If $\{a_n\}$ is not
+    bounded above, $\limsup_{n \to \infty} a_n = \infty$; if not bounded below, $\liminf_{n
+    \to \infty} a_n = -\infty$.
   why: >-
     Unlike $\lim$, these always exist in $[-\infty, \infty]$, which is why the root test
     can be stated for every sequence.
@@ -730,8 +737,9 @@
   unit: metric
   source: Lecture 8
   statement: >-
-    A **norm** on a real vector space $V$ satisfies (N1) $\|v\| \ge 0$ with equality iff
-    $v = 0$, (N2) $\|\lambda v\| = |\lambda|\,\|v\|$, and (N3) $\|v + w\| \le \|v\| + \|w\|$.
+    A **norm** on a real vector space $V$ satisfies, for all $v, w \in V$ and $\lambda \in
+    \mathbb{R}$, (N1) $\|v\| \ge 0$ with equality iff $v = 0$, (N2) $\|\lambda v\| =
+    |\lambda|\,\|v\|$, and (N3) $\|v + w\| \le \|v\| + \|w\|$.
   why: >-
     Examples on $\mathbb{R}^n$: $\|x\|_1 = \sum |x_i|$, $\|x\|_2 = (\sum |x_i|^2)^{1/2}$,
     $\|x\|_\infty = \max_i |x_i|$.
@@ -751,9 +759,9 @@
   unit: metric
   source: Lecture 9
   statement: >-
-    An **inner product** on a real vector space $V$ satisfies (P1) $\langle v,v\rangle \ge 0$
-    with equality iff $v = 0$, (P2) $\langle v,w\rangle = \langle w,v\rangle$, and
-    (P3) bilinearity.
+    An **inner product** on a real vector space $V$ satisfies, for all $v, w \in V$, (P1)
+    $\langle v,v\rangle \ge 0$ with equality iff $v = 0$, (P2) $\langle v,w\rangle = \langle
+    w,v\rangle$, and (P3) bilinearity.
   why: Inner product spaces ⟹ normed spaces ⟹ metric spaces, each strictly more special.
   requires: [normed-space]
 
@@ -792,7 +800,9 @@
     Let $\ell^2$ be the set of real sequences with $\sum |a_n|^2 < \infty$. If $\{a_n\}$ and
     $\{b_n\}$ are in $\ell^2$, then $\sum_{n=1}^\infty a_n b_n$ converges absolutely.
   why: This is what makes $\langle a, b \rangle = \sum a_n b_n$ a well-defined inner product on $\ell^2$.
-  requires: [cauchy-schwarz, nonneg-bounded, norm-from-inner-product]- id: metric-sequence
+  requires: [cauchy-schwarz, nonneg-bounded, norm-from-inner-product]
+
+- id: metric-sequence
   title: Sequences in a Metric Space
   kind: definition
   unit: metric
@@ -823,9 +833,9 @@
   unit: metric
   source: Lecture 10
   statement: >-
-    $x \in M$ is a **limit point** of $X \subset M$ if some sequence in $X$ converges to
-    $x$. The set $\overline{X}$ of limit points is the **closure** of $X$; always
-    $X \subset \overline{X}$.
+    In a metric space $M$, a point $x \in M$ is a **limit point** of $X \subset M$ if some
+    sequence in $X$ converges to $x$. The set $\overline{X}$ of limit points is the
+    **closure** of $X$; always $X \subset \overline{X}$.
   why: >-
     Note this differs from an accumulation point: here the constant sequence is allowed,
     so every point of $X$ is a limit point of $X$.
@@ -837,8 +847,8 @@
   unit: metric
   source: Lecture 10
   statement: >-
-    $X \subset M$ is **closed** if every limit point of $X$ belongs to $X$; equivalently
-    $X = \overline{X}$.
+    In a metric space $M$, a set $X \subset M$ is **closed** if every limit point of $X$
+    belongs to $X$; equivalently $X = \overline{X}$.
   requires: [limit-point-closure]
 
 - id: closed-operations
@@ -860,9 +870,9 @@
   unit: metric
   source: Lecture 10
   statement: >-
-    $B_\varepsilon(x) = \{y : d(x,y) < \varepsilon\}$ is the **open ball** of radius
-    $\varepsilon$. A set $X \subset M$ is **open** if every $x \in X$ has some
-    $B_\varepsilon(x) \subset X$.
+    In a metric space $(M,d)$, $B_\varepsilon(x) = \{y \in M : d(x,y) < \varepsilon\}$ is
+    the **open ball** of radius $\varepsilon$. A set $X \subset M$ is **open** if every $x
+    \in X$ has some $B_\varepsilon(x) \subset X$.
   requires: [metric-space]
 
 - id: open-ball-open
@@ -905,8 +915,9 @@
   unit: metric
   source: Lecture 11
   statement: >-
-    $f : M_1 \to M_2$ is continuous at $a$ if for every $\varepsilon > 0$ there is
-    $\delta > 0$ such that $d_1(x,a) < \delta$ implies $d_2(f(x), f(a)) < \varepsilon$.
+    $f : (M_1, d_1) \to (M_2, d_2)$ is continuous at $a \in M_1$ if for every $\varepsilon >
+    0$ there is $\delta > 0$ such that $d_1(x,a) < \delta$ implies $d_2(f(x), f(a)) <
+    \varepsilon$.
   requires: [metric-space, continuity-epsilon-delta]
 
 - id: metric-sequential-continuity
@@ -971,9 +982,9 @@
   unit: metric
   source: Lecture 12
   statement: >-
-    For $X \subset M$, the **relative metric** on $X$ is $d'(x,y) = d(x,y)$. Subsets of
-    $X$ are **relatively open** or **relatively closed** when they are open or closed
-    with respect to $d'$.
+    For a metric space $(M,d)$ and $X \subset M$, the **relative metric** on $X$ is $d'(x,y)
+    = d(x,y)$. Subsets of $X$ are **relatively open** or **relatively closed** when they are
+    open or closed with respect to $d'$.
   why: >-
     "Closed" is not absolute: $(0,1]$ is relatively closed in $(0,2)$ but not closed in $\mathbb{R}$.
   requires: [metric-space]
@@ -997,9 +1008,9 @@
   unit: compactness
   source: Lecture 12
   statement: >-
-    An **open cover** of $M$ is a collection $\mathcal{U}$ of open sets with
-    $M = \bigcup_{U \in \mathcal{U}} U$. A metric space $(M,d)$ is **compact** if every
-    open cover has a finite subcover.
+    Let $(M,d)$ be a metric space. An **open cover** of $M$ is a collection $\mathcal{U}$ of
+    open sets with $M = \bigcup_{U \in \mathcal{U}} U$. $M$ is **compact** if every open
+    cover has a finite subcover.
   why: >-
     A set with the discrete metric is compact exactly when it is finite — so compactness
     is a kind of "finiteness up to approximation".
@@ -1061,7 +1072,9 @@
   why: >-
     The converse is false in general metric spaces — which is exactly what makes
     Thm 43.9 a statement about $\mathbb{R}^n$ and not about metric spaces.
-  requires: [compact-iff-seq-compact, closed-set, n-unbounded, subsequence-limit, limit-unique, relative-open-closed]- id: closed-subset-compact
+  requires: [compact-iff-seq-compact, closed-set, n-unbounded, subsequence-limit, limit-unique, relative-open-closed]
+
+- id: closed-subset-compact
   title: Closed Subsets of Compact Spaces
   kind: theorem
   unit: compactness
@@ -1109,9 +1122,9 @@
   unit: compactness
   source: Lecture 13
   statement: >-
-    $f : M_1 \to M_2$ is **uniformly continuous** if for every $\varepsilon > 0$ there is
-    one $\delta > 0$ such that $d_1(x,y) < \delta$ implies $d_2(f(x), f(y)) < \varepsilon$
-    for all $x, y$.
+    $f : (M_1, d_1) \to (M_2, d_2)$ is **uniformly continuous** if for every $\varepsilon >
+    0$ there is one $\delta > 0$ such that $d_1(x,y) < \delta$ implies $d_2(f(x), f(y)) <
+    \varepsilon$ for all $x, y \in M_1$.
   why: >-
     The $\delta$ may not depend on the point: one $\delta$ has to work everywhere at once.
   requires: [metric-continuity]
@@ -1170,7 +1183,9 @@
     If $f : M_1 \to M_2$ is continuous and $M_1$ is connected, then $f(M_1)$ is connected.
   why: >-
     A split of $f(M_1)$ into two open pieces pulls back under $f$ to a split of $M_1$.
-  requires: [connectedness, topological-continuity, relative-open-closed, connected-criteria]- id: intermediate-value-theorem
+  requires: [connectedness, topological-continuity, relative-open-closed, connected-criteria]
+
+- id: intermediate-value-theorem
   title: Intermediate Value Theorem
   kind: theorem
   unit: compactness
@@ -1188,10 +1203,10 @@
   unit: compactness
   source: Lecture 14
   statement: >-
-    A sequence in $(M,d)$ is **Cauchy** if for every $\varepsilon > 0$ there is $N$ with
-    $d(x_n, x_m) < \varepsilon$ for all $n, m > N$. The space is **complete** if every Cauchy
-    sequence in it converges. $\mathbb{R}$, $\mathbb{R}^n$ and $\ell^1, \dots, \ell^\infty$ are
-    complete; $\mathbb{Q}$ is not.
+    A sequence $\{x_n\}$ in a metric space $(M,d)$ is **Cauchy** if for every $\varepsilon >
+    0$ there is $N$ with $d(x_n, x_m) < \varepsilon$ for all $n, m > N$. The space is
+    **complete** if every Cauchy sequence in it converges. $\mathbb{R}$, $\mathbb{R}^n$ and
+    $\ell^1, \dots, \ell^\infty$ are complete; $\mathbb{Q}$ is not.
   why: >-
     Every convergent sequence is Cauchy (Thm 46.2); completeness is the converse, and it is
     exactly what $\mathbb{Q}$ lacks.
@@ -1334,7 +1349,9 @@
   why: >-
     The Mean Value Theorem is the case $k = 0$. In general the error of the Taylor
     polynomial looks like the next term, evaluated at some unknown point.
-  requires: [class-ck, mean-value-theorem, differentiable-continuous]- id: riemann-sums
+  requires: [class-ck, mean-value-theorem, differentiable-continuous]
+
+- id: riemann-sums
   title: Upper and Lower Sums
   kind: definition
   unit: integration
@@ -1356,10 +1373,13 @@
   unit: integration
   source: Lecture 17
   statement: >-
-    The **upper integral** of a bounded $f$ on $[a,b]$ is the infimum of $U(f,P)$ over all
-    partitions $P$, and the **lower integral** is the supremum of $L(f,P)$. If they are
-    equal, $f$ is **Riemann integrable**, $f \in \mathcal{R}[a,b]$, and the common value is
-    $\int_a^b f(x)\,dx$.
+    Let $f$ be bounded on $[a,b]$. For a partition $P = \{x_0 < x_1 < \cdots < x_n\}$ of
+    $[a,b]$, the **upper** and **lower sums** are $U(f,P) = \sum_{i=1}^n M_i (x_i -
+    x_{i-1})$ and $L(f,P) = \sum_{i=1}^n m_i (x_i - x_{i-1})$, where $M_i$ and $m_i$ are the
+    supremum and infimum of $f$ on $[x_{i-1}, x_i]$. The **upper integral** of $f$ is the
+    infimum of $U(f,P)$ over all partitions $P$, and the **lower integral** is the supremum
+    of $L(f,P)$. If they are equal, $f$ is **Riemann integrable**, $f \in \mathcal{R}[a,b]$,
+    and the common value is $\int_a^b f(x)\,dx$.
   why: >-
     The function that is $0$ on $\mathbb{Q}$ and $1$ elsewhere is not integrable on
     $[0,1]$: every interval contains both kinds of number, so every upper sum is $1$ and

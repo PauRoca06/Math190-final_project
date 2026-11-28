@@ -7,10 +7,11 @@ status: draft
 source: Lecture 6 · Thm 26.6
 
 statement: >-
-  Let $\sum a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and suppose the limit
-  [[exists]]. If $L \le 1$ [[less-than-one]], then [[conclusion]]. If instead $L > 1$, the
-  series diverges.
-conclusion: $\sum a_n$ converges absolutely
+  Let $\sum_{n=1}^\infty a_n$ be an infinite series with $a_n \ne 0$ for every $n$, and
+  suppose the limit [[exists]]. If $L \le 1$ [[less-than-one]], then [[conclusion]]. If
+  instead $L > 1$, the series diverges.
+conclusion: >-
+  $\sum_{n=1}^\infty a_n$ converges absolutely
 
 hypotheses:
   - id: exists
