@@ -17,6 +17,12 @@ hypotheses:
   - id: finite
     label: finite
     meaning: There are only finitely many sets in the union.
+    counterexample:
+      text: |
+        Consider the metric space $M = \mathbb{R}$ and the infinite collection of closed sets
+        $X_n = [\frac{1}{n}, 1]$, where $n \in \mathbb{N}$. The union of these sets is equal to
+        $(0, 1]$, which is not closed: $0$ is a limit point of $(0,1]$, since
+        $\frac{1}{n} \in (0,1]$ and $\frac{1}{n} \to 0$, but $0 \notin (0,1]$.
 
 proof:
   note: >-
