@@ -2,38 +2,13 @@
 /**
  * About / colophon.
  *
- * Sections 1–6 are Pau's own words, typed up from writing/about.docx with
- * nothing changed but spelling and grammar. The remaining sections are still
- * prompts, matching what the Math 190 final project asks for; to fill one in,
- * move it out of `todos` and write it as prose like the ones above.
+ * Every section is Pau's own words, typed up from writing/about.docx with
+ * nothing changed but spelling and grammar, except Sources, which he asked
+ * to have written from the details he gave.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
-
-const todos = [
-  {
-    id: 'feedback',
-    title: 'How feedback shaped it',
-    prompt: 'What you showed people, what they said, and what you changed as a result.',
-  },
-  {
-    id: 'course-content',
-    title: 'What this draws on from Math 190',
-    prompt:
-      'The course techniques this project uses — audience analysis, structure, exposition, use of figures — pointed to explicitly.',
-  },
-  {
-    id: 'tools',
-    title: 'Tools and generative AI',
-    prompt:
-      'Which technological tools and which generative AI you used, for what, and where you set them aside. The rubric asks for this explicitly, and it is graded.',
-  },
-  {
-    id: 'acknowledgements',
-    title: 'Acknowledgements',
-    prompt: 'Feedback, technical assistance, and anything borrowed.',
-  },
-];
+import { renderRich } from '../lib/rich';
 ---
 
 <BaseLayout title="About">
@@ -174,16 +149,100 @@ const todos = [
       </p>
     </section>
 
-    {
-      todos.map((t) => (
-        <section class="about__section">
-          <h2 id={t.id}>{t.title}</h2>
-          <p class="todo-box">
-            <strong>To be written.</strong> {t.prompt}
-          </p>
-        </section>
-      ))
-    }
+    <section class="about__section">
+      <h2 id="feedback">How feedback shaped it</h2>
+      <p>
+        Feedback played a crucial role in building this site. Firstly, Otis Chodosh’s advice to try
+        to find counterexamples to everything even if it is true informed my decision to pursue this
+        project as a valuable learning tool. As for the functionality of the site, thanks to Jaiden
+        there is now a search function in the Map, which helps students find results easily. I also
+        incorporated the feedback of my TA, Talia, to scaffold the counterexamples into hints to
+        encourage students to think instead of getting the full solution right away.
+      </p>
+      <p>
+        There was also feedback that was not directly incorporated. Talia suggested an interesting
+        functionality which would consist of showing the student the conclusion of a theorem, and the
+        exercise would be that they come up with the assumptions that led to this conclusion. The idea
+        is very attractive to me, and I decided not to implement it due to time constraints. I also
+        found in my experience that some theorems interact very naturally with this idea while others
+        are harder to make sense of, but this would be a very valuable project extension.
+      </p>
+      <p>
+        Filippo Gaia also suggested I could include different levels of generality for the
+        conclusions of a theorem and ask students to prove or disprove whether it works at each level:
+        for instance, one could check if the Cauchy–Schwarz inequality holds in <span set:html={renderRich('$\\mathbb{R}$')} />,
+        <span set:html={renderRich('$\\mathbb{R}^n$')} />, a vector space, a metric space. This is a way to look deeply at the
+        structures of the different spaces studied in the course, and I wish I could have implemented
+        it. Due to time constraints I decided to keep it outside the scope of this project. However,
+        this idea of looking at different levels of generality informed the selection of results I
+        decided to cover, to make sure I gave students the chance to interact with counterexamples at
+        each level.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="course-content">What this draws on from Math 190</h2>
+      <p>
+        The website draws from what I have learned from Math 190 in numerous ways, including:
+        specifying a very clear audience for the project, which informed how I structured the site,
+        selected the results I covered, and wrote the counterexamples; the way I wrote the
+        counterexamples, which I chose to be more of an intuitive disproof than a formal argument, was
+        also driven by the objective of helping students learn, which draws from the course’s emphasis
+        on writing with a goal; the way I used AI as a tool to build the site and execute my ideas,
+        while keeping all the math to myself, was also influenced by having learned from the course to
+        be intentional about how I use AI to make a project useful but unique and escape from the trap
+        of building something anyone else could have built.
+      </p>
+    </section>
+
+    <section class="about__section">
+      <h2 id="tools">Tools and generative AI</h2>
+      <p>
+        AI, and in particular Claude Code, running Anthropic’s Claude Opus model, played a fundamental
+        role in developing this site. It was used in the following ways:
+      </p>
+      <ul>
+        <li>
+          To produce the GitHub repo and the website completely with AI-written code. This is because I
+          cannot code better than AI, and using it for coding freed up time for me to focus on the
+          mathematical content.
+        </li>
+        <li>
+          To check my counterexamples once they were written and detect mistakes or clarity issues,
+          which I later corrected. This helped me ensure there are no mathematical mistakes in the
+          website and that the exposition is clear.
+        </li>
+        <li>
+          To translate the theorems and proofs from my handwritten notes into TeX code and expand
+          quantifiers or abbreviations in my notes. This freed up time for me to work on
+          counterexamples, since the AI is good at recognizing handwritten text. I checked each theorem
+          reconstruction from my notes, and they are accurate.
+        </li>
+        <li>
+          To produce the figures for the counterexamples for which I decided to include one. The figures
+          were made directly from my own instructions. This allowed me to save time formatting the
+          figures while ensuring they were exactly what I intended, since I gave very clear instructions.
+        </li>
+      </ul>
+      <p>AI was not used for the following:</p>
+      <ul>
+        <li>
+          To write counterexamples, since I think AI is not great at mathematical exposition and I
+          wanted to take the time to interact with the course material, as well as think from a
+          student’s perspective to make the product better.
+        </li>
+        <li>
+          Deciding the site layout. I intentionally wanted to think about the site design before using
+          AI because I did not want to be influenced by its output before having my own idea of how it
+          should look.
+        </li>
+        <li>
+          Making decisions about the project. Every decision to include some functionality or theorem
+          was made by me, since I wanted this project to reflect my own view on the material, not a
+          generic AI view.
+        </li>
+      </ul>
+    </section>
 
     <section class="about__section">
       <h2 id="sources">Sources</h2>
@@ -194,17 +253,23 @@ const todos = [
       </p>
       <ul>
         <li>
-          My own notes from Math 171, lectures 1–17, given by Filippo Gaia at Stanford University in
-          Autumn 2026.
+          My own handwritten notes from Math 171, lectures 1–17, taught by Filippo Gaia at Stanford
+          University in Autumn 2026.
         </li>
         <li>
-          R. Johnsonbaugh &amp; W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em> — the
-          course text, whose numbering the lecture notes follow.
+          Richard Johnsonbaugh and W. E. Pfaffenberger, <em>Foundations of Mathematical Analysis</em>,
+          Marcel Dekker, New York, 1981 — the course text, whose numbering the lecture notes follow.
         </li>
       </ul>
-      <p class="todo-box">
-        <strong>To complete.</strong> Add the edition and year of the textbook. Citations are graded,
-        so do not leave it half-named.
+    </section>
+
+    <section class="about__section">
+      <h2 id="acknowledgements">Acknowledgements</h2>
+      <p>
+        I am very grateful to everyone who provided ideas and feedback for this project, including my
+        peers in Math 190, the instructor Romain, the TA Talia, and the Math 171 instructor Filippo
+        Gaia. The website would look very different without their help and ideas, and they have helped
+        make the final result much better.
       </p>
     </section>
   </article>
