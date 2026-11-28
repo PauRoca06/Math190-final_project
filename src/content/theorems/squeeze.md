@@ -22,11 +22,12 @@ hypotheses:
     meaning: The two outer sequences converge to the same number.
     counterexample:
       text: |
-        Suppose that $L \ne M$. Since $a_n \le c_n$ for every $n$ and limits preserve
-        inequalities, $L < M$. Take the constant sequences $a_n = L$, $b_n = \frac{L+M}{2}$ and
-        $c_n = M$, so that $a_n \le b_n \le c_n$ for every $n$. Then $\{b_n\}$ converges to
-        $\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in (L, M)$, so the limit is not
-        equal to $L$.
+        Suppose that $L \ne M$. Since $a_n \le c_n$ for every $n$ and limits preserve inequalities,
+        $L < M$. Take the constant sequences $a_n = L$, $b_n = \frac{L+M}{2}$ and $c_n = M$, so that
+        $a_n \le b_n \le c_n$ for every $n$.
+      why: |
+        Then $\{b_n\}$ converges to $\frac{L+M}{2}$, but since $L < M$ we have $\frac{L+M}{2} \in
+        (L, M)$, so the limit is not equal to $L$.
 
 proof:
   note: Thm 14.3 is stated in lecture without proof. The argument below is the standard one.

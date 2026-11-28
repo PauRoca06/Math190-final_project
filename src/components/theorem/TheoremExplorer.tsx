@@ -3,19 +3,20 @@
  *
  * Owns three pieces of state and passes them down:
  *   dropped  – the hypothesis currently switched off (one at a time)
- *   revealed – which counterexamples the student has chosen to see
+ *   revealed – how far into each counterexample the student has read
+ *              (0 nothing, 1 the object, 2 the whole argument)
  *   hovered  – the hypothesis under the pointer, to highlight proof steps
  */
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import type { Theorem } from '../../content/schema';
-import { colorOf, conclusionState, droppable, stepsUsing, theoremHeading } from './model';
+import { colorOf, conclusionState, droppable, nextStage, stepsUsing, theoremHeading, type RevealStage } from './model';
 import { ProofSteps } from './ProofSteps';
 import { Stage } from './Stage';
 import { Statement } from './Statement';
 
 export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
   const [dropped, setDropped] = useState<string | null>(null);
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [revealed, setRevealed] = useState<Record<string, RevealStage>>({});
   const [hovered, setHovered] = useState<string | null>(null);
 
   const toggle = useCallback((id: string) => setDropped((cur) => (cur === id ? null : id)), []);
@@ -31,7 +32,9 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
   const toDrop = droppable(theorem.hypotheses);
   const hasHypotheses = toDrop.length > 0;
   const droppedHyp = theorem.hypotheses.find((h) => h.id === dropped) ?? null;
-  const isRevealed = dropped ? Boolean(revealed[dropped]) : false;
+  const stage: RevealStage = dropped ? (revealed[dropped] ?? 0) : 0;
+  // The theorem is only marked broken once the argument has been shown, not just the object.
+  const isRevealed = stage === 2;
 
   // --accent is the dropped hypothesis's colour (neutral when none); figures and notes pick it up.
   const style = {
@@ -71,9 +74,9 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
         <Stage
           theorem={theorem}
           dropped={droppedHyp}
-          revealed={isRevealed}
+          stage={stage}
           brokenSteps={dropped ? stepsUsing(theorem, dropped) : []}
-          onReveal={() => dropped && setRevealed((r) => ({ ...r, [dropped]: true }))}
+          onReveal={() => dropped && setRevealed((r) => ({ ...r, [dropped]: nextStage(droppedHyp, r[dropped] ?? 0) }))}
           onRestore={restore}
         />
       )}

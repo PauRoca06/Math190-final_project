@@ -21,12 +21,13 @@ hypotheses:
       (P1) $\langle u, u \rangle \ge 0$ for every $u$, with equality only for $u = 0$.
     counterexample:
       text: |
-        Suppose there exists some $u \ne 0$ such that $\langle u, u \rangle = 0$. For example,
-        on $V = \mathbb{R}^2$ take $\langle x, y \rangle = x_1 y_1$, which is symmetric and
-        bilinear with $\langle x, x \rangle = x_1^2 \ge 0$, but $\langle u, u \rangle = 0$ for
-        $u = (0,1)$. Take $v = (1,0)$: neither of $u$ and $v$ is a multiple of the other. Then we
-        have that $\langle u, v \rangle = 0 \cdot 1 = 0$ and $\|u\|\,\|v\| = 0 \cdot 1 = 0$, so
-        the inequality still holds, but with equality of $\langle u, v \rangle$ and
+        Suppose there exists some $u \ne 0$ such that $\langle u, u \rangle = 0$. For example, on $V
+        = \mathbb{R}^2$ take $\langle x, y \rangle = x_1 y_1$, which is symmetric and bilinear with
+        $\langle x, x \rangle = x_1^2 \ge 0$, but $\langle u, u \rangle = 0$ for $u = (0,1)$. Take
+        $v = (1,0)$: neither of $u$ and $v$ is a multiple of the other.
+      why: |
+        Then we have that $\langle u, v \rangle = 0 \cdot 1 = 0$ and $\|u\|\,\|v\| = 0 \cdot 1 = 0$,
+        so the inequality still holds, but with equality of $\langle u, v \rangle$ and
         $\|u\|\,\|v\|$ even though $u$ and $v$ are not multiples of each other.
 
 proof:

@@ -20,12 +20,13 @@ hypotheses:
       $0 < |x - a|$ in the definition of a limit.
     counterexample:
       text: |
-        Suppose that we allow $a_n = a$ for some $n$. Consider the function
-        $f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = 0$ for $x \ne a$ and $f(a) = 1$. Then
-        $\lim_{x \to a} f(x) = 0$, since $f(x) = 0$ whenever $0 < |x - a|$, so $L = 0$; but this
-        limit does not coincide with the value $f(a) = 1$. Take the constant sequence $a_n = a$,
-        which converges to $a$. Then $f(a_n) = 1$ for every $n$, so
-        $\lim_{n \to \infty} f(a_n) = 1 \ne L$.
+        Suppose that we allow $a_n = a$ for some $n$. Consider the function $f : \mathbb{R} \to
+        \mathbb{R}$ defined by $f(x) = 0$ for $x \ne a$ and $f(a) = 1$.
+      why: |
+        Then $\lim_{x \to a} f(x) = 0$, since $f(x) = 0$ whenever $0 < |x - a|$, so $L = 0$; but
+        this limit does not coincide with the value $f(a) = 1$. Take the constant sequence $a_n =
+        a$, which converges to $a$. Then $f(a_n) = 1$ for every $n$, so $\lim_{n \to \infty} f(a_n)
+        = 1 \ne L$.
       figure:
         scene:
           type: function

@@ -3,7 +3,8 @@
  *
  *   nothing dropped        → the "everything works" example and the hypothesis list
  *   dropped, not revealed  → predict first: think before you look
- *   dropped, revealed      → the counterexample
+ *   dropped, object shown  → the counterexample's object only: now find what breaks
+ *   dropped, revealed      → the whole counterexample, object and reasoning
  *   dropped, not needed    → why the theorem survives anyway
  *
  * A theorem with no figures yet (statement and proof written, counterexamples
@@ -12,21 +13,24 @@
 import { useState, type CSSProperties } from 'react';
 import type { Hypothesis, Theorem } from '../../content/schema';
 import { FigureView } from '../../figures/FigureView';
-import { droppable } from './model';
+import { droppable, type RevealStage } from './model';
 import { Rich } from './Rich';
 
 interface Props {
   theorem: Theorem;
   dropped: Hypothesis | null;
-  revealed: boolean;
+  stage: RevealStage;
   brokenSteps: number[];
   onReveal: () => void;
   onRestore: () => void;
 }
 
-export function Stage({ theorem, dropped, revealed, brokenSteps, onReveal, onRestore }: Props) {
+export function Stage({ theorem, dropped, stage, brokenSteps, onReveal, onRestore }: Props) {
   const cx = dropped?.counterexample;
+  const revealed = stage === 2;
+  const objectOnly = Boolean(dropped && cx && stage === 1);
   const showCounterexample = Boolean(dropped && cx && revealed);
+  // The figure shows the failure, so it waits for the reasoning.
   const figure = showCounterexample && cx?.figure ? cx.figure : theorem.example;
   const predicting = Boolean(dropped && !dropped.stillHolds && !revealed);
 
@@ -48,7 +52,8 @@ export function Stage({ theorem, dropped, revealed, brokenSteps, onReveal, onRes
       <div className="stage__notes" aria-live="polite">
         {!dropped && <AllHold theorem={theorem} />}
         {dropped && dropped.stillHolds && <StillHolds hypothesis={dropped} />}
-        {dropped && predicting && <Predict key={dropped.id} hypothesis={dropped} onReveal={onReveal} />}
+        {dropped && predicting && !objectOnly && <Predict key={dropped.id} hypothesis={dropped} onReveal={onReveal} />}
+        {dropped && objectOnly && <ObjectOnly hypothesis={dropped} onReveal={onReveal} />}
         {dropped && revealed && cx && <Counterexample hypothesis={dropped} brokenSteps={brokenSteps} />}
         {dropped && revealed && !cx && !dropped.stillHolds && <NotWrittenYet hypothesis={dropped} />}
         {dropped && (
@@ -109,12 +114,28 @@ function Predict({ hypothesis, onReveal }: { hypothesis: Hypothesis; onReveal: (
   );
 }
 
+function ObjectOnly({ hypothesis, onReveal }: { hypothesis: Hypothesis; onReveal: () => void }) {
+  const cx = hypothesis.counterexample!;
+  return (
+    <div className="note note--reveal">
+      <p className="note__kicker">A counterexample</p>
+      <Rich block text={cx.text} />
+      <p className="note__question">Before reading on: can you see which part of the conclusion now fails, and why?</p>
+      <div className="note__actions">
+        <button type="button" className="btn btn--primary" onClick={onReveal}>
+          Show why it breaks
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Counterexample({ hypothesis, brokenSteps }: { hypothesis: Hypothesis; brokenSteps: number[] }) {
   const cx = hypothesis.counterexample!;
   return (
     <div className="note note--reveal">
       <p className="note__kicker note__kicker--fail pen">The theorem breaks</p>
-      <Rich block text={cx.text} />
+      <Rich block text={cx.why ? `${cx.text.trimEnd()}\n${cx.why}` : cx.text} />
       {brokenSteps.length > 0 && (
         <p className="note__steps">
           In the proof below, {brokenSteps.length === 1 ? 'step' : 'steps'}{' '}

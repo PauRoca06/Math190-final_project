@@ -24,9 +24,11 @@ hypotheses:
     counterexample:
       text: |
         Suppose $L = 1$. Then we can take $a_n = \frac{1}{n}$, which is never $0$, and we obtain
-        $\lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right| = \lim_{n \to \infty} \frac{n}{n+1} = 1$,
-        so $L = 1$. However, we know that the harmonic series $\sum_{n=1}^\infty \frac{1}{n}$
-        diverges, so it does not converge absolutely.
+        $\lim_{n \to \infty}\left|\frac{a_{n+1}}{a_n}\right| = \lim_{n \to \infty} \frac{n}{n+1} =
+        1$, so $L = 1$.
+      why: |
+        However, we know that the harmonic series $\sum_{n=1}^\infty \frac{1}{n}$ diverges, so it
+        does not converge absolutely.
 
 proof:
   note: >-

@@ -19,11 +19,12 @@ hypotheses:
     meaning: The point $x$ lies strictly within distance $R$ of the centre $t$.
     counterexample:
       text: |
-        Suppose we allow $|x - t| = R$. Take the geometric series $\sum_{n=1}^\infty x^n$, a
-        power series about $t = 0$ with $a_n = 1$ for every $n$, so that
-        $L = \limsup_{n \to \infty} 1^{1/n} = 1$ and $R = 1$. We have that for $x = 1$,
-        $|x - t| = 1 = R$, and every term is $x^n = 1^n = 1$. The terms do not tend to $0$, so
-        by the Term Test the series diverges.
+        Suppose we allow $|x - t| = R$. Take the geometric series $\sum_{n=1}^\infty x^n$, a power
+        series about $t = 0$ with $a_n = 1$ for every $n$, so that $L = \limsup_{n \to \infty}
+        1^{1/n} = 1$ and $R = 1$.
+      why: |
+        We have that for $x = 1$, $|x - t| = 1 = R$, and every term is $x^n = 1^n = 1$. The terms do
+        not tend to $0$, so by the Term Test the series diverges.
 
 proof:
   note: >-

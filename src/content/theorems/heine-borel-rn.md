@@ -25,24 +25,26 @@ hypotheses:
     counterexample:
       text: |
         Take $n = 1$ and the open interval $X = (0,1)$ in $\mathbb{R}$, which is bounded but not
-        closed. Consider the open cover of $X$ by the balls $B_k$ of radius $1 - \frac{1}{k}$
-        around $1$, that is $B_k = (\frac{1}{k}, 2 - \frac{1}{k})$, for $k \ge 2$. They cover
-        $X$, since every $x \in X$ has $x > \frac{1}{k}$, so $x \in B_k$, for $k$ large enough.
-        Then we have that we cannot keep only finitely many of them, since we must cover the
-        points of $X$ close to $0$: the balls grow with $k$, so finitely many of them amount to
-        the largest one, $B_K$, and it misses the point $\frac{1}{2K}$ of $X$. So $X$ is not
-        compact.
+        closed.
+      why: |
+        Consider the open cover of $X$ by the balls $B_k$ of radius $1 - \frac{1}{k}$ around $1$,
+        that is $B_k = (\frac{1}{k}, 2 - \frac{1}{k})$, for $k \ge 2$. They cover $X$, since every
+        $x \in X$ has $x > \frac{1}{k}$, so $x \in B_k$, for $k$ large enough. Then we have that we
+        cannot keep only finitely many of them, since we must cover the points of $X$ close to $0$:
+        the balls grow with $k$, so finitely many of them amount to the largest one, $B_K$, and it
+        misses the point $\frac{1}{2K}$ of $X$. So $X$ is not compact.
   - id: bounded
     label: bounded
     meaning: $X$ sits inside some ball $B_R(0)$.
     counterexample:
       text: |
-        Take $n = 1$ and the closed set $X = \mathbb{R}$, which is not bounded. Consider the open
-        cover of $X$ by the balls $B_k = (-k, k)$ of radius $k$ around $0$, for $k \in \mathbb{N}$:
-        every $x \in \mathbb{R}$ lies in $B_k$ once $k > |x|$. If we take finitely many balls, the
-        largest of them, say $B_K$, contains all the others, and then $K + 1$ is not contained in
-        any ball since $K + 1$ is larger than $K$. So we must take infinitely many $k$ to form an
-        open cover, and thus $X$ is not compact.
+        Take $n = 1$ and the closed set $X = \mathbb{R}$, which is not bounded.
+      why: |
+        Consider the open cover of $X$ by the balls $B_k = (-k, k)$ of radius $k$ around $0$, for $k
+        \in \mathbb{N}$: every $x \in \mathbb{R}$ lies in $B_k$ once $k > |x|$. If we take finitely
+        many balls, the largest of them, say $B_K$, contains all the others, and then $K + 1$ is not
+        contained in any ball since $K + 1$ is larger than $K$. So we must take infinitely many $k$
+        to form an open cover, and thus $X$ is not compact.
 
 proof:
   steps:
