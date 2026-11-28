@@ -7,15 +7,15 @@ status: draft
 source: Lecture 6 · Thm 26.3
 
 statement: >-
-  Let $\sum a_n$ and $\sum b_n$ be infinite series with [[all-n]]. If $\sum b_n$ converges
-  [[absolute]], then [[conclusion]].
+  Let $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$ be infinite series with [[all-n]].
+  If $\sum_{n=1}^\infty b_n$ converges [[absolute]], then [[conclusion]].
 conclusion: >-
-  $\sum a_n$ converges absolutely, and $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$
-
+  $\sum_{n=1}^\infty a_n$ converges absolutely, and $\sum_{n=1}^\infty |a_n| \le
+  \sum_{n=1}^\infty |b_n|$
 hypotheses:
   - id: all-n
     fixed: true
-    label: $|a_n| \le |b_n|$ for all $n \in \mathbb{N}$
+    label: $|a_n| \le |b_n|$ for every $n$
     meaning: The domination holds at every index, not merely from some point onwards.
   - id: absolute
     label: absolutely
@@ -45,7 +45,7 @@ proof:
         converges absolutely.
     - text: |
         Letting $n$ grow in the inequality of step 2 gives the stated bound
-        $\sum_{k=1}^\infty |a_k| \le \sum_{n=1}^\infty |b_n|$.
+        $\sum_{n=1}^\infty |a_n| \le \sum_{n=1}^\infty |b_n|$.
       uses: [all-n, absolute]
     - text: |
         **The lecture's second part.** If $\sum a_n$ does not converge absolutely, then neither

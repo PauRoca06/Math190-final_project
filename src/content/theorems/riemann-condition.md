@@ -10,9 +10,8 @@ statement: >-
   Let $f : [a,b] \to \mathbb{R}$ be bounded. Then $f$ is Riemann integrable on $[a,b]$ if
   and only if [[conclusion]].
 conclusion: >-
-  for every $\varepsilon > 0$ there is a partition $P$ of $[a,b]$ with
-  $U(f,P) - L(f,P) < \varepsilon$
-
+  for every $\varepsilon > 0$ there is a partition $P$ of $[a,b]$ whose upper and lower sums
+  satisfy $U(f,P) - L(f,P) < \varepsilon$
 hypotheses: []
 
 proof:

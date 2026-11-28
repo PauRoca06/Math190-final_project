@@ -7,9 +7,10 @@ status: draft
 source: Lecture 6 · Thm 26.7
 
 statement: >-
-  Let $\{a_n\}$ be a sequence and $L = \limsup_{n \to \infty} |a_n|^{1/n}$. If
-  [[less-than-one]], then [[conclusion]]. If $L > 1$, the series $\sum a_n$ diverges.
-conclusion: $\sum a_n$ converges absolutely
+  Let $\{a_n\}$ be a sequence of real numbers and $L = \limsup_{n \to \infty} |a_n|^{1/n}$.
+  If [[less-than-one]], then [[conclusion]]. If $L > 1$, the series diverges.
+conclusion: >-
+  $\sum_{n=1}^\infty a_n$ converges absolutely
 
 hypotheses:
   - id: less-than-one

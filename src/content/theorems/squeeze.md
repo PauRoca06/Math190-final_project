@@ -7,8 +7,9 @@ status: draft
 source: Lecture 2 · Thm 14.3
 
 statement: >-
-  Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences with [[between]], and suppose
-  $\lim a_n = L$ and $\lim c_n = M$, [[same-limit]]. Then [[conclusion]].
+  Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences of real numbers with [[between]], and
+  suppose $\lim_{n \to \infty} a_n = L$ and $\lim_{n \to \infty} c_n = M$, [[same-limit]].
+  Then [[conclusion]].
 conclusion: $\lim_{n \to \infty} b_n = L$
 
 hypotheses:

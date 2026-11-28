@@ -7,7 +7,7 @@ status: draft
 source: Lecture 5 · Thm 22.3
 
 statement: >-
-  If $\sum_{n=1}^\infty a_n$ [[converges]] to $L$, then [[conclusion]].
+  If $\sum_{n=1}^\infty a_n$ [[converges]], then [[conclusion]].
 conclusion: $\lim_{n \to \infty} a_n = 0$
 
 hypotheses:

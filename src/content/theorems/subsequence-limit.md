@@ -9,7 +9,8 @@ source: Lecture 3 · Thm 11.2
 statement: >-
   Suppose $\lim_{n \to \infty} a_n = L$, and let $f : \mathbb{N} \to \mathbb{N}$ be
   [[strictly-increasing]]. Then [[conclusion]].
-conclusion: the subsequence $\{a_{f(n)}\}$ also has limit $L$
+conclusion: >-
+  the subsequence $\{a_{f(k)}\}$ also has limit $L$
 
 hypotheses:
   - id: strictly-increasing
@@ -21,14 +22,14 @@ hypotheses:
 proof:
   steps:
     - text: |
-        First, $f(n) \ge n$ for every $n$. Indeed $f(1) \ge 1$, and if $f(n) \ge n$ then
-        $f(n+1) > f(n) \ge n$, so $f(n+1) \ge n + 1$; by induction it holds for all $n$.
+        First, $f(k) \ge k$ for every $k$. Indeed $f(1) \ge 1$, and if $f(k) \ge k$ then
+        $f(k+1) > f(k) \ge k$, so $f(k+1) \ge k + 1$; by induction it holds for all $k$.
       uses: [strictly-increasing]
     - text: |
         Now let $\varepsilon > 0$. Since $a_n \to L$, there is $N \in \mathbb{N}$ with
         $|a_n - L| < \varepsilon$ for every $n > N$.
     - text: |
-        For $n > N$ we have $f(n) \ge n > N$, so the index $f(n)$ is also beyond $N$, and
-        therefore $|a_{f(n)} - L| < \varepsilon$. So $a_{f(n)} \to L$.
+        For $k > N$ we have $f(k) \ge k > N$, so the index $f(k)$ is also beyond $N$, and
+        therefore $|a_{f(k)} - L| < \varepsilon$. So $a_{f(k)} \to L$.
       uses: [strictly-increasing]
 ---

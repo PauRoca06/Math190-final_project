@@ -7,8 +7,8 @@ status: draft
 source: Lecture 13 · Thm 44.5
 
 statement: >-
-  Let $f : M_1 \to M_2$ be [[continuous]] between metric spaces, with $M_1$ [[compact]].
-  Then [[conclusion]].
+  Let $f : M_1 \to M_2$ be a [[continuous]] map between metric spaces $(M_1, d_1)$ and
+  $(M_2, d_2)$, with $M_1$ [[compact]]. Then [[conclusion]].
 conclusion: >-
   $f$ is uniformly continuous — for every $\varepsilon > 0$ there is a single $\delta > 0$
   with $d_2(f(x), f(y)) < \varepsilon$ whenever $d_1(x,y) < \delta$, for all

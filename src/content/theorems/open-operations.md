@@ -8,9 +8,10 @@ source: Lecture 11 · Thm 39.3 and Thm 39.6
 
 statement: >-
   In a metric space $M$, the sets $M$ and $\varnothing$ are open, and the union of any
-  collection of open sets is open. If $U_1, \dots, U_n$ is a [[finite]] collection of open
+  collection of open sets is open. If $\{U_i\}_{i \in I}$ is a [[finite]] collection of open
   sets, then [[conclusion]].
-conclusion: $U_1 \cap \cdots \cap U_n$ is open
+conclusion: >-
+  $\bigcap_{i \in I} U_i$ is open
 
 hypotheses:
   - id: finite

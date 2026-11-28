@@ -7,7 +7,8 @@ status: draft
 source: Lecture 5 · Thm 25.1
 
 statement: >-
-  Let $\{a_n\}$ be a [[decreasing]] sequence with [[to-zero]]. Then [[conclusion]].
+  Let $\{a_n\}$ be a [[decreasing]] sequence of real numbers with [[to-zero]]. Then
+  [[conclusion]].
 conclusion: $\sum_{n=1}^\infty (-1)^n a_n$ converges
 
 hypotheses:
