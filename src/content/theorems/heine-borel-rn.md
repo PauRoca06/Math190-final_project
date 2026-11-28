@@ -24,14 +24,15 @@ hypotheses:
     meaning: $X$ contains the limit of every convergent sequence built from its own points.
     counterexample:
       text: |
-        It is enough to take $n = 1$. Take the open interval $X = (0,1)$ in $\mathbb{R}$, which
-        is bounded but not closed. Consider the open cover of $X$ by the open intervals
-        $U_k = \left(\frac{1}{k}, 2\right)$ for $k \in \mathbb{N}$: every $x \in (0,1)$ has
-        $\frac{1}{k} < x$ for some $k$ by the Archimedean Property, so $x \in U_k$. But no
-        finitely many of them cover $X$: if $K$ is the largest of $k_1, \dots, k_m$, then
-        $U_{k_1} \cup \cdots \cup U_{k_m} = \left(\frac{1}{K}, 2\right)$, which misses the point
-        $\frac{1}{2K}$ of $X$. We cannot drop all but finitely many of them, since we must cover
-        the points of $X$ close to $0$. So $X$ is not compact.
+        Take the open cube $X = (0,1)^n$ in $\mathbb{R}^n$, which is bounded but not closed. Let
+        $p = (1, \dots, 1)$ and consider the open cover of $X$ by the balls $B_k$ of radius
+        $\sqrt{n} - \frac{1}{k}$ around $p$, for $k \in \mathbb{N}$. They cover $X$, since every
+        $x \in X$ has $d(x, p) = \sqrt{\sum_{i=1}^n (1 - x_i)^2} < \sqrt{n}$, so $x \in B_k$ for
+        $k$ large enough. Then we have that we cannot keep only finitely many of them, since we
+        must cover the points of $X$ close to $0$: the balls grow with $k$, so finitely many of
+        them amount to the largest one, $B_K$, and it misses the point $x = (t, \dots, t)$ of
+        $X$ with $t = \frac{1}{K\sqrt{n}}$, where $d(x, p) = (1 - t)\sqrt{n} = \sqrt{n} - \frac{1}{K}$.
+        So $X$ is not compact.
   - id: bounded
     label: bounded
     meaning: $X$ sits inside some ball $B_R(0)$.
