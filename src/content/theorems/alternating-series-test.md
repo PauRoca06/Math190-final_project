@@ -17,6 +17,12 @@ hypotheses:
     meaning: >-
       $a_n \ge a_{n+1}$ for every $n$. Together with $a_n \to 0$ this forces every $a_n$ to
       be non-negative.
+    counterexample:
+      text: |
+        Take $a_n = \frac{(-1)^n}{n}$, which is not decreasing, since its terms alternate in
+        sign. We still have $\lim_{n\to\infty} a_n = 0$, but
+        $(-1)^n a_n = (-1)^n \cdot (-1)^n \cdot \frac{1}{n} = \frac{1}{n}$, and we know that
+        $\sum_{n=1}^\infty \frac{1}{n}$, the harmonic series, diverges.
   - id: to-zero
     fixed: true
     label: $\lim_{n \to \infty} a_n = 0$

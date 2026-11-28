@@ -226,8 +226,10 @@ $\sum_{n=1}^\infty a_n$ does not converge.}
 \statement{Let $\{a_n\}$ be a \hyp{decreasing} sequence of real numbers with $\lim_{n \to \infty} a_n = 0$. Then \concl{$\sum_{n=1}^\infty (-1)^n a_n$ converges}.}
 
 \drop{decreasing}
-\counterexample{%
-}
+\counterexample{Take $a_n = \frac{(-1)^n}{n}$, which is not decreasing, since its terms alternate in
+sign. We still have $\lim_{n\to\infty} a_n = 0$, but
+$(-1)^n a_n = (-1)^n \cdot (-1)^n \cdot \frac{1}{n} = \frac{1}{n}$, and we know that
+$\sum_{n=1}^\infty \frac{1}{n}$, the harmonic series, diverges.}
 \sketch{}
 
 %% ------------------------------------------------------------------------
