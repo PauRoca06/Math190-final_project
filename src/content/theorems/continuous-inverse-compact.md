@@ -37,6 +37,32 @@ hypotheses:
         consider $a_n = 1 - \frac{1}{n}$, which has all terms in $M_1$ but converges to
         $1 \notin M_1$. Finally, $f^{-1}$ is not continuous at $1$ since $f^{-1}(1) = 2$ but
         $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y < 1$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.15, 2.4], y: [-0.15, 1.3] }
+          pieces:
+            - { f: 'x', from: 0, to: 1, open: [false, true] }
+            - { f: '1', from: 2, to: 2 }
+          marks:
+            - { kind: interval, from: 0, to: 1, open: [false, true], label: '$[0,1)$', tone: muted }
+            - { kind: interval, from: 2, to: 2, label: '$\{2\}$', tone: muted }
+            - { kind: segment, from: [1, 1], to: [2, 1], label: '$f(2) = 1$ fills the hole', place: above, tone: fail }
+        caption: >-
+          Read the graph sideways to get $f^{-1}$: values just below $1$ come from points just below
+          $1$, but $1$ itself comes from $2$, so $f^{-1}$ jumps there.
+
+example:
+  scene:
+    type: function
+    view: { x: [-0.15, 1.25], y: [-0.15, 1.2] }
+    pieces:
+      - { f: 'x**2', from: 0, to: 1 }
+    marks:
+      - { kind: interval, from: 0, to: 1, label: '$M_1 = [0,1]$', tone: muted }
+  caption: >-
+    $M_1 = [0,1]$ is compact, and $f(x) = x^2$ is a continuous bijection onto $[0,1]$. Read the
+    graph sideways and you get $f^{-1}(y) = \sqrt{y}$, with no jumps.
 
 proof:
   steps:

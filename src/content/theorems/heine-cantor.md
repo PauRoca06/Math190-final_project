@@ -33,6 +33,41 @@ hypotheses:
         $\frac{\delta}{2}\left(2x + \frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} > \varepsilon$,
         so one single $\delta$ cannot guarantee uniform continuity of $x^2$: whatever $\delta$
         we pick, it fails for $\varepsilon = 1$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.3, 2.7], y: [-0.4, 5.8] }
+          pieces:
+            - { f: 'x**2', from: -0.3, to: 2.6, endpoints: false }
+          marks:
+            - { kind: point, x: 0.5, tone: ok }
+            - { kind: point, x: 0.75, tone: ok }
+            - { kind: segment, from: [0.75, 0.25], to: [0.75, 0.5625], dashed: false, label: 'small rise', place: right, tone: ok }
+            - { kind: point, x: 2, tone: fail }
+            - { kind: point, x: 2.25, tone: fail }
+            - { kind: segment, from: [2.25, 4], to: [2.25, 5.0625], dashed: false, label: '$1 + \frac{\delta^2}{4} > 1$', place: right, tone: fail }
+            - { kind: segment, from: [0.5, 0.25], to: [0.75, 0.25], dashed: false, label: 'step $\frac{\delta}{2}$', place: below, tone: muted }
+            - { kind: segment, from: [2, 4], to: [2.25, 4], dashed: false, label: 'step $\frac{\delta}{2}$', place: below, tone: muted }
+        caption: >-
+          Shown with $\delta = \frac12$. The same step of $\frac{\delta}{2}$ gives a bigger and bigger
+          rise as $x$ grows, and at $x = \frac{1}{\delta}$ the rise is already more than
+          $\varepsilon = 1$.
+
+example:
+  scene:
+    type: function
+    view: { x: [-0.15, 1.2], y: [-0.15, 1.2] }
+    pieces:
+      - { f: 'x**2', from: 0, to: 1 }
+    marks:
+      - { kind: interval, from: 0, to: 1, label: '$M_1 = [0,1]$', tone: muted }
+      - { kind: segment, from: [0.5, 0.25], to: [0.75, 0.25], dashed: false, label: 'step', place: below, tone: muted }
+      - { kind: segment, from: [0.75, 0.25], to: [0.75, 0.5625], dashed: false, label: 'rise at most $2 \cdot$ step', place: right, tone: ok }
+      - { kind: point, x: 0.5, tone: ok }
+      - { kind: point, x: 0.75, tone: ok }
+  caption: >-
+    On the compact $[0,1]$ the graph of $x^2$ is never steeper than $2$, so a step of $\delta$
+    never rises more than $2\delta$, wherever it is taken.
 
 proof:
   steps:

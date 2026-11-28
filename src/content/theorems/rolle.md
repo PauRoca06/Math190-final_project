@@ -21,6 +21,21 @@ hypotheses:
         $f : [0,1] \to \mathbb{R}$ defined by $f(x) = x$ for $x \in [0,1)$ and $f(1) = 0$, which
         is not continuous at $1$ but is differentiable on $(0,1)$. Then $f'(x) = 1$ on all of
         $(0,1)$, so the derivative never vanishes even though $f(0) = 0 = f(1)$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.15, 1.2], y: [-0.25, 1.25] }
+          pieces:
+            - { f: 'x', from: 0, to: 1, open: [false, true] }
+            - { f: '0', from: 1, to: 1 }
+          marks:
+            - { kind: note, x: 0, y: 0, text: '$f(0) = 0$', place: above-left, tone: muted }
+            - { kind: note, x: 1, y: 0, text: '$f(1) = 0$', place: above-right, tone: muted }
+            - { kind: note, x: 0.5, y: 0.5, text: 'slope $1$ everywhere', place: above-left, tone: fail }
+            - { kind: segment, from: [1, 1], to: [1, 0], label: 'jump', place: right, tone: fail }
+        caption: >-
+          The ends are level, $f(0) = 0 = f(1)$, but the graph never turns around: it climbs with
+          slope $1$ and then jumps back down at $1$, so its tangent is never flat.
   - id: differentiable
     fixed: true
     label: differentiable
@@ -29,6 +44,21 @@ hypotheses:
     fixed: true
     label: $f(a) = f(b)$
     meaning: The function takes the same value at both endpoints.
+
+example:
+  scene:
+    type: function
+    view: { x: [-0.15, 1.2], y: [-0.25, 1.25] }
+    pieces:
+      - { f: 'sin(PI*x)', from: 0, to: 1 }
+    marks:
+      - { kind: segment, from: [0.25, 1], to: [0.75, 1], dashed: false, tone: ok }
+      - { kind: point, x: 0.5, label: '$f''(c) = 0$', tone: ok }
+      - { kind: note, x: 0, y: 0, text: '$f(a)$', place: above-left, tone: muted }
+      - { kind: note, x: 1, y: 0, text: '$f(b)$', place: above-right, tone: muted }
+  caption: >-
+    Continuous, with level ends: the graph has to turn around somewhere, and where it turns
+    the tangent is flat.
 
 proof:
   note: >-

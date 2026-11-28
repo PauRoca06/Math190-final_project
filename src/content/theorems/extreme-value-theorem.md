@@ -25,6 +25,22 @@ hypotheses:
         does not attain a maximum: for every $x \in (0,1]$ we have $\frac{x}{2} \in (0,1]$ and
         $f\left(\frac{x}{2}\right) = \frac{2}{x} > f(x)$, while $f(0) = 0 < f(1)$. Thus there
         does not exist such a point $d$ in $I$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.15, 1.2], y: [-0.6, 8] }
+          pieces:
+            - { f: '1/x', from: 0, to: 1, open: [true, false], samples: 900 }
+            - { f: '0', from: 0, to: 0 }
+          marks:
+            - { kind: interval, from: 0, to: 1, label: '$I = [0,1]$', tone: muted }
+            - { kind: note, x: 0, y: 0, text: '$f(0) = 0$', place: right, tone: muted }
+            - { kind: point, x: 0.5, label: '$f(x)$', tone: muted }
+            - { kind: point, x: 0.25, label: '$f\left(\frac{x}{2}\right)$', tone: fail }
+            - { kind: note, x: 0.13, y: 7.6, text: 'no highest point', place: right, tone: fail }
+        caption: >-
+          As $x$ approaches $0$ the graph of $\frac{1}{x}$ runs off the top of the picture: halving
+          $x$ always doubles the value, so no point $d$ is the highest.
   - id: closed
     label: closed
     meaning: The interval $I$ contains its endpoints.
@@ -36,6 +52,20 @@ hypotheses:
         maximum: for every $x \in (0,1)$, the point $\frac{x+1}{2}$, closer to $1$, is also in
         $(0,1)$ and $f\left(\frac{x+1}{2}\right) = \frac{x+1}{2} > x = f(x)$. Thus there does
         not exist such a point $d$ in $I$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.15, 1.2], y: [-0.15, 1.2] }
+          pieces:
+            - { f: 'x', from: 0, to: 1, open: [true, true] }
+          marks:
+            - { kind: interval, from: 0, to: 1, open: [true, true], label: '$I = (0,1)$', tone: muted }
+            - { kind: hline, y: 1, label: '$1$ is never reached', tone: fail }
+            - { kind: point, x: 0.6, label: '$f(x)$', tone: muted }
+            - { kind: point, x: 0.8, label: '$f\left(\frac{x+1}{2}\right)$', tone: fail }
+        caption: >-
+          The values climb towards $1$, but $1$ is not in $I$: whatever point you pick, the point
+          $\frac{x+1}{2}$, halfway to $1$, is higher.
   - id: bounded
     label: bounded
     meaning: $I$ has finite length, so neither end of it runs off to $\pm\infty$.
@@ -46,6 +76,34 @@ hypotheses:
         continuous. Since $f(x) = x$ grows without bound as $x \to \infty$, it does not attain
         a maximum at any point of $I$: for every $x \in I$ we have $x + 1 \in I$ and
         $f(x + 1) = x + 1 > f(x)$. Thus there does not exist such a point $d$ in $I$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.4, 6], y: [-0.4, 6] }
+          pieces:
+            - { f: 'x', from: 0, to: 7 }
+          marks:
+            - { kind: interval, from: 0, to: 7, label: '$I = [0,\infty)$', tone: muted }
+            - { kind: point, x: 2.5, label: '$f(x)$', tone: muted }
+            - { kind: point, x: 3.5, label: '$f(x+1)$', tone: fail }
+            - { kind: note, x: 5.9, y: 5.9, text: 'and on, forever', place: left, tone: fail }
+        caption: >-
+          Every point is beaten by the one a step to the right, and the interval never ends, so
+          there is always another step.
+
+example:
+  scene:
+    type: function
+    view: { x: [-0.15, 1.2], y: [-0.15, 1.1] }
+    pieces:
+      - { f: '0.5 + 0.4*sin(6*x)', from: 0, to: 1 }
+    marks:
+      - { kind: interval, from: 0, to: 1, label: '$I = [0,1]$', tone: muted }
+      - { kind: point, x: 0.26179939, label: 'maximum at $d$', tone: ok }
+      - { kind: point, x: 0.78539816, label: 'minimum at $c$', tone: ok }
+  caption: >-
+    Continuous on a closed, bounded interval: the graph has a highest point and a lowest
+    point.
 
 proof:
   note: >-

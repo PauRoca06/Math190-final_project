@@ -71,6 +71,10 @@
   stroke-dasharray: 5 5;
   opacity: 0.9;
 }
+.plot__segment {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
 .plot__mark-point {
   stroke-width: 2.5;
   animation: pop 0.35s var(--ease) 0.85s both;
