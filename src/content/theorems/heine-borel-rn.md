@@ -22,6 +22,16 @@ hypotheses:
   - id: closed
     label: closed
     meaning: $X$ contains the limit of every convergent sequence built from its own points.
+    counterexample:
+      text: |
+        It is enough to take $n = 1$. Take the open interval $X = (0,1)$ in $\mathbb{R}$, which
+        is bounded but not closed. Consider the open cover of $X$ by the open intervals
+        $U_k = \left(\frac{1}{k}, 2\right)$ for $k \in \mathbb{N}$: every $x \in (0,1)$ has
+        $\frac{1}{k} < x$ for some $k$ by the Archimedean Property, so $x \in U_k$. But no
+        finitely many of them cover $X$: if $K$ is the largest of $k_1, \dots, k_m$, then
+        $U_{k_1} \cup \cdots \cup U_{k_m} = \left(\frac{1}{K}, 2\right)$, which misses the point
+        $\frac{1}{2K}$ of $X$. We cannot drop all but finitely many of them, since we must cover
+        the points of $X$ close to $0$. So $X$ is not compact.
   - id: bounded
     label: bounded
     meaning: $X$ sits inside some ball $B_R(0)$.
