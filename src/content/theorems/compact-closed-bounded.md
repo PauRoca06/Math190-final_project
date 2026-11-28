@@ -17,6 +17,15 @@ hypotheses:
     meaning: >-
       Every open cover of $C$ has a finite subcover — equivalently (Thm 43.5), every sequence
       in $C$ has a subsequence converging to a point of $C$.
+    counterexample:
+      text: |
+        Consider the metric space $M = \mathbb{R}$ equipped with the usual distance function and
+        let $C = (0,1)$. Every sequence in $C$ is bounded, so by the Bolzano–Weierstrass Theorem
+        it has a subsequence converging in $\mathbb{R}$: $C$ satisfies what is left of the
+        hypothesis. Now consider the sequence $a_n = \frac{1}{n+1}$. Clearly $a_n \in C$ for
+        every $n$, but we have that $\lim_{n \to \infty} a_n = 0$ and $0 \notin C$. Therefore,
+        $0$ is a limit point of $C$ that is not in $C$, so $C$ is not closed in $\mathbb{R}$,
+        even though it is bounded.
 
 proof:
   note: >-
