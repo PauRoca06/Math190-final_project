@@ -10,8 +10,7 @@ statement: >-
   Let $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$ be infinite series with [[all-n]].
   If $\sum_{n=1}^\infty b_n$ converges [[absolute]], then [[conclusion]].
 conclusion: >-
-  $\sum_{n=1}^\infty a_n$ converges absolutely, and $\sum_{n=1}^\infty |a_n| \le
-  \sum_{n=1}^\infty |b_n|$
+  $\sum_{n=1}^\infty a_n$ converges absolutely, and $\sum_{n=1}^\infty |a_n| \le \sum_{n=1}^\infty |b_n|$
 hypotheses:
   - id: all-n
     fixed: true
@@ -24,10 +23,8 @@ hypotheses:
       text: |
         Take $a_n = \frac{(-1)^n}{n}$ and $b_n = \frac{2(-1)^n}{n}$.
       why: |
-        Both series converge by the Alternating Series Test, and $|a_n| = \frac{1}{n} \le
-        \frac{2}{n} = |b_n|$ for every $n$. However, the series of absolute values,
-        $\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty \frac{1}{n}$ and $\sum_{n=1}^\infty |b_n| =
-        \sum_{n=1}^\infty \frac{2}{n} = 2\sum_{n=1}^\infty \frac{1}{n}$, diverge, as they are
+        Both series converge by the Alternating Series Test, and $|a_n| = \frac{1}{n} \le \frac{2}{n} = |b_n|$ for every $n$. However, the series of absolute values,
+        $\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty \frac{1}{n}$ and $\sum_{n=1}^\infty |b_n| = \sum_{n=1}^\infty \frac{2}{n} = 2\sum_{n=1}^\infty \frac{1}{n}$, diverge, as they are
         proportional to the harmonic series. So $\sum_{n=1}^\infty a_n$ does not converge
         absolutely.
 

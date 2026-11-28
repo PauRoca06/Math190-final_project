@@ -24,8 +24,7 @@ proof:
         $a_n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} \frac{1}{n^k}$.
     - text: |
         Each term can be rewritten as
-        $\dbinom{n}{k}\dfrac{1}{n^k} = \dfrac{1}{k!}\cdot\dfrac{n(n-1)\cdots(n-k+1)}{n^k}
-        = \dfrac{1}{k!}\left(1 - \tfrac1n\right)\left(1 - \tfrac2n\right)\cdots\left(1 - \tfrac{k-1}{n}\right)$.
+        $\dbinom{n}{k}\dfrac{1}{n^k} = \dfrac{1}{k!}\cdot\dfrac{n(n-1)\cdots(n-k+1)}{n^k} = \dfrac{1}{k!}\left(1 - \tfrac1n\right)\left(1 - \tfrac2n\right)\cdots\left(1 - \tfrac{k-1}{n}\right)$.
     - text: |
         **The sequence increases.** Passing from $n$ to $n + 1$, every factor
         $1 - \tfrac jn$ grows to $1 - \tfrac{j}{n+1}$. All the factors are positive, so no term

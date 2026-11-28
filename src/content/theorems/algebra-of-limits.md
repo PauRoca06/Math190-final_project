@@ -7,8 +7,7 @@ status: draft
 source: Lecture 3 · Thm 12.2–12.9
 
 statement: >-
-  Let $\{a_n\}$ and $\{b_n\}$ be sequences of real numbers with $\lim a_n = L$ and $\lim b_n
-  = M$, all limits being taken as $n \to \infty$. Then (i) $\lim (a_n + b_n) = L + M$; (ii)
+  Let $\{a_n\}$ and $\{b_n\}$ be sequences of real numbers with $\lim a_n = L$ and $\lim b_n = M$, all limits being taken as $n \to \infty$. Then (i) $\lim (a_n + b_n) = L + M$; (ii)
   $\lim c\,a_n = cL$ for every $c \in \mathbb{R}$; (iii) $\lim a_n b_n = LM$. If moreover
   [[nonzero]], then [[conclusion]].
 conclusion: >-
@@ -56,8 +55,7 @@ proof:
     - text: |
         **(iv), the limit.** Let $\varepsilon > 0$ and choose $N_2$ with
         $|a_n - L| < \tfrac{|L|^2 \varepsilon}{2}$ for $n > N_2$. For $n$ beyond $N_1$ and $N_2$,
-        $\left|\tfrac1{a_n} - \tfrac1L\right| = \dfrac{|L - a_n|}{|a_n|\,|L|}
-        < \dfrac{|L|^2 \varepsilon}{2} \cdot \dfrac{2}{|L|} \cdot \dfrac{1}{|L|} = \varepsilon$,
+        $\left|\tfrac1{a_n} - \tfrac1L\right| = \dfrac{|L - a_n|}{|a_n|\,|L|} < \dfrac{|L|^2 \varepsilon}{2} \cdot \dfrac{2}{|L|} \cdot \dfrac{1}{|L|} = \varepsilon$,
         using $|a_n| > \tfrac{|L|}{2}$ from the previous step.
       uses: [nonzero]
     - text: |

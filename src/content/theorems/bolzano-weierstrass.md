@@ -9,8 +9,7 @@ source: Lecture 4 · Thm 18.1
 statement: >-
   Let $\{a_n\}$ be a [[bounded]] sequence of [[real]] numbers. Then [[conclusion]].
 conclusion: >-
-  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing $f : \mathbb{N}
-  \to \mathbb{N}$ such that $\{a_{f(k)}\}$ converges
+  $\{a_n\}$ has a convergent subsequence — there is a strictly increasing $f : \mathbb{N} \to \mathbb{N}$ such that $\{a_{f(k)}\}$ converges
 hypotheses:
   - id: bounded
     label: bounded
@@ -20,8 +19,7 @@ hypotheses:
         Suppose $\{a_n\}$ is not bounded. Take $a_n = n$, which is not bounded.
       why: |
         As $n \to \infty$ the sequence diverges to infinity, so every subsequence of $\{a_n\}$
-        diverges to infinity as well: since $f$ is strictly increasing, $f(k) \ge k$, so $a_{f(k)} =
-        f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.
+        diverges to infinity as well: since $f$ is strictly increasing, $f(k) \ge k$, so $a_{f(k)} = f(k) \ge k$. Thus $\{a_n\}$ has no convergent subsequence.
   - id: real
     fixed: true
     label: real

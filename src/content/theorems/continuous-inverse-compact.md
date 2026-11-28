@@ -37,8 +37,7 @@ hypotheses:
         compact since it is not closed in $\mathbb{R}$ (Thm 43.7), since there are sequences in
         $M_1$ with a limit outside $M_1$: consider $a_n = 1 - \frac{1}{n}$, which has all terms in
         $M_1$ but converges to $1 \notin M_1$. Finally, $f^{-1}$ is not continuous at $1$ since
-        $f^{-1}(1) = 2$ but $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y <
-        1$.
+        $f^{-1}(1) = 2$ but $\lim_{y \to 1} f^{-1}(y) = 1$, because $f^{-1}(y) = y$ for every $y < 1$.
       figure:
         scene:
           type: function

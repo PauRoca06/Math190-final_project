@@ -22,8 +22,7 @@ hypotheses:
       why: |
         It is an upper bound, since every element of $S$ is smaller than $\sqrt2$. It is the *least*
         one, because for every $\varepsilon > 0$ the density of $\mathbb{Q}$ (Thm 7.8 — between any
-        two different reals lies a rational) gives a rational $r$ with $\sqrt2 - \varepsilon < r <
-        \sqrt2$, and that $r$ lies in $S$. So no number below $\sqrt2$ is an upper bound.
+        two different reals lies a rational) gives a rational $r$ with $\sqrt2 - \varepsilon < r < \sqrt2$, and that $r$ lies in $S$. So no number below $\sqrt2$ is an upper bound.
 
 proof:
   idea: |

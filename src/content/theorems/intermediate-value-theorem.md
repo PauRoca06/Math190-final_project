@@ -17,8 +17,7 @@ hypotheses:
     meaning: $f$ is continuous at every point of $D$.
     counterexample:
       text: |
-        Suppose $f$ need not be continuous. Take $D = [0,1]$, which is an interval, and let $f(x) =
-        0$ for $x \in [0,1)$ and $f(1) = 1$, which is not continuous at $1$.
+        Suppose $f$ need not be continuous. Take $D = [0,1]$, which is an interval, and let $f(x) = 0$ for $x \in [0,1)$ and $f(1) = 1$, which is not continuous at $1$.
       why: |
         With $a = 0$ and $b = 1$ we have $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there is
         no $x \in [0,1]$ with $f(x) = \frac{1}{2}$, since $f$ only takes the values $0$ and $1$. So
