@@ -14,11 +14,27 @@ conclusion: there is $x \in D$ with $a \le x \le b$ and $f(x) = y$
 hypotheses:
   - id: continuous
     label: continuous
-    meaning: $f$ is continuous at every point of $[a,b]$.
+    meaning: $f$ is continuous at every point of $D$.
+    counterexample:
+      text: |
+        Suppose $f$ need not be continuous. Take $D = [0,1]$, which is an interval, and let
+        $f(x) = 0$ for $x \in [0,1)$ and $f(1) = 1$, which is not continuous at $1$. With $a = 0$
+        and $b = 1$ we have
+        $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there is no $x \in [0,1]$ with
+        $f(x) = \frac{1}{2}$, since $f$ only takes the values $0$ and $1$. So the conclusion
+        fails.
   - id: interval
     label: an interval
     meaning: >-
       The domain is a whole interval, with no gaps — so, by Thm 45.4, it is connected.
+    counterexample:
+      text: |
+        Suppose we allow $D$ to not be an interval. Take $D = \{0, 1\}$; then we could define the
+        function $f(0) = 0$ and $f(1) = 1$. It is continuous, since each point of $D$ is isolated:
+        the only point of $D$ within $\frac{1}{2}$ of $0$ is $0$ itself, and likewise for $1$.
+        With $a = 0$ and $b = 1$ we have $f(a) = 0 < 1 = f(b)$, but for $y = \frac{1}{2}$ there
+        are no values in the domain such that $f(x) = \frac{1}{2}$, since the only points of $D$
+        are $0$ and $1$. So the conclusion fails.
 
 proof:
   note: >-
