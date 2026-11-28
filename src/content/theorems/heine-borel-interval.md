@@ -20,6 +20,15 @@ hypotheses:
     meaning: >-
       Every member of $\mathcal{I}$ is an open interval $(s,t)$, so a point inside one
       always has room to spare on both sides.
+    counterexample:
+      text: |
+        Suppose $\mathcal{I}$ need not be a collection of open intervals, and let $a < b$. Take
+        $\mathcal{I} = \{[x, x] : x \in [a,b]\}$, the collection of all singletons in $[a,b]$.
+        Singletons are closed intervals, and together they cover $[a,b]$. But each point $x$ is
+        covered only by its own singleton $[x, x]$, so if we drop a single one the interval is
+        not fully covered. Hence finitely many $I_1, \dots, I_n \in \mathcal{I}$ cover only $n$
+        points, while $[a,b]$ has infinitely many since $a < b$, so there are not finitely many
+        $I_1, \dots, I_n \in \mathcal{I}$ with $[a,b] \subset \bigcup_{i=1}^{n} I_i$.
   - id: closed
     fixed: true
     label: closed
