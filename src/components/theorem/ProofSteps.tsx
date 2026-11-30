@@ -34,12 +34,6 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
       <h2 id="proof-heading" className="section-title">
         Proof
       </h2>
-      {proof.note && (
-        <div className="proof__note">
-          <span className="proof__note-label">Source of this proof</span>
-          <Rich block text={proof.note} />
-        </div>
-      )}
       <ol className="proof__steps">
         {proof.steps.map((step, i) => {
           const broken = dropped !== null && step.uses.includes(dropped);
