@@ -395,11 +395,6 @@
   padding: 0.1rem 0 0.1rem 1rem;
   border-left: 3px solid var(--ink);
 }
-.map-panel__why {
-  color: var(--ink-2);
-  font-style: italic;
-  margin: 0.9rem 0 0;
-}
 .map-panel__source {
   font-size: var(--text-sm);
   font-variant-caps: all-small-caps;

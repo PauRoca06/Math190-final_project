@@ -35,7 +35,6 @@ const dots = droppable(t.hypotheses);
     <span class="toc-entry__leader" aria-hidden="true"></span>
     <span class="toc-entry__ref">{sourceRef(t.source)}</span>
   </Tag>
-  <p class="toc-entry__short">{t.short}</p>
 </li>
 
 <style>
@@ -81,14 +80,6 @@ const dots = droppable(t.hypotheses);
     font-variant-caps: all-small-caps;
     font-variant-numeric: lining-nums;
     letter-spacing: 0.05em;
-    color: var(--ink-3);
-  }
-  .toc-entry__short {
-    margin: 0.1rem 0 0;
-    max-width: 44rem;
-    font-size: var(--text-sm);
-    font-style: italic;
-    line-height: 1.45;
     color: var(--ink-3);
   }
   @media (max-width: 520px) {
