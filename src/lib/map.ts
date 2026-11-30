@@ -17,7 +17,6 @@ export interface MapNode {
   kind: Concept['kind'];
   unit: string;
   statementHtml: string;
-  whyHtml: string | null;
   source: string | null;
   requires: string[];
   leadsTo: string[];
@@ -84,7 +83,6 @@ async function build() {
       kind: n.kind,
       unit: n.unit,
       statementHtml: renderRich(n.statement),
-      whyHtml: n.why ? renderRich(n.why) : null,
       // A theorem page's citation is the authoritative one; the map shows the same text.
       source: pageSources.get(n.id) ?? n.source ?? null,
       requires: graph.preds.get(n.id)!,
