@@ -1398,3 +1398,23 @@
     Integrability without computing the integral: one partition fine enough to squeeze the
     upper and lower sums together is enough.
   requires: [riemann-integral]
+
+- id: ftc-1
+  title: Fundamental Theorem of Calculus, Part 1
+  kind: theorem
+  unit: integration
+  source: Lecture 18 · Thm 56.1
+  statement: >-
+    If $f$ is differentiable on an open interval containing $[a,b]$ and $f'$ is integrable
+    on $[a,b]$, then $\int_a^b f'(x)\,dx = f(b) - f(a)$.
+  requires: [riemann-integral, mean-value-theorem, differentiable-continuous]
+
+- id: ftc-2
+  title: Fundamental Theorem of Calculus, Part 2
+  kind: theorem
+  unit: integration
+  source: Lecture 18 · Thm 56.1
+  statement: >-
+    If $f$ is integrable on $[a,b]$ and $F(x) = \int_a^x f(t)\,dt$, then $F$ is continuous
+    on $[a,b]$, and $F'(x) = f(x)$ at every $x \in (a,b)$ where $f$ is continuous.
+  requires: [riemann-integral, continuity]
