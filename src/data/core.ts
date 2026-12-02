@@ -75,7 +75,8 @@ export const CORE: { id: string; why: string }[] = [
   { id: 'mean-value-theorem', why: 'How a derivative controls a function: behind monotonicity, L’Hôpital and Taylor. Starred in the Lecture 16 notes.' },
   { id: 'taylor', why: 'Polynomial approximation with an explicit error term; the MVT is the case k = 0. Starred in the Lecture 17 notes.' },
 
-  // Lecture 17 · The Riemann integral
+  // Lectures 17–18 · The Riemann integral
+  { id: 'ftc-2', why: 'The last result of the course: integration and differentiation undo each other, but only where the integrand is continuous.' },
 ];
 
 /**
@@ -92,6 +93,7 @@ export const MAP_ONLY: { id: string; why: string }[] = [
   { id: 'continuous-image-compact', why: 'Continuity preserves compactness.' },
   { id: 'completion', why: 'Any metric space can be completed, as ℚ is completed to ℝ. Starred in the Lecture 14 notes.' },
   { id: 'riemann-condition', why: 'The working test for integrability: squeeze the upper and lower sums together.' },
+  { id: 'ftc-1', why: 'Integrating a derivative gives back the function; its only hypothesis to drop just makes the integral undefined.' },
   { id: 'subsequence-limit', why: 'Required by five other proofs — the most-used result not yet on the map.' },
   { id: 'geometric-series', why: 'The one series in the course with a sum you can write down; every comparison ends here.' },
   { id: 'eulers-number', why: 'The standard use of monotone convergence. Starred in the Lecture 4 notes.' },
