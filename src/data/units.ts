@@ -14,7 +14,7 @@ export const UNITS = [
   { id: 'metric', title: 'Metric Spaces', lectures: 'Lectures 8–12' },
   { id: 'compactness', title: 'Compactness, Connectedness & Completeness', lectures: 'Lectures 12–14' },
   { id: 'differentiation', title: 'Differential Calculus on ℝ', lectures: 'Lectures 15–17' },
-  { id: 'integration', title: 'The Riemann Integral', lectures: 'Lecture 17' },
+  { id: 'integration', title: 'The Riemann Integral', lectures: 'Lectures 17–18' },
 ] as const;
 
 export type UnitId = (typeof UNITS)[number]['id'];

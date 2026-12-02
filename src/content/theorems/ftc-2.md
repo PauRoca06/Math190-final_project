@@ -3,7 +3,7 @@ title: Fundamental Theorem of Calculus, Part 2
 short: The integral up to x has the integrand as its derivative, wherever the integrand is continuous.
 unit: integration
 order: 11
-status: draft
+status: ready
 source: Lecture 18 · Thm 56.1
 
 statement: >-
@@ -21,7 +21,27 @@ hypotheses:
   - id: continuous
     label: continuous
     meaning: $f$ is continuous at the point $x$.
-    # counterexample: to be written by Pau.
+    counterexample:
+      text: |
+        Consider the interval $[0,2]$ and the function $f : [0,2] \to \mathbb{R}$ with
+        $f(x) = 0$ for $x \ne 1$ and $f(1) = 1$. Then $f$ is not continuous, since it has a
+        discontinuity at $x = 1$.
+      why: |
+        However, $F$ is equal to $0$, so $F'$ exists and is equal to $0$ everywhere, but
+        $f(1) = 1 \ne F'(1)$.
+      figure:
+        scene:
+          type: function
+          view: { x: [-0.2, 2.3], y: [-0.4, 1.4] }
+          pieces:
+            - { f: '0', from: 0, to: 1, open: [false, true] }
+            - { f: '0', from: 1, to: 2, open: [true, false] }
+          marks:
+            - { kind: point, x: 1, y: 1, label: '$f(1) = 1$', tone: fail }
+            - { kind: note, x: 1.5, y: 0, text: '$F = 0$, so $F''(1) = 0$', place: above, tone: muted }
+        caption: >-
+          The graph of $f$ is the line $y = 0$ with one point lifted to height $1$. The area
+          under it is $0$ up to every $x$, so $F$ does not notice the lifted point.
 
 proof:
   steps:
