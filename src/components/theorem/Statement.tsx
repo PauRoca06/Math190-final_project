@@ -56,7 +56,7 @@ export function Statement({ heading, statement, conclusion, hypotheses, dropped,
             data-off={off || undefined}
             style={{ '--hc': colorOf(hypotheses, h.id) } as CSSProperties}
             aria-pressed={!off}
-            title={off ? `Restore “${h.label}”` : `Drop “${h.label}”`}
+            title={off ? `Restore “${h.label}”` : `Remove “${h.label}”`}
             onClick={() => onToggle(h.id)}
             onMouseEnter={() => onHover(h.id)}
             onMouseLeave={() => onHover(null)}

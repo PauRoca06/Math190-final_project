@@ -63,7 +63,11 @@ corrections in **red pen**.
 
 ## Landing page and map (after Romain's feedback, December 2026)
 
-- The landing page says what the site is in one sentence and offers two ways in, **Theorems** and
-  **Map**, each with a picture of what you will do there. The list of theorems has its own page.
+- The landing page says what you do in two lines ("Remove a hypothesis. See why the theorem
+  needs it."), then lets you do it once on the Extreme Value Theorem: the live example is the
+  explanation. Below it, the two ways in, **Theorems** and **Map**, in sentences of the same shape.
+  The list of theorems has its own page.
+- One verb everywhere: hypotheses are **removed**, never "dropped" or "taken away", so the landing
+  page, the buttons and the hints all name the same action.
 - The map fills the window: drag to move, pinch or Ctrl/⌘ + scroll to zoom, or the + / − / Fit
   buttons. The search bar and the concept panel float over it.

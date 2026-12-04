@@ -71,7 +71,7 @@ function AllHold({ theorem }: { theorem: Theorem }) {
     <div className="note">
       <p className="note__kicker note__kicker--ok">Every hypothesis holds</p>
       <p>
-        So the theorem guarantees the conclusion. Now <strong>take one away</strong> in the statement above, and see
+        So the theorem guarantees the conclusion. Now <strong>remove one</strong> in the statement above, and see
         whether the theorem survives without it.
       </p>
       <ul className="note__legend">
@@ -166,7 +166,7 @@ function NotWrittenYet({ hypothesis }: { hypothesis: Hypothesis }) {
     <div className="note note--todo">
       <p className="note__kicker">Not written up yet</p>
       <p>
-        The worked counterexample for dropping <Rich className="note__hyp" text={hypothesis.label} /> hasn’t been
+        The worked counterexample for removing <Rich className="note__hyp" text={hypothesis.label} /> hasn’t been
         written up yet, so the conclusion above stays marked “unknown”. The proof below does show the steps that
         relied on this hypothesis — they are the ones to attack.
       </p>
