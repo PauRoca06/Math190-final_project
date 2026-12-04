@@ -76,3 +76,22 @@ corrections in **red pen**.
   The panel only slides in once something is selected, and choosing a result flies the view to
   frame it with what it rests on and leads to. Zoomed out, the unit names grow and the cards fade,
   so you read regions first and results second. A one-line hint shows on the first visit only.
+
+## Things a template would do, and what this site does instead (December 2026)
+
+An audit against the habits of AI-generated sites, and the choice made for each:
+
+- **Labels:** no small uppercase letter-spaced labels. Labels are italic, the way a textbook
+  sets *Proof.*
+- **Status chips:** no ✓ ✗ badges. The conclusion's underline, colour and strike-through say
+  whether it holds; screen readers get the same in words.
+- **"Online" dots:** a map card with a page shows one dot per hypothesis in its colour, as in the
+  list of theorems, not a glowing green light.
+- **Shadows and pills:** none. Floating things on the map have a 1px border like everything else.
+- **Arrows:** only where a link takes you somewhere: the two landing boxes and "Next →".
+- **Glass header:** the header is plain paper with a rule under it.
+- **Motion:** only to explain a change (a curve drawing itself, a strike-through, the map flying
+  to a result, edges flowing in their direction), never to decorate an entrance.
+- **Copy:** interface text has no em dashes or symbols standing in for words.
+- **Care where nobody asks:** share previews (title, description and a 1200×630 image), and a
+  print layout that turns a theorem page into a handout.

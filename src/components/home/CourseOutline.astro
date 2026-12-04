@@ -37,7 +37,7 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
             <p class="contents__empty">
               Nothing to remove in this unit.{' '}
               <a class="more" href={href(`map#${map.nodes.find((n) => n.unit === unit.id)?.id ?? ''}`)}>
-                See its {conceptsIn(unit.id)} concepts on the map →
+                See its {conceptsIn(unit.id)} concepts on the map
               </a>
             </p>
           )}
@@ -71,9 +71,6 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
     margin-left: 0.6rem;
     font-size: var(--text-sm);
     font-style: normal;
-    font-variant-caps: all-small-caps;
-    font-variant-numeric: lining-nums;
-    letter-spacing: 0.06em;
     color: var(--ink-3);
     white-space: nowrap;
   }

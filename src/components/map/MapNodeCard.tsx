@@ -40,7 +40,13 @@ export function MapNodeCard({ node, state, selected, searchHit, onSelect, onHove
       <span className="map-node__kind">
         <span className="map-node__glyph" aria-hidden="true" />
         {KIND_LABEL[node.kind]}
-        {node.page && <span className="map-node__live" title="Has an interactive page" />}
+        {node.page && node.hypothesisCount > 0 && (
+          <span className="map-node__dots" title={`${node.hypothesisCount} hypotheses to remove`}>
+            {Array.from({ length: node.hypothesisCount }, (_, i) => (
+              <span key={i} style={{ background: `var(--h${(i % 6) + 1})` }} />
+            ))}
+          </span>
+        )}
       </span>
       <span className="map-node__title">{node.title}</span>
     </button>

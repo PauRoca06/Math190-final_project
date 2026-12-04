@@ -2,7 +2,6 @@
 
 .figure {
   margin: 0;
-  animation: fig-in 0.45s var(--ease) both;
 }
 .figure__canvas {
   background: var(--card);

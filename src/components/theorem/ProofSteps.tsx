@@ -22,7 +22,7 @@ export function ProofSteps({ theorem, dropped, hovered }: Props) {
           Proof
         </h2>
         <p className="todo-box">
-          <strong>Proof — to be written.</strong> Not yet transcribed for this page.
+          <em>Proof.</em> Not yet transcribed for this page.
         </p>
       </section>
     );
