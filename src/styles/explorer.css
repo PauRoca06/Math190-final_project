@@ -99,7 +99,7 @@
   width: 1.4em;
   height: 1.4em;
   margin-left: 0.3em;
-  font-family: var(--font-sans);
+  font-family: var(--font-ui);
   font-size: 0.6em;
   font-weight: 700;
   vertical-align: 0.25em;
@@ -163,7 +163,7 @@
 .note__kicker--fail.pen {
   font-variant-caps: normal;
   letter-spacing: 0;
-  font-size: 1.75rem;
+  font-size: 1.4rem;
   margin-bottom: 0.2rem;
 }
 .note__question {
@@ -333,10 +333,10 @@
   animation: fig-in 0.3s var(--ease) both;
 }
 .proof__broken {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   margin-bottom: 0.2rem !important;
   animation: fig-in 0.3s var(--ease) both;
 }
 .proof__broken .katex {
-  font-size: 0.8em;
+  font-size: 1em;
 }

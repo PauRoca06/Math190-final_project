@@ -1,0 +1,37 @@
+---
+/** Every theorem page, grouped by course unit in lecture order. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CourseOutline from '../../components/home/CourseOutline.astro';
+import { theoremsByUnit } from '../../lib/theorems';
+
+const count = (await theoremsByUnit()).reduce((n, g) => n + g.theorems.length, 0);
+---
+
+<BaseLayout title="Theorems" description={`${count} theorems from Math 171, each with a hypothesis you can remove.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Theorems</h1>
+      <p>
+        {count} theorems from the lectures, in the order they were taught. Each coloured dot is a hypothesis you
+        can remove. Open one, remove it, and see why the theorem needs it.
+      </p>
+    </header>
+    <CourseOutline />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: clamp(2.5rem, 7vw, 4.5rem) 0 2rem;
+    max-width: 44rem;
+  }
+  .page-head h1 {
+    font-size: var(--text-hero);
+    margin-bottom: 0.3em;
+  }
+  .page-head p {
+    font-size: var(--text-lg);
+    color: var(--ink-2);
+    margin: 0;
+  }
+</style>

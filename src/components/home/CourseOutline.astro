@@ -1,6 +1,6 @@
 ---
 /**
- * The home page's table of contents: the selected theorems (src/data/core.ts), grouped by course unit in
+ * The Theorems page's table of contents: the selected theorems (src/data/core.ts), grouped by course unit in
  * lecture order, numbered I–VIII like the parts of the lecture notes.
  */
 import { theoremsByUnit } from '../../lib/theorems';
@@ -10,7 +10,6 @@ import { unitNumeral } from '../../data/units';
 import TocEntry from './TocEntry.astro';
 
 const groups = await theoremsByUnit();
-const count = groups.reduce((n, g) => n + g.theorems.length, 0);
 
 // A unit can have concepts on the map and no page here, when none of its results
 // has a hypothesis worth dropping; say so rather than leaving a gap in the numbering.
@@ -18,16 +17,7 @@ const { data: map } = await loadMap();
 const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId).length;
 ---
 
-<section id="course" class="contents">
-  <header class="contents__head">
-    <h2 class="contents__title">Contents</h2>
-    <p class="contents__lede">
-      {count} results from the course, every one with a hypothesis worth taking away, in the order
-      they were taught and with their numbers in the notes. Each coloured dot is one such
-      hypothesis. More of the course's central results, and the definitions they rest on, are on
-      the <a class="more" href={href('map')}>Map of Analysis</a>, though it is not exhaustive.
-    </p>
-  </header>
+<section id="course" class="contents" aria-label="Theorems by unit">
   <ol class="contents__units">
     {
       groups.map(({ unit, index, theorems }) => (
@@ -59,19 +49,7 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
 
 <style>
   .contents {
-    padding-top: 4rem;
     max-width: 52rem;
-  }
-  .contents__head {
-    margin-bottom: 1.5rem;
-  }
-  .contents__title {
-    font-size: var(--text-xl);
-    margin-bottom: 0.3rem;
-  }
-  .contents__lede {
-    color: var(--ink-2);
-    margin: 0;
   }
   .contents__units {
     list-style: none;
