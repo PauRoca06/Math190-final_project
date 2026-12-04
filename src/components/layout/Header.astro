@@ -46,9 +46,7 @@ import { href } from '../../lib/url';
     position: sticky;
     top: 0;
     z-index: 10;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: var(--paper);
     border-bottom: 1px solid var(--rule);
   }
   .site-header__inner {
@@ -73,9 +71,6 @@ import { href } from '../../lib/url';
   }
   .site-header__course {
     font-size: var(--text-sm);
-    font-variant-caps: all-small-caps;
-    font-variant-numeric: lining-nums;
-    letter-spacing: 0.08em;
     color: var(--section);
   }
   .site-header__nav {

@@ -42,7 +42,6 @@
   border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink-3);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 .map-search:focus-within {
   border-color: var(--ink-3);
@@ -77,7 +76,6 @@ kbd,
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
 }
 .map-results button {
   display: flex;
@@ -145,8 +143,7 @@ kbd,
 }
 .map-rail__title {
   opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.2s, transform 0.2s var(--ease);
+  transition: opacity 0.15s;
   white-space: nowrap;
   font-style: italic;
   color: var(--section);
@@ -158,7 +155,6 @@ kbd,
 .map-rail:hover .map-rail__title,
 .map-rail button:focus-visible .map-rail__title {
   opacity: 1;
-  transform: none;
 }
 .map-rail button:hover .map-rail__num {
   border-color: var(--rule);
@@ -206,10 +202,8 @@ kbd,
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
   font-size: var(--text-sm);
   color: var(--ink-2);
-  animation: fig-in 0.25s var(--ease) both;
 }
 .map-help__card p {
   margin: 0 0 0.6rem;
@@ -240,21 +234,16 @@ kbd,
   transform: translateX(-50%);
   z-index: 5;
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.9rem;
   max-width: calc(100% - 200px);
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-style: italic;
   font-size: var(--text-sm);
   text-align: center;
   pointer-events: none;
-  animation: hint-in 0.6s var(--ease) 0.6s both;
-}
-@keyframes hint-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 8px);
-  }
 }
 @media (max-width: 640px) {
   .map-hint {
@@ -390,8 +379,6 @@ kbd,
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.06em;
   color: var(--ink-3);
 }
 
@@ -524,16 +511,16 @@ kbd,
   border: 1.5px solid currentColor;
   border-radius: 2px;
 }
-.map-node__live {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent);
-}
-.map-node .map-node__live {
+/* One dot per hypothesis you can remove, in its colour, as in the list of theorems. */
+.map-node__dots {
+  display: inline-flex;
+  gap: 3px;
   margin-left: auto;
+}
+.map-node__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
 }
 
 /* focus states */
@@ -576,7 +563,6 @@ kbd,
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.06);
   z-index: 7;
 }
 @media (min-width: 1180px) {
@@ -587,17 +573,10 @@ kbd,
     width: 360px;
     max-height: calc(100% - 32px);
     overflow-y: auto;
-    animation: panel-in 0.4s var(--ease);
   }
   /* The legend button moves out of the panel's way. */
   .map-layout:has(.map-panel) .map-help {
     right: 392px;
-  }
-}
-@keyframes panel-in {
-  from {
-    transform: translateX(24px);
-    opacity: 0;
   }
 }
 @media (max-width: 1179px) {
@@ -622,7 +601,6 @@ kbd,
 
 .map-panel__body {
   padding: 22px 24px 26px;
-  animation: fig-in 0.3s var(--ease) both;
 }
 .map-panel__top {
   display: flex;
@@ -666,9 +644,6 @@ kbd,
 }
 .map-panel__source {
   font-size: var(--text-sm);
-  font-variant-caps: all-small-caps;
-  font-variant-numeric: lining-nums;
-  letter-spacing: 0.06em;
   color: var(--ink-3);
   margin: 0.8rem 0 0;
 }
@@ -683,11 +658,9 @@ kbd,
 }
 .map-panel__links h3 {
   font-size: var(--text-md);
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.07em;
   color: var(--ink-3);
   margin-bottom: 0.5rem;
+  font-style: italic;
 }
 .map-panel__links ul {
   list-style: none;

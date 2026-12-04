@@ -58,7 +58,7 @@ export function Stage({ theorem, dropped, stage, brokenSteps, onReveal, onRestor
         {dropped && revealed && !cx && !dropped.stillHolds && <NotWrittenYet hypothesis={dropped} />}
         {dropped && (
           <button type="button" className="btn btn--ghost" onClick={onRestore}>
-            ↺ Put every hypothesis back
+            Put every hypothesis back
           </button>
         )}
       </div>
@@ -168,7 +168,7 @@ function NotWrittenYet({ hypothesis }: { hypothesis: Hypothesis }) {
       <p>
         The worked counterexample for removing <Rich className="note__hyp" text={hypothesis.label} /> hasn’t been
         written up yet, so the conclusion above stays marked “unknown”. The proof below does show the steps that
-        relied on this hypothesis — they are the ones to attack.
+        relied on this hypothesis: they are the ones to attack.
       </p>
     </div>
   );

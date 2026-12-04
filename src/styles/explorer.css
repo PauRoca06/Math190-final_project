@@ -93,29 +93,7 @@
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
-.statement__badge {
-  display: inline-grid;
-  place-items: center;
-  width: 1.4em;
-  height: 1.4em;
-  margin-left: 0.3em;
-  font-family: var(--font-ui);
-  font-size: 0.6em;
-  font-weight: 700;
-  vertical-align: 0.25em;
-  border-radius: 50%;
-  color: var(--paper);
-  background: var(--ok);
-  text-decoration: none;
-}
-[data-state='unknown'] > .statement__badge {
-  background: var(--ink-3);
-}
-[data-state='fails'] > .statement__badge {
-  background: var(--fail);
-  animation: pop 0.3s var(--ease);
-}
-
+[data-state='unknown'] > [data-state='fails'] > 
 /* ---------- stage: the scratch area (figure + notes) on grid paper ---------- */
 .stage {
   display: grid;
@@ -144,18 +122,15 @@
 }
 
 .note {
-  animation: fig-in 0.4s var(--ease) both;
 }
 .note > :last-child {
   margin-bottom: 0;
 }
 .note__kicker {
   font-size: var(--text-md);
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.07em;
   color: var(--accent);
   margin-bottom: 0.4rem;
+  font-style: italic;
 }
 .note__kicker--ok {
   color: var(--ok);
@@ -171,11 +146,9 @@
   line-height: 1.5;
 }
 .note__label {
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.07em;
   color: var(--ink-3);
   margin: 1.1rem 0 0.2rem;
+  font-style: italic;
 }
 .note__hyp {
   color: var(--accent);
@@ -186,7 +159,6 @@
   padding: 0.3em 0 0.3em 0.9em;
   color: var(--ink-2);
   font-style: italic;
-  animation: fig-in 0.3s var(--ease) both;
 }
 .note__actions {
   display: flex;

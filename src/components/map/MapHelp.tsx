@@ -28,7 +28,11 @@ export function MapHelp({ open, onToggle, counts }: Props) {
               <span className="map-node__glyph" /> Theorem
             </li>
             <li>
-              <span className="map-node__live" /> Has a page where you can remove its hypotheses
+              <span className="map-node__dots" aria-hidden="true">
+                <span style={{ background: 'var(--h1)' }} />
+                <span style={{ background: 'var(--h2)' }} />
+              </span>{' '}
+              Has a page: one dot per hypothesis you can remove
             </li>
             <li className="tone-prereq">
               <span className="map-legend__line" /> What the selected result rests on

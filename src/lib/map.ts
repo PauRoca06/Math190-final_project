@@ -69,7 +69,7 @@ async function build() {
 
   const withPages = theorems.filter(hasPage);
   const pages = new Map(withPages.map((t) => [t.id, href(`theorems/${t.id}`)]));
-  const hypothesisCounts = new Map(withPages.map((t) => [t.id, t.data.hypotheses.length]));
+  const hypothesisCounts = new Map(withPages.map((t) => [t.id, t.data.hypotheses.filter((h) => !h.fixed).length]));
   const pageSources = new Map(withPages.filter((t) => t.data.source).map((t) => [t.id, t.data.source!]));
   const layout = layoutGraph(graph);
 

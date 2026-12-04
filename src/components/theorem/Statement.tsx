@@ -18,10 +18,11 @@ interface Props {
   onHover: (id: string | null) => void;
 }
 
-const CONCLUSION_BADGE: Record<ConclusionState, string> = {
-  holds: '✓',
-  unknown: '?',
-  fails: '✗',
+/** Read out to screen readers; on screen the underline, colour and strike-through say it. */
+const CONCLUSION_STATE: Record<ConclusionState, string> = {
+  holds: '(the conclusion holds)',
+  unknown: '(does the conclusion still hold?)',
+  fails: '(the conclusion fails)',
 };
 
 export function Statement({ heading, statement, conclusion, hypotheses, dropped, conclusionState, onToggle, onHover }: Props) {
@@ -37,9 +38,7 @@ export function Statement({ heading, statement, conclusion, hypotheses, dropped,
           return (
             <span key={i} className="statement__conclusion" data-state={conclusionState}>
               <Rich text={conclusion} />
-              <span className="statement__badge" aria-label={`Conclusion ${conclusionState}`}>
-                {CONCLUSION_BADGE[conclusionState]}
-              </span>
+              <span className="visually-hidden"> {CONCLUSION_STATE[conclusionState]}</span>
             </span>
           );
         }

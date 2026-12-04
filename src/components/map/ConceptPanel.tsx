@@ -43,7 +43,7 @@ function Details({ node, byId, focus, onSelect, onClose }: Required<Omit<Props, 
 
       {node.page && (
         <a className="btn btn--primary map-panel__cta" href={node.page}>
-          {node.hypothesisCount > 0 ? 'Remove a hypothesis →' : 'Read the proof →'}
+          {node.hypothesisCount > 0 ? 'Remove a hypothesis' : 'Read the proof'}
         </a>
       )}
 
