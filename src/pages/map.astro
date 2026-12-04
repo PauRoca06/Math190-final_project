@@ -11,33 +11,11 @@ import { loadMap } from '../lib/map';
 const { data } = await loadMap();
 ---
 
-<BaseLayout title="Map of Analysis" description="How the definitions and theorems of Math 171 depend on each other.">
-  <div class="wrap wrap--wide">
-    <header class="map-head">
-      <p class="eyebrow">Map of Analysis</p>
-      <h1>How it all fits together</h1>
-      <p class="map-head__lede">
-        The central theorems of the Math 171 lectures, and the definitions they are built on, from the axioms
-        for ℝ to the Riemann integral.
-        An arrow means the lecture's proof of one result uses the other. Pick a concept to see what it rests on and
-        what it makes possible.
-      </p>
-    </header>
-    <ConceptMap client:load data={data} />
-  </div>
+<BaseLayout
+  title="Map of Analysis"
+  description="How the definitions and theorems of Math 171 depend on each other."
+  fullscreen
+>
+  <h1 class="visually-hidden">Map of Analysis</h1>
+  <ConceptMap client:load data={data} />
 </BaseLayout>
-
-<style>
-  .map-head {
-    padding: clamp(2rem, 5vw, 3.2rem) 0 1.4rem;
-    max-width: 48rem;
-  }
-  .map-head h1 {
-    font-size: var(--text-xl);
-    margin-bottom: 0.4em;
-  }
-  .map-head__lede {
-    color: var(--ink-2);
-    margin: 0;
-  }
-</style>

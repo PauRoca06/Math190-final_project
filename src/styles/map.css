@@ -12,40 +12,50 @@
   color: var(--map-consequence);
 }
 
-/* ---------- page layout ---------- */
+/* ---------- page layout: the map fills the window ---------- */
 .map-layout {
-  display: grid;
-  gap: 1.5rem;
-  align-items: start;
-}
-@media (min-width: 1180px) {
-  .map-layout {
-    grid-template-columns: minmax(0, 1fr) 360px;
-  }
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 .map-main {
-  min-width: 0;
+  position: absolute;
+  inset: 0;
 }
 
-/* ---------- toolbar ---------- */
+/* ---------- toolbar, floating over the top left ---------- */
 .map-toolbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1.2rem;
-  margin-bottom: 0.9rem;
-  font-size: var(--text-md);
+  gap: 0.5rem 1.1rem;
+  max-width: calc(100% - 32px);
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+}
+@media (min-width: 1180px) {
+  .map-toolbar {
+    max-width: calc(100% - 32px - 392px);
+  }
 }
 .map-search {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.35rem 0.7rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
   background: var(--card);
   color: var(--ink-3);
-  flex: 0 1 280px;
+  width: 240px;
+  max-width: 100%;
 }
 .map-search:focus-within {
   border-color: var(--ink-3);
@@ -56,6 +66,7 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
+  font-size: var(--text-md);
   width: 100%;
 }
 .map-toolbar__status {
@@ -68,7 +79,7 @@
   gap: 1rem;
   list-style: none;
   padding: 0;
-  margin: 0 0 0 auto;
+  margin: 0;
   font-style: italic;
 }
 .map-key li::before {
@@ -82,24 +93,83 @@
   margin-right: 0.45rem;
 }
 
-/* ---------- the canvas ---------- */
-.map-frame {
-  overflow-x: auto;
-  border: 1px solid var(--graph-major);
-  border-radius: var(--radius);
+@media (max-width: 640px) {
+  .map-toolbar {
+    right: 16px;
+    padding: 0.4rem;
+  }
+  .map-search {
+    width: 100%;
+  }
+  .map-toolbar__status,
+  .map-key {
+    display: none;
+  }
 }
-.map-scaler {
-  position: relative;
-  margin: 0 auto;
-  /* The map is scaled with a transform, which does not shrink its layout box.
-     Clip that box so the frame does not scroll into empty space. */
+
+/* ---------- zoom buttons, bottom left ---------- */
+.map-zoom {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   overflow: hidden;
+}
+.map-zoom button {
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.map-zoom button + button {
+  border-left: 1px solid var(--rule);
+}
+.map-zoom button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.map-zoom .map-zoom__fit {
+  font-size: var(--text-sm);
+}
+
+/* ---------- the canvas ---------- */
+.map-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: var(--paper);
+  border: 0;
+  visibility: hidden;
+}
+.map-viewport[data-ready] {
+  visibility: visible;
+}
+.map-viewport:active {
+  cursor: grabbing;
 }
 .map {
   position: absolute;
   top: 0;
   left: 0;
   transform-origin: 0 0;
+  will-change: transform;
+}
+.map[data-animate] {
+  transition: transform 0.45s var(--ease);
 }
 
 .map-band {
@@ -317,22 +387,29 @@
   box-shadow: 0 0 0 3px var(--ok);
 }
 
-/* ---------- panel ---------- */
+/* ---------- panel: floats on the right; a bottom sheet on small screens ---------- */
 .map-panel {
-  background: var(--card);
+  background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  z-index: 7;
 }
 @media (min-width: 1180px) {
   .map-panel {
-    position: sticky;
-    top: 76px;
-    max-height: calc(100vh - 92px);
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 360px;
+    max-height: calc(100% - 32px);
     overflow-y: auto;
   }
 }
 @media (max-width: 1179px) {
+  .map-panel {
+    display: none;
+  }
   .map-panel[data-open] {
+    display: block;
     position: fixed;
     left: 0;
     right: 0;

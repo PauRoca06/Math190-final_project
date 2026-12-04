@@ -34,9 +34,8 @@ corrections in **red pen**.
   you read sits on plain paper. The grid is kept faint so text on it stays easy to read.
 - **Green** marks the course's structure: the roman-numeral unit titles (I. Sets and the Real
   Numbers … VIII. The Riemann Integral), as in the notes.
-- **Red pen** marks what breaks: a broken proof step gets a handwritten note in the margin.
-  It is the only handwriting on the site. Used for one meaning only, it reads as the teacher's
-  pen rather than as decoration.
+- **Red pen** marks what breaks: a broken proof step gets a red italic note in the margin.
+  Used for one meaning only, it reads as the teacher's pen rather than as decoration.
 - **Hypothesis colours** (blue, amber, teal, magenta, violet, sienna) mean only
   one thing. Hovering a hypothesis now marks its proof steps like a highlighter pen.
 
@@ -52,10 +51,19 @@ corrections in **red pen**.
    borders, shadows and badges.
 5. **Scan, then dive.** The course outline is a table of contents (every theorem on one screen or
    two, with its lecture number) rather than 73 cards to scroll past.
-6. **Dark mode is a blackboard.** Chalk on slate, not grey on black.
+6. **Plain paper.** White page, black ink, like a printed problem set; dark mode is the same
+   page inverted, without a tint.
 
 ## Type
 
-- **Newsreader** for everything you read. Its optical sizes keep big titles tight and small text open.
-- **Caveat** for the red-pen notes only.
+- **Computer Modern** for everything, the typeface of the formulas. Text and maths are set in
+  the same face, so a statement reads as one sentence rather than prose with formulas pasted in.
+  KaTeX already ships it, so the site loads no other web font.
 - The system sans-serif only for tiny figure labels (axis ticks), where a serif at 11px blurs.
+
+## Landing page and map (after Romain's feedback, December 2026)
+
+- The landing page says what the site is in one sentence and offers two ways in, **Theorems** and
+  **Map**, each with a picture of what you will do there. The list of theorems has its own page.
+- The map fills the window: drag to move, pinch or Ctrl/⌘ + scroll to zoom, or the + / − / Fit
+  buttons. The search bar and the concept panel float over it.
