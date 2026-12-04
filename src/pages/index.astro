@@ -1,19 +1,13 @@
 ---
 /**
- * The landing page. It says what you do here in two lines, lets you do it once on a real
- * theorem, and then offers the two ways in.
+ * The landing page: what you do here, in two lines, and the two ways in, each with a
+ * small picture of what you will find there.
  */
-import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LandingDemo from '../components/home/LandingDemo';
 import { href } from '../lib/url';
 import { loadMap } from '../lib/map';
 import { theoremsByUnit } from '../lib/theorems';
 import { UNITS } from '../data/units';
-
-const DEMO = 'extreme-value-theorem';
-const demo = await getEntry('theorems', DEMO);
-if (!demo) throw new Error(`Landing demo theorem "${DEMO}" not found`);
 
 const { data: map } = await loadMap();
 const conceptCount = map.nodes.length;
@@ -29,17 +23,38 @@ const lastLecture = UNITS[UNITS.length - 1].lectures.match(/(\d+)\s*$/)?.[1];
       <h1 class="intro__title">Remove a hypothesis.<br />See why the theorem needs it.</h1>
     </header>
 
-    <section class="try" aria-label="Try it">
-      <LandingDemo client:load theorem={demo.data} page={href(`theorems/${DEMO}`)} />
-    </section>
-
     <nav class="ways" aria-label="Two ways in">
       <a class="way" href={href('theorems')}>
+        <div class="way__picture" aria-hidden="true">
+          <p class="specimen">
+            {/* One line: Astro drops the spaces at line breaks between inline elements. */}
+            If <i>f</i> is <span class="chip" style="--hc: var(--h1)">continuous</span> on a <span class="chip" data-off style="--hc: var(--h2)">closed</span>, bounded interval, then <span class="specimen__fail"><i>f</i> attains a maximum</span>.
+          </p>
+        </div>
         <h2 class="way__title">Theorems <span aria-hidden="true">→</span></h2>
         <p class="way__text">Remove a hypothesis, predict what breaks, see the counterexample.</p>
         <p class="way__meta">{theoremCount} theorems · Lectures 1–{lastLecture}</p>
       </a>
+
       <a class="way" href={href('map')}>
+        <div class="way__picture way__picture--map graph-paper" aria-hidden="true">
+          <svg class="mini-map" viewBox="0 0 320 128">
+            <g class="mini-map__edges">
+              <path d="M160,26 C160,46 250,50 250,68" />
+              <path d="M250,82 C250,98 205,100 205,114" />
+              <path class="lit" d="M160,26 C160,46 70,50 70,68" />
+              <path class="lit" d="M160,26 C160,46 160,50 160,68" />
+              <path class="lit" d="M70,82 C70,98 115,100 115,114" />
+              <path class="lit" d="M160,82 C160,98 115,100 115,114" />
+            </g>
+            <rect class="axiom" x="128" y="12" width="64" height="14" rx="2" />
+            <rect class="lit-node" x="38" y="68" width="64" height="14" rx="2" />
+            <rect class="lit-node" x="128" y="68" width="64" height="14" rx="2" />
+            <rect x="218" y="68" width="64" height="14" rx="2" />
+            <rect class="active" x="83" y="114" width="64" height="14" rx="2" />
+            <rect x="173" y="114" width="64" height="14" rx="2" />
+          </svg>
+        </div>
         <h2 class="way__title">Map <span aria-hidden="true">→</span></h2>
         <p class="way__text">See what each result rests on, and what rests on it.</p>
         <p class="way__meta">{conceptCount} results · {edgeCount} connections</p>
@@ -52,7 +67,7 @@ const lastLecture = UNITS[UNITS.length - 1].lectures.match(/(\d+)\s*$/)?.[1];
 
 <style>
   .intro {
-    padding: clamp(3rem, 9vw, 5.5rem) 0 clamp(1.8rem, 4vw, 2.6rem);
+    padding: clamp(3rem, 9vw, 5.5rem) 0 clamp(2rem, 5vw, 3rem);
   }
   .intro__course {
     color: var(--section);
@@ -69,27 +84,30 @@ const lastLecture = UNITS[UNITS.length - 1].lectures.match(/(\d+)\s*$/)?.[1];
 
   .ways {
     display: grid;
-    margin-top: clamp(2.5rem, 6vw, 4rem);
-    border-top: 1px solid var(--rule);
+    gap: 1.25rem;
   }
-  @media (min-width: 760px) {
+  @media (min-width: 820px) {
     .ways {
       grid-template-columns: 1fr 1fr;
     }
-    .way + .way {
-      border-left: 1px solid var(--rule);
-      padding-left: 2rem;
-    }
-  }
-  @media (max-width: 759px) {
-    .way + .way {
-      border-top: 1px solid var(--rule);
-    }
   }
   .way {
-    display: block;
-    padding: 1.6rem 2rem 1.6rem 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.6rem 1.4rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
     text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .way:hover {
+    border-color: var(--ink);
+  }
+  .way__picture {
+    display: grid;
+    align-items: center;
+    height: 10rem;
+    margin-bottom: 1.4rem;
   }
   .way__title {
     font-size: var(--text-xl);
@@ -110,6 +128,61 @@ const lastLecture = UNITS[UNITS.length - 1].lectures.match(/(\d+)\s*$/)?.[1];
     color: var(--ink-3);
     font-size: var(--text-sm);
     margin: 0;
+  }
+
+  .specimen {
+    margin: 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid var(--ink);
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.9;
+  }
+  .specimen .chip {
+    cursor: inherit;
+  }
+  .specimen__fail {
+    color: var(--fail);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .way__picture--map {
+    place-items: center;
+    padding: 1rem;
+    border: 1px solid var(--graph-major);
+    border-radius: var(--radius-sm);
+  }
+  .mini-map {
+    width: 100%;
+    max-width: 320px;
+  }
+  .mini-map rect {
+    fill: var(--card);
+    stroke: var(--axis);
+    stroke-width: 1.2;
+  }
+  .mini-map .axiom {
+    fill: var(--ink);
+    stroke: var(--ink);
+  }
+  .mini-map .lit-node {
+    stroke: var(--h1);
+    stroke-width: 2;
+  }
+  .mini-map .active {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+  }
+  .mini-map__edges path {
+    fill: none;
+    stroke: var(--axis);
+    stroke-width: 1.2;
+  }
+  .mini-map__edges .lit {
+    stroke: var(--h1);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    animation: map-flow 0.9s linear infinite;
   }
 
   .coda {

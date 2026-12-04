@@ -64,8 +64,9 @@ corrections in **red pen**.
 ## Landing page and map (after Romain's feedback, December 2026)
 
 - The landing page says what you do in two lines ("Remove a hypothesis. See why the theorem
-  needs it."), then lets you do it once on the Extreme Value Theorem: the live example is the
-  explanation. Below it, the two ways in, **Theorems** and **Map**, in sentences of the same shape.
+  needs it.") and offers the two ways in, **Theorems** and **Map**, each with a small picture of
+  what you will find there and a sentence of the same shape. (A live theorem on the landing page
+  was tried and removed: it made the page feel like a theorem page rather than a front door.)
   The list of theorems has its own page.
 - One verb everywhere: hypotheses are **removed**, never "dropped" or "taken away", so the landing
   page, the buttons and the hints all name the same action.
