@@ -39,8 +39,8 @@ export default function LandingDemo({ theorem, page }: Props) {
       <div className="demo__sentence">
         <Statement
           heading={theoremHeading(theorem.source)}
-          statement={theorem.statement}
-          conclusion={theorem.conclusion}
+          statement={theorem.statement ?? ''}
+          conclusion={theorem.conclusion ?? ''}
           hypotheses={theorem.hypotheses}
           dropped={dropped}
           conclusionState={cx ? 'fails' : 'holds'}
