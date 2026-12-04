@@ -70,5 +70,9 @@ corrections in **red pen**.
   The list of theorems has its own page.
 - One verb everywhere: hypotheses are **removed**, never "dropped" or "taken away", so the landing
   page, the buttons and the hints all name the same action.
-- The map fills the window: drag to move, pinch or Ctrl/⌘ + scroll to zoom, or the + / − / Fit
-  buttons. The search bar and the concept panel float over it.
+- The map fills the window and the interface stays out of its way, as on a good online map:
+  a search bar (press `/`) with a list of matches, a rail of units I–VIII down the left edge that
+  shows where you are and flies to a unit, zoom buttons, and a "?" that opens the legend.
+  The panel only slides in once something is selected, and choosing a result flies the view to
+  frame it with what it rests on and leads to. Zoomed out, the unit names grow and the cards fade,
+  so you read regions first and results second. A one-line hint shows on the first visit only.

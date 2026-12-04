@@ -1,6 +1,6 @@
 /**
- * The side panel: an introduction when nothing is selected, otherwise the
- * selected concept's statement, intuition and connections.
+ * The side panel: the selected concept's statement and connections. It only
+ * exists while something is selected; the legend lives behind the map's "?" button.
  */
 import type { MapNode } from '../../lib/map';
 import { UNITS } from '../../data/units';
@@ -15,13 +15,10 @@ interface Props {
 }
 
 export function ConceptPanel({ node, byId, focus, onSelect, onClose }: Props) {
+  if (!node) return null;
   return (
-    <aside className="map-panel" data-open={node ? true : undefined} aria-label="Concept details">
-      {node ? (
-        <Details key={node.id} node={node} byId={byId} focus={focus} onSelect={onSelect} onClose={onClose} />
-      ) : (
-        <Intro />
-      )}
+    <aside className="map-panel" data-open aria-label="Concept details">
+      <Details key={node.id} node={node} byId={byId} focus={focus} onSelect={onSelect} onClose={onClose} />
     </aside>
   );
 }
@@ -91,35 +88,5 @@ function Links({ title, tone, ids, byId, onSelect, empty }: LinksProps) {
         </ul>
       )}
     </section>
-  );
-}
-
-function Intro() {
-  return (
-    <div className="map-panel__body map-panel__intro">
-      <p className="eyebrow">How to read the map</p>
-      <p>
-        Each card is an axiom, a definition or a theorem. An arrow <strong>A → B</strong> means a standard proof of B
-        uses A, or that B is defined in terms of A.
-      </p>
-      <p>
-        Click a concept to see its statement. Everything it <span className="tone-prereq">rests on</span> and everything it{' '}
-        <span className="tone-consequence">leads to</span> lights up.
-      </p>
-      <ul className="map-legend">
-        <li data-kind="axiom">
-          <span className="map-node__glyph" /> Axiom
-        </li>
-        <li data-kind="definition">
-          <span className="map-node__glyph" /> Definition
-        </li>
-        <li data-kind="theorem">
-          <span className="map-node__glyph" /> Theorem
-        </li>
-        <li>
-          <span className="map-node__live" /> Has an interactive page
-        </li>
-      </ul>
-    </div>
   );
 }
