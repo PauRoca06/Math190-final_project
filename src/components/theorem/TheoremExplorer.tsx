@@ -59,13 +59,13 @@ export default function TheoremExplorer({ theorem }: { theorem: Theorem }) {
           <p className="explorer__hint">
             {!hasHypotheses
               ? theorem.hypotheses.length === 0
-                ? 'This result has no hypotheses to drop: it holds with no conditions attached.'
-                : 'Nothing to drop here: each of these conditions is explored on a theorem of its own.'
+                ? 'This result has no hypotheses to remove: it holds with no conditions attached.'
+                : 'Nothing to remove here: each of these conditions is explored on a theorem of its own.'
               : droppedHyp
                 ? 'One hypothesis is off. Click it again, or press Esc, to put it back.'
                 : toDrop.length === 1
-                  ? 'The coloured phrase is a hypothesis. Click it to take it away.'
-                  : 'Each coloured phrase is a hypothesis. Click one to take it away.'}
+                  ? 'The coloured phrase is a hypothesis. Click it to remove it.'
+                  : 'Each coloured phrase is a hypothesis. Click one to remove it.'}
           </p>
         </div>
       )}

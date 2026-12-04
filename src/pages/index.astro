@@ -1,210 +1,119 @@
 ---
 /**
- * The landing page: what the site is, in one sentence, and the two ways in.
+ * The landing page. It says what you do here in two lines, lets you do it once on a real
+ * theorem, and then offers the two ways in.
  */
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
+import LandingDemo from '../components/home/LandingDemo';
 import { href } from '../lib/url';
 import { loadMap } from '../lib/map';
 import { theoremsByUnit } from '../lib/theorems';
+import { UNITS } from '../data/units';
+
+const DEMO = 'extreme-value-theorem';
+const demo = await getEntry('theorems', DEMO);
+if (!demo) throw new Error(`Landing demo theorem "${DEMO}" not found`);
 
 const { data: map } = await loadMap();
 const conceptCount = map.nodes.length;
+const edgeCount = map.nodes.reduce((n, c) => n + c.requires.length, 0);
 const theoremCount = (await theoremsByUnit()).reduce((n, g) => n + g.theorems.length, 0);
+const lastLecture = UNITS[UNITS.length - 1].lectures.match(/(\d+)\s*$/)?.[1];
 ---
 
 <BaseLayout>
   <div class="wrap landing">
     <header class="intro">
-      <p class="intro__course">Math 171 · Real Analysis</p>
-      <h1 class="intro__title">{SITE.name}</h1>
-      <p class="intro__latin"><i>sine quā nōn</i>: “without which, not”</p>
-      <p class="intro__lede">
-        Every theorem in Math 171 needs its hypotheses. Here you can remove one and see why.
-      </p>
+      <p class="intro__course">For Math 171 · Real Analysis</p>
+      <h1 class="intro__title">Remove a hypothesis.<br />See why the theorem needs it.</h1>
     </header>
 
-    <nav class="choices" aria-label="Two ways in">
-      <a class="choice" href={href('theorems')}>
-        <div class="choice__picture" aria-hidden="true">
-          <p class="specimen">
-            {/* One line: Astro drops the spaces at line breaks between inline elements. */}
-            If <i>f</i> is <span class="chip" style="--hc: var(--h1)">continuous</span> on a <span class="chip" data-off style="--hc: var(--h2)">closed</span>, bounded interval, then <span class="specimen__fail"><i>f</i> attains a maximum</span>.
-          </p>
-        </div>
-        <h2 class="choice__title">Theorems <span aria-hidden="true">→</span></h2>
-        <p class="choice__text">
-          {theoremCount} theorems from the lectures. Remove a hypothesis, guess what goes wrong, then see the
-          counterexample.
-        </p>
-      </a>
+    <section class="try" aria-label="Try it">
+      <LandingDemo client:load theorem={demo.data} page={href(`theorems/${DEMO}`)} />
+    </section>
 
-      <a class="choice" href={href('map')}>
-        <div class="choice__picture choice__picture--map graph-paper" aria-hidden="true">
-          <svg class="mini-map" viewBox="0 0 320 128">
-            <g class="mini-map__edges">
-              <path d="M160,26 C160,46 250,50 250,68" />
-              <path d="M250,82 C250,98 205,100 205,114" />
-              <path class="lit" d="M160,26 C160,46 70,50 70,68" />
-              <path class="lit" d="M160,26 C160,46 160,50 160,68" />
-              <path class="lit" d="M70,82 C70,98 115,100 115,114" />
-              <path class="lit" d="M160,82 C160,98 115,100 115,114" />
-            </g>
-            <rect class="axiom" x="128" y="12" width="64" height="14" rx="2" />
-            <rect class="lit-node" x="38" y="68" width="64" height="14" rx="2" />
-            <rect class="lit-node" x="128" y="68" width="64" height="14" rx="2" />
-            <rect x="218" y="68" width="64" height="14" rx="2" />
-            <rect class="active" x="83" y="114" width="64" height="14" rx="2" />
-            <rect x="173" y="114" width="64" height="14" rx="2" />
-          </svg>
-        </div>
-        <h2 class="choice__title">Map <span aria-hidden="true">→</span></h2>
-        <p class="choice__text">
-          {conceptCount} results and definitions, and how they depend on each other. Click one to see what it
-          rests on and what it leads to.
-        </p>
+    <nav class="ways" aria-label="Two ways in">
+      <a class="way" href={href('theorems')}>
+        <h2 class="way__title">Theorems <span aria-hidden="true">→</span></h2>
+        <p class="way__text">Remove a hypothesis, predict what breaks, see the counterexample.</p>
+        <p class="way__meta">{theoremCount} theorems · Lectures 1–{lastLecture}</p>
+      </a>
+      <a class="way" href={href('map')}>
+        <h2 class="way__title">Map <span aria-hidden="true">→</span></h2>
+        <p class="way__text">See what each result rests on, and what rests on it.</p>
+        <p class="way__meta">{conceptCount} results · {edgeCount} connections</p>
       </a>
     </nav>
 
-    <p class="start">
-      Not sure where to begin? <a href={href('theorems/extreme-value-theorem')}>Try the Extreme Value Theorem.</a>
-    </p>
+    <p class="coda"><i>Sine qua non</i>: “without which, not.”</p>
   </div>
 </BaseLayout>
 
 <style>
-  .landing {
-    padding-bottom: 1rem;
-  }
-
   .intro {
-    padding: clamp(3rem, 9vw, 6rem) 0 clamp(2rem, 5vw, 3rem);
-    max-width: 44rem;
+    padding: clamp(3rem, 9vw, 5.5rem) 0 clamp(1.8rem, 4vw, 2.6rem);
   }
   .intro__course {
     color: var(--section);
     font-size: var(--text-md);
-    margin: 0 0 0.8rem;
+    margin: 0 0 1rem;
   }
   .intro__title {
-    font-size: var(--text-hero);
+    font-size: clamp(2.2rem, 5.6vw, 3.6rem);
     font-weight: 400;
+    line-height: 1.12;
     letter-spacing: -0.01em;
-    margin: 0 0 0.15em;
-  }
-  .intro__latin {
-    color: var(--ink-3);
-    margin: 0 0 1.6rem;
-  }
-  .intro__lede {
-    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
-    line-height: 1.4;
     margin: 0;
   }
 
-  .choices {
+  .ways {
     display: grid;
-    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    border-top: 1px solid var(--rule);
   }
-  @media (min-width: 820px) {
-    .choices {
+  @media (min-width: 760px) {
+    .ways {
       grid-template-columns: 1fr 1fr;
     }
+    .way + .way {
+      border-left: 1px solid var(--rule);
+      padding-left: 2rem;
+    }
   }
-  .choice {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem 1.6rem 1.4rem;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
+  @media (max-width: 759px) {
+    .way + .way {
+      border-top: 1px solid var(--rule);
+    }
+  }
+  .way {
+    display: block;
+    padding: 1.6rem 2rem 1.6rem 0;
     text-decoration: none;
-    transition: border-color 0.2s;
   }
-  .choice:hover {
-    border-color: var(--ink);
-  }
-  .choice__picture {
-    display: grid;
-    align-items: center;
-    height: 10rem;
-    margin-bottom: 1.4rem;
-  }
-  .choice__title {
+  .way__title {
     font-size: var(--text-xl);
     margin: 0 0 0.4rem;
   }
-  .choice__title span {
+  .way__title span {
     display: inline-block;
     transition: transform 0.2s var(--ease);
   }
-  .choice:hover .choice__title span {
-    transform: translateX(4px);
+  .way:hover .way__title span {
+    transform: translateX(5px);
   }
-  .choice__text {
+  .way__text {
     color: var(--ink-2);
-    margin: 0;
+    margin: 0 0 0.5rem;
   }
-
-  .specimen {
-    margin: 0;
-    padding: 0.1rem 0 0.1rem 1rem;
-    border-left: 3px solid var(--ink);
-    font-size: clamp(1.1rem, 2vw, 1.25rem);
-    line-height: 1.9;
-  }
-  .specimen .chip {
-    cursor: inherit;
-  }
-  .specimen__fail {
-    color: var(--fail);
-    text-decoration: line-through;
-    text-decoration-thickness: 2px;
-  }
-
-  .choice__picture--map {
-    place-items: center;
-    padding: 1rem;
-    border: 1px solid var(--graph-major);
-    border-radius: var(--radius-sm);
-  }
-  .mini-map {
-    width: 100%;
-    max-width: 320px;
-  }
-  .mini-map rect {
-    fill: var(--card);
-    stroke: var(--axis);
-    stroke-width: 1.2;
-  }
-  .mini-map .axiom {
-    fill: var(--ink);
-    stroke: var(--ink);
-  }
-  .mini-map .lit-node {
-    stroke: var(--h1);
-    stroke-width: 2;
-  }
-  .mini-map .active {
-    stroke: var(--ink);
-    stroke-width: 2.5;
-  }
-  .mini-map__edges path {
-    fill: none;
-    stroke: var(--axis);
-    stroke-width: 1.2;
-  }
-  .mini-map__edges .lit {
-    stroke: var(--h1);
-    stroke-width: 2;
-    stroke-dasharray: 5 4;
-    animation: map-flow 0.9s linear infinite;
-  }
-
-  .start {
-    margin: 1.6rem 0 0;
+  .way__meta {
     color: var(--ink-3);
+    font-size: var(--text-sm);
+    margin: 0;
   }
-  .start a {
-    color: var(--ink);
+
+  .coda {
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    color: var(--ink-3);
   }
 </style>

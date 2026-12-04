@@ -35,7 +35,7 @@ const conceptsIn = (unitId: string) => map.nodes.filter((n) => n.unit === unitId
             </ol>
           ) : (
             <p class="contents__empty">
-              Nothing to take away in this unit.{' '}
+              Nothing to remove in this unit.{' '}
               <a class="more" href={href(`map#${map.nodes.find((n) => n.unit === unit.id)?.id ?? ''}`)}>
                 See its {conceptsIn(unit.id)} concepts on the map →
               </a>
