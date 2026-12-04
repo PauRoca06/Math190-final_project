@@ -93,7 +93,7 @@
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
-[data-state='unknown'] > [data-state='fails'] > 
+
 /* ---------- stage: the scratch area (figure + notes) on grid paper ---------- */
 .stage {
   display: grid;
@@ -108,21 +108,11 @@
     grid-template-columns: 1.45fr 1fr;
   }
 }
-/* No figures on this page yet: one readable column instead of an empty frame. */
+/* No figure (none written yet, or hidden while the reader predicts): one readable column. */
 .stage[data-figureless] .stage__notes {
   max-width: var(--measure);
 }
 
-.stage__figure {
-  transition: filter 0.4s var(--ease), opacity 0.4s;
-}
-.stage__figure[data-dimmed] {
-  filter: grayscale(0.8) blur(1.5px);
-  opacity: 0.4;
-}
-
-.note {
-}
 .note > :last-child {
   margin-bottom: 0;
 }
