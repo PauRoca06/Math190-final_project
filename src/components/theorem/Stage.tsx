@@ -36,11 +36,14 @@ export function Stage({ theorem, dropped, stage, brokenSteps, onReveal, onRestor
 
   // Is there any figure anywhere on this page?
   const hasFigures = Boolean(theorem.example) || theorem.hypotheses.some((h) => h.counterexample?.figure);
+  // While the reader is looking for a counterexample, no picture: even the example of the
+  // theorem working could steer them. The figure comes back with the counterexample.
+  const showFigure = hasFigures && !predicting;
 
   return (
-    <div className="stage graph-paper" data-figureless={!hasFigures || undefined}>
-      {hasFigures && (
-        <div className="stage__figure" data-dimmed={predicting || undefined}>
+    <div className="stage graph-paper" data-figureless={!showFigure || undefined}>
+      {showFigure && (
+        <div className="stage__figure">
           {figure ? (
             <FigureView figure={figure} animKey={showCounterexample ? `cx-${dropped!.id}` : 'example'} />
           ) : (
