@@ -8,13 +8,16 @@
  *   query    – title search
  *
  * Layout comes precomputed from the server (src/lib/graph.ts); this component
- * handles interaction. The map fills the window: drag to move it, pinch or
- * Ctrl/⌘ + scroll to zoom (plain scrolling moves it), or use the buttons.
+ * handles interaction. The map fills the window and the interface stays out of
+ * its way: a search bar, a rail of units I–VIII to jump between, zoom buttons and
+ * a "?" for the legend. The panel only appears once something is selected.
+ * Drag to move, pinch or Ctrl/⌘ + scroll to zoom (plain scrolling moves it).
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { unitNumeral } from '../../data/units';
 import type { MapData } from '../../lib/map';
 import { ConceptPanel } from './ConceptPanel';
+import { MapHelp } from './MapHelp';
 import { computeFocus, matches, nodeState } from './focus';
 import { MapEdges } from './MapEdges';
 import { MapNodeCard } from './MapNodeCard';
@@ -44,13 +47,20 @@ export default function ConceptMap({ data }: { data: MapData }) {
   const focus = useMemo(() => computeFocus(hovered ?? selected, byId), [hovered, selected, byId]);
   const selectedFocus = useMemo(() => computeFocus(selected, byId), [selected, byId]);
 
+  const selectedRef = useRef<string | null>(null);
   const select = useCallback(
     (id: string | null, { scroll = false } = {}) => {
+      selectedRef.current = id;
       setSelected(id);
       try {
         history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
       } catch {}
-      if (id && scroll) centreOn.current(id);
+      if (id) {
+        // Jumping to a concept (search, a link, the URL) frames it with its neighbours;
+        // clicking one already on screen only nudges it clear of the panel.
+        if (scroll) frame.current(id);
+        else keepVisible.current(id);
+      }
     },
     [],
   );
@@ -70,6 +80,7 @@ export default function ConceptMap({ data }: { data: MapData }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setQuery('');
+        setHelpOpen(false);
         select(null);
       }
     };
@@ -84,12 +95,15 @@ export default function ConceptMap({ data }: { data: MapData }) {
   const [animate, setAnimate] = useState(false);
   const [ready, setReady] = useState(false);
 
-  /** The part of the viewport not covered by the panel. */
+  /** The part of the viewport not covered by the panel (which is open only while something is selected). */
   const area = () => {
     const el = viewportRef.current;
     const w = el?.clientWidth ?? 1000;
     const h = el?.clientHeight ?? 800;
-    return { w: w >= WIDE ? w - PANEL_W : w, h };
+    const panel = selectedRef.current !== null;
+    if (w >= WIDE) return { w: panel ? w - PANEL_W : w, h, top: 0 };
+    // On a phone the panel is a sheet over the bottom 62% of the screen.
+    return { w, h: panel ? h * 0.38 : h, top: 0 };
   };
 
   /** Keep some of the map on screen however far it is dragged. */
@@ -134,19 +148,49 @@ export default function ConceptMap({ data }: { data: MapData }) {
     setView({ k, x: (w - data.width * k) / 2, y: 84 }, smooth);
   };
 
-  const centreOn = useRef<(id: string) => void>(() => {});
-  centreOn.current = (id: string) => {
+  /** Fly to a concept, framing it together with what it directly rests on and leads to. */
+  const frame = useRef<(id: string) => void>(() => {});
+  frame.current = (id: string) => {
+    const n = byId.get(id);
+    if (!n) return;
+    const group = [n, ...n.requires.map((r) => byId.get(r)!), ...n.leadsTo.map((r) => byId.get(r)!)];
+    const pad = 140;
+    const x0 = Math.min(...group.map((g) => g.x)) - pad;
+    const x1 = Math.max(...group.map((g) => g.x)) + pad;
+    const y0 = Math.min(...group.map((g) => g.y)) - pad;
+    const y1 = Math.max(...group.map((g) => g.y)) + pad;
+    const { w, h } = area();
+    const k = clampK(Math.max(0.55, Math.min(1, w / (x1 - x0), h / (y1 - y0))));
+    setView({ k, x: w / 2 - ((x0 + x1) / 2) * k, y: h / 2 - ((y0 + y1) / 2) * k }, true);
+  };
+
+  /** Pan just enough to keep a concept clear of the panel and the edges. */
+  const keepVisible = useRef<(id: string) => void>(() => {});
+  keepVisible.current = (id: string) => {
     const n = byId.get(id);
     if (!n) return;
     const { w, h } = area();
-    const k = Math.max(viewRef.current.k, 0.8);
-    setView({ k, x: w / 2 - n.x * k, y: h / 2 - n.y * k }, true);
+    const v = viewRef.current;
+    const m = 120 * v.k + 40;
+    const sx = v.x + n.x * v.k;
+    const sy = v.y + n.y * v.k;
+    const dx = sx < m ? m - sx : sx > w - m ? w - m - sx : 0;
+    const dy = sy < m ? m - sy : sy > h - m ? h - m - sy : 0;
+    if (dx || dy) setView({ ...v, x: v.x + dx, y: v.y + dy }, true);
+  };
+
+  /** Fly to a unit: its band across the screen, from its title. */
+  const goToUnit = (index: number) => {
+    const b = data.bands[index];
+    const { w, h } = area();
+    const k = clampK(Math.min(1, (w - 120) / data.width, (h - 100) / b.height));
+    setView({ k, x: (w - data.width * k) / 2, y: 80 - b.top * k }, true);
   };
 
   // First view: fit, unless the URL names a concept (handled by the hash effect above).
   useEffect(() => {
     if (!byId.has(decodeURIComponent(location.hash.slice(1)))) fit(false, true);
-    else centreOn.current(decodeURIComponent(location.hash.slice(1)));
+    else frame.current(decodeURIComponent(location.hash.slice(1)));
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -238,6 +282,48 @@ export default function ConceptMap({ data }: { data: MapData }) {
   const searching = query.trim().length > 0;
   const hits = searching ? data.nodes.filter((n) => matches(n, query)) : [];
 
+  // "/" focuses the search, as on many sites.
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && !(e.target as HTMLElement).closest('input, textarea')) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const pick = (id: string) => {
+    select(id, { scroll: true });
+    setQuery('');
+    searchRef.current?.blur();
+  };
+
+  // The unit under the middle of the screen, for the rail.
+  const midY = (area().h / 2 - view.y) / view.k;
+  const currentUnit = data.bands.findIndex((b) => midY >= b.top && midY < b.top + b.height);
+
+  // The legend opens from the "?" button. A one-line hint shows until the first selection.
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [hintGone, setHintGone] = useState(true);
+  useEffect(() => {
+    try {
+      setHintGone(localStorage.getItem('map-hint-seen') === '1');
+    } catch {
+      setHintGone(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (selected && !hintGone) {
+      setHintGone(true);
+      try {
+        localStorage.setItem('map-hint-seen', '1');
+      } catch {}
+    }
+  }, [selected, hintGone]);
+
   return (
     <div className="map-layout">
       <div className="map-main">
@@ -248,30 +334,47 @@ export default function ConceptMap({ data }: { data: MapData }) {
               <path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <input
+              ref={searchRef}
               type="search"
-              placeholder="Find a concept…"
+              placeholder="Find a result…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && hits[0]) {
-                  select(hits[0].id, { scroll: true });
-                  setQuery('');
-                }
+                if (e.key === 'Enter' && hits[0]) pick(hits[0].id);
               }}
-              aria-label="Find a concept"
+              aria-label="Find a result"
               autoComplete="off"
             />
+            {!searching && <kbd className="map-search__key">/</kbd>}
           </label>
-          <p className="map-toolbar__status" aria-live="polite">
-            {searching
-              ? `${hits.length} match${hits.length === 1 ? '' : 'es'}${hits.length ? ' · Enter to open' : ''}`
-              : `${data.nodes.length} concepts · ${data.nodes.reduce((s, n) => s + n.requires.length, 0)} connections`}
-          </p>
-          <ul className="map-key" aria-label="Highlight colours">
-            <li className="tone-prereq">rests on</li>
-            <li className="tone-consequence">leads to</li>
-          </ul>
+          {searching && (
+            <ul className="map-results" aria-label="Matches">
+              {hits.length === 0 && <li className="map-results__none">Nothing matches “{query.trim()}”</li>}
+              {hits.slice(0, 7).map((n) => (
+                <li key={n.id}>
+                  <button type="button" data-kind={n.kind} onClick={() => pick(n.id)}>
+                    <span className="map-node__glyph" aria-hidden="true" />
+                    {n.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+
+        <nav className="map-rail" aria-label="Units">
+          {data.bands.map((b, i) => (
+            <button
+              key={b.unit}
+              type="button"
+              aria-current={i === currentUnit || undefined}
+              onClick={() => goToUnit(i)}
+            >
+              <span className="map-rail__num">{unitNumeral(b.index)}</span>
+              <span className="map-rail__title">{b.title}</span>
+            </button>
+          ))}
+        </nav>
 
         <div
           className="map-viewport graph-paper"
@@ -292,7 +395,9 @@ export default function ConceptMap({ data }: { data: MapData }) {
             className="map"
             data-focused={focus.active ? true : undefined}
             data-animate={animate || undefined}
+            data-far={view.k < 0.6 || undefined}
             style={{
+              ['--k' as string]: view.k,
               width: data.width,
               height: data.height,
               transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`,
@@ -334,6 +439,14 @@ export default function ConceptMap({ data }: { data: MapData }) {
             Fit
           </button>
         </div>
+
+        <MapHelp open={helpOpen} onToggle={() => setHelpOpen((o) => !o)} counts={{ concepts: data.nodes.length, edges: data.nodes.reduce((n, c) => n + c.requires.length, 0) }} />
+
+        {!hintGone && !selected && (
+          <p className="map-hint" role="status">
+            Click a result to see what it rests on and what it leads to.
+          </p>
+        )}
       </div>
 
       <ConceptPanel
