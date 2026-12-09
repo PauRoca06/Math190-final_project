@@ -1,0 +1,42 @@
+% One-page statement for the Math 190 final project.
+% Built from the site's About page (src/pages/about.astro), in Pau's words,
+% shortened and reordered only. Compile: pdflatex statement.tex
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\point}[1]{\textbf{#1}\enspace}
+
+\begin{document}
+
+{\large\textbf{Sine Qua Non} --- Statement}\hfill Pau Roca, Math 190 Final Project\\[2pt]
+{\footnotesize Site: \href{https://pauroca06.github.io/Math190-final_project/}{\texttt{pauroca06.github.io/Math190-final\_project}}\hfill
+Repository: \href{https://github.com/PauRoca06/Math190-final_project}{\texttt{github.com/PauRoca06/Math190-final\_project}}}
+
+\point{Audience.} Students of real analysis, in particular students in Stanford's Math 171, since the site follows the lectures and the book closely. It is designed to be a companion throughout the course, so I expect students to be familiar with proofs but do not assume any prior real analysis knowledge. It is not exhaustive and should be treated as an auxiliary resource.
+
+\point{Aim.} To help students understand the main results of Math 171 through active learning: instead of simply reviewing theorems, students consider the role of each hypothesis by coming up with a counterexample when it is dropped. A student should improve in their ability to recognize the importance of each hypothesis in a theorem, and to find counterexamples.
+
+\point{Choices about content.} Most students study by understanding proofs as stated in class and later cite results without much extra thought; working through counterexamples forces them to think deeply about the material. The theorems must be important to the rest of the course, preferably have hypotheses that are not there for obvious reasons, and ideally offer a new counterexample idea. Twenty-five theorems, with 30 hypotheses to drop, is the most I could handle while keeping the quality high. The counterexamples are non-formal but complete, focusing on intuition, since the goal is for students to understand why they work.
+
+\point{Choices about structure.} The \emph{Theorems} section follows the lectures, because seeing the concepts in the order they appear in class is very useful for studying. The \emph{Map} links results with arrows (X to Y means the proof of Y relies on X), so the course does not feel disconnected and students can see where they have gaps. Each theorem page goes from the statement, to the counterexample box, to the proof, so students first think by themselves, then look at the proof for inspiration, and only then see the counterexample.
+
+\point{Choice of medium.} A website lets students interact with each hypothesis without seeing the counterexample, makes the Map searchable with arrows that light up on click, and lets me keep adding results without rethinking the format.
+
+\point{How feedback informed the project.} Otis Chodosh's advice to find counterexamples to everything, even if it is true, informed my decision to pursue this project. Thanks to Jaiden, the Map has a search function. I also incorporated Romain's feedback on the layout and appearance of the website, and specifically the landing page. My TA, Talia, suggested scaffolding the counterexamples into hints, so the site shows the counterexample first and the reasoning on a second click. Due to time constraints, I left out Talia's idea of giving a conclusion and asking for the assumptions, and Filippo Gaia's idea of testing a result at different levels of generality (Cauchy--Schwarz in $\mathbb{R}$, $\mathbb{R}^n$ or an inner product space); the latter still informed which results I chose.
+
+\point{Course content I drew on.} From Math 190: specifying a clear audience, which shaped the structure, the results and the counterexamples; writing with a goal, which is why the counterexamples are intuitive disproofs rather than formal arguments; and being intentional about AI, using it to build the site while keeping all the math to myself.
+
+\point{Tools and generative AI.} I used Claude Code (Anthropic's Claude Opus) to write all the code, since I cannot code better than AI and it freed time for the mathematics; to check my counterexamples and fill in formulas I marked, approving every change, so there are no mathematical mistakes; to transcribe theorems and proofs from my handwritten notes, which I checked; and to draw figures from my written counterexamples. AI did not write the counterexamples, since I wanted to think from a student's perspective; did not decide the layout, which I designed first so as not to be influenced by it; and made no decisions: every theorem and feature was my choice.
+
+\point{Sources and acknowledgements.} All statements and proofs come from my Math 171 notes (Filippo Gaia, Stanford, Autumn 2026) and Johnsonbaugh and Pfaffenberger, \emph{Foundations of Mathematical Analysis} (1981). Thanks to Otis Chodosh, Jaiden, my Math 190 peers, Romain, Talia and Filippo Gaia for their ideas and feedback, and to Claude Code for the technical assistance above.
+
+\emph{More detail on each point is on the site's About page:}\ \href{https://pauroca06.github.io/Math190-final_project/about/}{\texttt{pauroca06.github.io/Math190-final\_project/about}}
+
+\end{document}
