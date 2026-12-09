@@ -45,7 +45,7 @@ export function MapHelp({ open, onToggle, counts }: Props) {
             Drag to move · pinch or Ctrl/⌘ + scroll to zoom · <kbd>/</kbd> to search · <kbd>Esc</kbd> to clear
           </p>
           <p className="map-help__count">
-            {counts.concepts} results · {counts.edges} connections
+            {counts.concepts} results and definitions · {counts.edges} connections
           </p>
         </div>
       )}

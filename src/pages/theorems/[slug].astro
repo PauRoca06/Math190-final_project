@@ -34,7 +34,7 @@ const unit = UNITS[unitIndex];
   <article class="wrap theorem-page">
     <header class="theorem-page__head">
       <p class="theorem-page__kicker">
-        <a class="unit-label" href={href(`#unit-${unit.id}`)}>
+        <a class="unit-label" href={href(`theorems/#unit-${unit.id}`)}>
           <span class="unit-label__num">{unitNumeral(unitIndex)}.</span>{unit.title}
         </a>
         {t.source && <span class="theorem-page__source">{t.source}</span>}
