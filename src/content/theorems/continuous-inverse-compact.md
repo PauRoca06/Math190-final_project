@@ -84,8 +84,6 @@ proof:
     - text: |
         By Thm 43.7 — every compact subset of a metric space is closed and bounded — the set
         $f(C)$ is closed in $M_2$.
-      uses: [continuous, compact]
     - text: |
         That is exactly the condition from the first step, so $f^{-1}$ is continuous.
-      uses: [bijective, continuous, compact]
 ---

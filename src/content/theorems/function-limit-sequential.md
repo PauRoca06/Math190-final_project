@@ -35,6 +35,7 @@ hypotheses:
           marks:
             - { kind: hline, y: 0, label: '$\lim_{x \to a} f(x) = 0$', tone: muted }
             - { kind: point, x: 0, y: 1, label: '$f(a_n) = f(a) = 1$', tone: fail }
+            - { kind: note, x: 0, y: 0, text: '$a$', place: below, tone: muted }
         caption: >-
           The limit at $a$ only looks at the points beside $a$, where $f = 0$. The constant sequence
           $a_n = a$ looks at $a$ itself, where $f = 1$.

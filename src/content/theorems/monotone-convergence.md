@@ -62,7 +62,6 @@ proof:
         Now take any $\varepsilon > 0$. Because $L$ is the *least* upper bound, the smaller
         number $L - \varepsilon$ fails to be an upper bound, so some term of the sequence
         overshoots it: there is an index $N$ with $L - \varepsilon < a_N$.
-      uses: [bounded]
     - text: |
         Because the sequence is increasing, no later term ever drops back below $a_N$. That
         is, $a_N \le a_n$ for every $n > N$.

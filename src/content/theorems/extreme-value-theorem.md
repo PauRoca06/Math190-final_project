@@ -143,7 +143,6 @@ proof:
         rearranges to $f(x) < M - \dfrac{1}{N}$ for every $x$. So
         $M - \tfrac1N$ is an upper bound for the values and it is smaller than $M$ — which
         contradicts $M$ being the *least* upper bound.
-      uses: [continuous, closed, bounded]
     - text: |
         So some point $d$ does satisfy $f(d) = M$. The function $-f = (-1) \cdot f$ is continuous
         too, as a product with a constant (Thm 33.2), so running the whole argument on $-f$

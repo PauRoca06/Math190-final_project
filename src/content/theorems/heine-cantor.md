@@ -94,7 +94,6 @@ proof:
         in one of the small balls, say the one around $x_i$. Then $z$ is within
         $\delta + \tfrac{\delta_{x_i}}{2} \le \delta_{x_i}$ of $x_i$, so both $y$ and $z$ are
         within $\delta_{x_i}$ of the same point $x_i$.
-      uses: [compact]
     - text: |
         By the choice of $\delta_{x_i}$, the values $f(y)$ and $f(z)$ are each within
         $\tfrac{\varepsilon}{2}$ of $f(x_i)$, and so within $\varepsilon$ of each other. The

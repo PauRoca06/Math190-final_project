@@ -50,14 +50,12 @@ proof:
     - text: |
         Consider $u = \dfrac{v}{\|v\|} - \dfrac{w}{\|w\|}$, the difference of the two unit vectors.
         By (P1), $0 \le \langle u, u \rangle$.
-      uses: [positive]
     - text: |
         Expanding with bilinearity and symmetry,
         $\langle u, u \rangle = \dfrac{\langle v, v \rangle}{\|v\|^2} + \dfrac{\langle w, w \rangle}{\|w\|^2} - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|} = 2 - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|}$.
     - text: |
         So $0 \le 2 - \dfrac{2\langle v, w \rangle}{\|v\|\,\|w\|}$, which rearranges to
         $\langle v, w \rangle \le \|v\|\,\|w\|$.
-      uses: [positive]
     - text: |
         **Equality.** Equality holds exactly when $\langle u, u \rangle = 0$, which by (P1) means
         $u = 0$, that is $\dfrac{v}{\|v\|} = \dfrac{w}{\|w\|}$, or $v = \dfrac{\|v\|}{\|w\|}\,w$ — a positive

@@ -43,7 +43,6 @@ proof:
         From $N$ onwards each term is smaller than $M$ times the one before it. So
         $|a_{N+1}| < M|a_N|$, then $|a_{N+2}| < M|a_{N+1}| < M^2|a_N|$, and repeating gives
         $|a_{N+n}| < M^n |a_N|$ for every $n$.
-      uses: [exists]
     - text: |
         The series $\sum_{n=1}^\infty M^n |a_N| = |a_N| \sum_{n=1}^\infty M^n$ is geometric
         with ratio $M < 1$, and a geometric series with ratio of size below $1$ converges
